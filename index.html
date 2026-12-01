@@ -816,18 +816,129 @@
       display: none;
     }
 
-    /* ================= СТИЛИ ЭКРАНА "ГАРАЖ", РАНГОВ И 28 ТРОФЕЕВ ================= */
-    .garage-profile-card {
-      background: linear-gradient(135deg, rgba(255, 59, 48, 0.16), var(--card-bg));
-      border: 1px solid rgba(255, 59, 48, 0.35);
-      border-radius: 24px;
+    /* ================= СТИЛИ ЭКРАНА "ГАРАЖ", ПАСПОРТА БОЛЕЛЬЩИКА И БИЛЕТОВ ================= */
+    .fan-id-card {
+      position: relative;
+      border-radius: 22px;
       padding: 20px;
+      margin-bottom: 16px;
+      color: #ffffff;
+      overflow: hidden;
+      background: linear-gradient(135deg, #E80020 0%, #14161e 118%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    .fan-id-watermark {
+      position: absolute;
+      right: -6px;
+      bottom: -18px;
+      font-size: 118px;
+      font-weight: 900;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.08);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .fan-id-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+      gap: 8px;
+    }
+    .fan-id-chip {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .fan-id-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .fan-id-btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+    .fan-id-btn.primary {
+      background: #ffffff;
+      color: #111317;
+    }
+    .fan-id-btn:active { transform: scale(0.97); }
+
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .ticket-stub {
+      position: relative;
+      background: var(--card-sub);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 22px rgba(0,0,0,0.06);
+      justify-content: space-between;
+      min-height: 112px;
+      opacity: 0.45;
+      overflow: hidden;
+      transition: transform 0.15s ease;
     }
+    .ticket-stub.earned {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--accent);
+      background: linear-gradient(145deg, var(--card-bg), var(--card-sub));
+    }
+    .ticket-stub.vip {
+      border-color: #ff9500;
+      background: linear-gradient(145deg, rgba(255, 149, 0, 0.14), var(--card-bg));
+    }
+    .ticket-stub.paddock {
+      border-color: #ffd700;
+      background: linear-gradient(145deg, rgba(255, 215, 0, 0.22), var(--card-bg));
+      box-shadow: 0 4px 16px rgba(255, 215, 0, 0.2);
+    }
+    .ticket-stamp {
+      align-self: flex-start;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+      background: var(--border);
+      color: var(--text-muted);
+    }
+    .ticket-stub.earned .ticket-stamp { background: var(--accent-soft); color: var(--accent); }
+    .ticket-stub.vip .ticket-stamp { background: rgba(255, 149, 0, 0.2); color: #ff9500; }
+    .ticket-stub.paddock .ticket-stamp { background: rgba(255, 215, 0, 0.25); color: #d4a000; }
+    body.dark-theme .ticket-stub.paddock .ticket-stamp { color: #ffd700; }
+
     .garage-profile-top {
       display: flex;
       align-items: center;
@@ -1517,7 +1628,7 @@
           </button>
         </div>
 
-        <!-- ПАНЕЛЬ РУЧНОГО РАСЧЕТА ОЧКОВ ЭТАПА (СТРОГО ТОЛЬКО ДЛЯ АДМИНА: ВЫБОР РАУНДА + ПОДИУМ P1-P3 + FL) -->
+        <!-- ПАНЕЛЬ РУЧНОГО РАСЧЕТА ОЧКОВ ЭТАПА -->
         <div id="adminSimPanelCard" class="pred-stage-card" style="display:none; border: 2px dashed var(--accent);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div style="font-size:14px; font-weight:900; color:var(--accent);">⚙️ Ручной расчет очков за этап</div>
@@ -1630,32 +1741,46 @@
     </div>
   </div>
 
-  <!-- ================= 5. ЭКРАН: ГАРАЖ (ЗАЛ СЛАВЫ ПАДДОКА, ПРОГРЕСС РАНГОВ И 28 ТРОФЕЕВ) ================= -->
+  <!-- ================= 5. ЭКРАН: ГАРАЖ (ПАСПОРТ БОЛЕЛЬЩИКА, БИЛЕТЫ И 28 ТРОФЕЕВ) ================= -->
   <div id="view-garage" class="view-screen">
-    <div class="garage-profile-card">
-      <div class="garage-profile-top">
-        <div class="garage-avatar" id="garageAvatarEl" onclick="handleSecretEasterEggTap()" title="Нажми 5 раз для секрета!">🏎️</div>
+    <!-- ИМЕННОЙ ПАСПОРТ БОЛЕЛЬЩИКА (F1 FAN ID) -->
+    <div class="fan-id-card" id="fanIdCardContainer">
+      <div class="fan-id-watermark" id="fanIdNumberWatermark">#16</div>
+      <div class="fan-id-top">
+        <span class="fan-id-chip" id="fanIdLicenseCode">FIA PASS • 2026</span>
+        <span class="fan-id-chip" id="fanIdTeamNameBadge">SCUDERIA FERRARI</span>
+      </div>
+
+      <div class="garage-profile-top" style="position:relative; z-index:2;">
+        <div class="garage-avatar" id="garageAvatarEl" style="border-color:#fff;" onclick="handleSecretEasterEggTap()" title="Нажми 5 раз для секрета!">🏎️</div>
         <div class="garage-user-info">
-          <h3 id="garageUserName">Пилот F1</h3>
-          <p id="garageUserHandle">@username • Участник сезона</p>
+          <h3 id="garageUserName" style="color:#fff;">Пилот F1</h3>
+          <p id="garageUserHandle" style="color:rgba(255,255,255,0.75);">@username • №16</p>
         </div>
       </div>
 
-      <div class="rank-roadmap-box">
-        <div class="rank-roadmap-header">
-          <span class="rank-current-badge" id="garageUserRank">🏎️ Картингист</span>
-          <button class="rank-ladder-btn" onclick="toggleRankRoadmapModal(true)">📜 Карьерная лестница</button>
-        </div>
-        <div class="rank-progress-bar-bg">
-          <div class="rank-progress-bar-fill" id="garageRankProgressFill"></div>
-        </div>
-        <div class="rank-progress-sub">
-          <span id="garageRankProgressText">0 / 150 PTS</span>
-          <span id="garageRankNextHint">До Ф-4: 150 PTS</span>
-        </div>
+      <div class="fan-id-actions">
+        <button class="fan-id-btn" onclick="openFanIdEditorModal()">🎨 Настроить паспорт</button>
+        <button class="fan-id-btn primary" onclick="shareFanPassportLink()">📤 Поделиться ID</button>
       </div>
     </div>
 
+    <!-- КАРЬЕРНЫЙ ПРОГРЕСС -->
+    <div class="rank-roadmap-box" style="margin-bottom:16px;">
+      <div class="rank-roadmap-header">
+        <span class="rank-current-badge" id="garageUserRank">🏎️ Картингист</span>
+        <button class="rank-ladder-btn" onclick="toggleRankRoadmapModal(true)">📜 Карьерная лестница</button>
+      </div>
+      <div class="rank-progress-bar-bg">
+        <div class="rank-progress-bar-fill" id="garageRankProgressFill"></div>
+      </div>
+      <div class="rank-progress-sub">
+        <span id="garageRankProgressText">0 / 150 PTS</span>
+        <span id="garageRankNextHint">До Ф-4: 150 PTS</span>
+      </div>
+    </div>
+
+    <!-- СТАТИСТИКА -->
     <div class="garage-stats-grid">
       <div class="garage-stat-box">
         <div class="garage-stat-lbl">Общий баланс</div>
@@ -1675,6 +1800,19 @@
       </div>
     </div>
 
+    <!-- КОМНАТА ПАМЯТНЫХ БИЛЕТОВ (VIRTUAL TICKET STUBS) -->
+    <div class="hero-card" style="padding: 18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin: 0; font-size: 17px; font-weight: 900;">🎟️ Памятные билеты сезона</h3>
+        <span class="badge" id="garageTicketsCounterBadge">0 / 23</span>
+      </div>
+      <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px; line-height:1.35;">
+        Открывайте бота в дни Гран-при, чтобы получить <b>билет этапа</b>, делайте прогноз для статуса <b>VIP</b> или угадайте подиум для <b>Paddock Club</b>!
+      </div>
+      <div class="tickets-grid" id="garageTicketsGrid"></div>
+    </div>
+
+    <!-- КОМНАТА ТРОФЕЕВ (28 АЧИВОК) -->
     <div class="hero-card" style="padding: 18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 style="margin: 0; font-size: 17px; font-weight: 900;">🏆 Зал Славы Паддока</h3>
@@ -1699,6 +1837,47 @@
       </div>
 
       <div class="achievements-grid" id="garageAchievementsGrid"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА КАСТОМИЗАЦИИ ПАСПОРТА БОЛЕЛЬЩИКА -->
+  <div id="fanIdEditorModal" class="modal-overlay" onclick="if(event.target.id==='fanIdEditorModal') closeFanIdEditorModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:18px; font-weight:900;">🎨 Настройка паспорта F1</h3>
+        <button style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer;" onclick="closeFanIdEditorModal()">✕</button>
+      </div>
+
+      <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🏎️ Любимая команда (оформление карточки):</label>
+      <select id="fanIdTeamSelect" class="pred-driver-select" style="margin-bottom:14px;">
+        <option value="ferrari">Scuderia Ferrari (Красный)</option>
+        <option value="mclaren">McLaren F1 Team (Оранжевый)</option>
+        <option value="mercedes">Mercedes-AMG Petronas (Бирюзовый)</option>
+        <option value="redbull">Red Bull Racing (Темно-синий)</option>
+        <option value="aston">Aston Martin F1 (Изумрудный)</option>
+        <option value="williams">Williams Racing (Синий)</option>
+        <option value="alpine">Alpine F1 Team (Голубой)</option>
+        <option value="audi">Audi / Kick Sauber (Неоново-зеленый)</option>
+        <option value="rb">Racing Bulls (Кобальтовый)</option>
+        <option value="haas">Haas F1 Team (Графитовый)</option>
+      </select>
+
+      <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🔢 Ваш личный гоночный номер (1–99):</label>
+      <input type="number" id="fanIdNumberInput" class="search-input" min="1" max="99" placeholder="Например: 16 или 44">
+
+      <button class="btn-action" onclick="saveFanIdSettings()">💾 Сохранить паспорт</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ПРОСМОТРА ПАСПОРТА ДРУГА ПО ССЫЛКЕ -->
+  <div id="publicPassportModal" class="modal-overlay" onclick="if(event.target.id==='publicPassportModal') document.getElementById('publicPassportModal').classList.remove('active')">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:18px; font-weight:900;">🪪 Паспорт участника паддока</h3>
+        <button style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer;" onclick="document.getElementById('publicPassportModal').classList.remove('active')">✕</button>
+      </div>
+      <div id="publicPassportCardBody"></div>
+      <button class="btn-action" onclick="document.getElementById('publicPassportModal').classList.remove('active'); switchMainTab('garage', document.querySelectorAll('.bottom-nav .nav-btn')[4]);">🏎️ Открыть мой паспорт</button>
     </div>
   </div>
 
@@ -1760,7 +1939,7 @@
       </div>
     </div>
 
-    <!-- ФОРМА ДОБАВЛЕНИЯ / РЕДАКТИРОВАНИЯ С КАСТОМНЫМИ ВЫПАДАЮЩИМИ СПИСКАМИ ПО СТРЕЛОЧКЕ -->
+    <!-- ФОРМА ДОБАВЛЕНИЯ / РЕДАКТИРОВАНИЯ -->
     <div class="hero-card" style="overflow: visible;">
       <h3 id="adminFormHeaderTitle" style="margin:0 0 8px 0; font-size:17px; font-weight:900;">➕ Добавить запись в базу D1</h3>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
@@ -1991,7 +2170,7 @@
     const isAdmin = (currentUserId === ADMIN_ID);
 
     // =========================================================================
-    // СЕРВЕРНАЯ СИНХРОНИЗАЦИЯ И ВАЛИДАЦИЯ ПРОФИЛЯ / АЧИВОК / HEARTBEAT
+    // СЕРВЕРНАЯ СИНХРОНИЗАЦИЯ И ВАЛИДАЦИЯ ПРОФИЛЯ / ПАСПОРТА / БИЛЕТОВ / АЧИВОК
     // =========================================================================
     async function syncCloudUserProfile() {
       if (!currentUserId || currentUserId === "user_guest") return null;
@@ -2003,6 +2182,13 @@
       const loginStreak = parseInt(localStorage.getItem(`f1_login_streak_${currentUserId}`) ? localStorage.getItem(`f1_login_streak_${currentUserId}`) : "1");
       const seasonSwitches = parseInt(localStorage.getItem("f1_season_subtab_switches") ? localStorage.getItem("f1_season_subtab_switches") : "0");
       const lbRefreshes = parseInt(localStorage.getItem("f1_leaderboard_refresh_count") ? localStorage.getItem("f1_leaderboard_refresh_count") : "0");
+      const favTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || "ferrari";
+      const raceNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || "16";
+
+      let localTickets = {};
+      try {
+        localTickets = JSON.parse(localStorage.getItem(`f1_user_tickets_${currentUserId}`) || "{}");
+      } catch (e) {}
 
       let visitedTabs = [];
       try {
@@ -2041,6 +2227,9 @@
             season_switches: seasonSwitches,
             visited_tabs_count: visitedTabs.length,
             lb_refreshes: lbRefreshes,
+            fav_team: favTeam,
+            race_number: raceNum,
+            tickets: localTickets,
             flags
           })
         });
@@ -2050,6 +2239,15 @@
           localStorage.setItem(`f1_bonus_pts_${currentUserId}`, String(p.bonusPts ? p.bonusPts : 0));
           if (p.maxPtsEver) {
             localStorage.setItem(`f1_max_pts_ever_${currentUserId}`, String(p.maxPtsEver));
+          }
+          if (p.favTeam) {
+            localStorage.setItem(`f1_fan_team_${currentUserId}`, p.favTeam);
+          }
+          if (p.raceNumber) {
+            localStorage.setItem(`f1_fan_num_${currentUserId}`, String(p.raceNumber));
+          }
+          if (p.tickets && typeof p.tickets === "object") {
+            localStorage.setItem(`f1_user_tickets_${currentUserId}`, JSON.stringify(p.tickets));
           }
           if (p.bestReaction && Number(p.bestReaction) > 0) {
             if (localReact === 0 ? true : (Number(p.bestReaction) < localReact)) {
@@ -2386,6 +2584,12 @@
 
         if (data.success) {
           localStorage.setItem(`f1_pred_v2_${currentUserId}_r${currentRound}`, JSON.stringify({ p1, fl, ts: Date.now() }));
+          try {
+            const tMap = JSON.parse(localStorage.getItem(`f1_user_tickets_${currentUserId}`) || "{}");
+            if (tMap[currentRound] !== "paddock") tMap[currentRound] = "vip";
+            localStorage.setItem(`f1_user_tickets_${currentUserId}`, JSON.stringify(tMap));
+          } catch (e) {}
+
           document.getElementById("pred-p1-select").disabled = true;
           document.getElementById("pred-fl-select").disabled = true;
           btn.innerText = "Прогноз успешно зафиксирован ✓";
@@ -3106,7 +3310,7 @@
       else modal.classList.remove("active");
     }
 
-        function switchMainTab(tabName, btnEl) {
+    function switchMainTab(tabName, btnEl) {
       try {
         if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
       } catch (e) {}
@@ -3151,6 +3355,179 @@
       }
     }
 
+    // =========================================================================
+    // ЛОГИКА ИМЕННОГО ПАСПОРТА БОЛЕЛЬЩИКА (F1 FAN ID) И ПАМЯТНЫХ БИЛЕТОВ
+    // =========================================================================
+    const FAN_ID_TEAMS = {
+      ferrari:  { name: "SCUDERIA FERRARI", color: "#E80020" },
+      mclaren:  { name: "MCLAREN F1 TEAM",  color: "#FF8000" },
+      mercedes: { name: "MERCEDES-AMG F1",  color: "#00A19B" },
+      redbull:  { name: "RED BULL RACING",  color: "#1E41FF" },
+      aston:    { name: "ASTON MARTIN F1",  color: "#229971" },
+      williams: { name: "WILLIAMS RACING",  color: "#00A0E9" },
+      alpine:   { name: "ALPINE F1 TEAM",   color: "#0090FF" },
+      audi:     { name: "AUDI F1 TEAM",     color: "#00C853" },
+      rb:       { name: "RACING BULLS",     color: "#2B4562" },
+      haas:     { name: "HAAS F1 TEAM",     color: "#555966" }
+    };
+
+    function applyFanIdCardVisuals(teamKey, raceNum, userId) {
+      const teamInfo = FAN_ID_TEAMS[teamKey] || FAN_ID_TEAMS.ferrari;
+      const cardEl = document.getElementById("fanIdCardContainer");
+      const wmEl = document.getElementById("fanIdNumberWatermark");
+      const badgeEl = document.getElementById("fanIdTeamNameBadge");
+      const licEl = document.getElementById("fanIdLicenseCode");
+
+      if (cardEl) {
+        cardEl.style.background = `linear-gradient(135deg, ${teamInfo.color} 0%, #14161e 118%)`;
+      }
+      if (wmEl) wmEl.innerText = `#${raceNum}`;
+      if (badgeEl) badgeEl.innerText = teamInfo.name;
+      if (licEl) {
+        const shortId = String(userId).replace(/\D/g, "").slice(-4).padStart(4, "0");
+        licEl.innerText = `FIA PASS • 2026-${shortId}`;
+      }
+    }
+
+    function openFanIdEditorModal() {
+      const curTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || "ferrari";
+      const curNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || "16";
+      const sel = document.getElementById("fanIdTeamSelect");
+      const inp = document.getElementById("fanIdNumberInput");
+      if (sel) sel.value = curTeam;
+      if (inp) inp.value = curNum;
+      document.getElementById("fanIdEditorModal").classList.add("active");
+    }
+
+    function closeFanIdEditorModal() {
+      document.getElementById("fanIdEditorModal").classList.remove("active");
+    }
+
+    async function saveFanIdSettings() {
+      const teamVal = document.getElementById("fanIdTeamSelect")?.value || "ferrari";
+      let numVal = parseInt(document.getElementById("fanIdNumberInput")?.value || "16", 10);
+      if (isNaN(numVal) || numVal < 1 || numVal > 99) numVal = 16;
+
+      localStorage.setItem(`f1_fan_team_${currentUserId}`, teamVal);
+      localStorage.setItem(`f1_fan_num_${currentUserId}`, String(numVal));
+      closeFanIdEditorModal();
+      if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+      renderGarageProfileData();
+      await syncCloudUserProfile();
+    }
+
+    function shareFanPassportLink() {
+      const shareUrl = `https://t.me/${BOT_USERNAME}?startapp=passport_${currentUserId}`;
+      const rankTxt = document.getElementById("garageUserRank")?.innerText || "Пилот F1";
+      const ptsTxt = document.getElementById("garageStatPts")?.innerText || "0 PTS";
+      const shareText = `🪪 Мой паспорт болельщика F1!\nРанг: ${rankTxt} • Баланс: ${ptsTxt}\nОформи свой пропуск в паддок:`;
+      const fullShareLink = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+
+      if (tg?.openTelegramLink) {
+        tg.openTelegramLink(fullShareLink);
+      } else {
+        window.open(fullShareLink, "_blank");
+      }
+    }
+
+    async function checkAndOpenSharedPassport() {
+      const startParam = tg?.initDataUnsafe?.start_param || new URLSearchParams(window.location.search).get("tgWebAppStartParam") || "";
+      if (!startParam.startsWith("passport_")) return;
+
+      const targetUid = startParam.replace("passport_", "").trim();
+      if (!targetUid) return;
+
+      try {
+        const res = await fetch(`${WORKER_URL}/api/user/passport/${encodeURIComponent(targetUid)}`);
+        const data = await res.json();
+        if (!data.success || !data.passport) return;
+
+        const p = data.passport;
+        const teamInfo = FAN_ID_TEAMS[p.favTeam] || FAN_ID_TEAMS.ferrari;
+        const rankName = getRankTitle(p.totalPoints);
+        const shortId = String(p.user_id).replace(/\D/g, "").slice(-4).padStart(4, "0");
+
+        const bodyEl = document.getElementById("publicPassportCardBody");
+        if (bodyEl) {
+          bodyEl.innerHTML = `
+            <div class="fan-id-card" style="background: linear-gradient(135deg, ${teamInfo.color} 0%, #14161e 118%); margin-bottom:12px;">
+              <div class="fan-id-watermark">#${p.raceNumber}</div>
+              <div class="fan-id-top">
+                <span class="fan-id-chip">FIA PASS • 2026-${shortId}</span>
+                <span class="fan-id-chip">${teamInfo.name}</span>
+              </div>
+              <div style="position:relative; z-index:2;">
+                <div style="font-size:20px; font-weight:900;">${p.name}</div>
+                <div style="font-size:12px; opacity:0.8; margin-top:2px;">${rankName} • №${p.raceNumber}</div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; background:rgba(0,0,0,0.3); padding:10px; border-radius:12px; text-align:center;">
+                  <div><div style="font-size:15px; font-weight:900;">${p.totalPoints}</div><div style="font-size:10px; opacity:0.75;">PTS</div></div>
+                  <div><div style="font-size:15px; font-weight:900;">${p.ticketsCount}</div><div style="font-size:10px; opacity:0.75;">Билетов</div></div>
+                  <div><div style="font-size:15px; font-weight:900;">${p.unlockedCount}/28</div><div style="font-size:10px; opacity:0.75;">Трофеев</div></div>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById("publicPassportModal").classList.add("active");
+        }
+      } catch (e) {}
+    }
+
+    function updateAndRenderVirtualTickets() {
+      const grid = document.getElementById("garageTicketsGrid");
+      const badge = document.getElementById("garageTicketsCounterBadge");
+      const races = (window.currentLoadedRaces && window.currentLoadedRaces.length > 0) ? window.currentLoadedRaces : DEFAULT_RACES_CALENDAR;
+
+      let tickets = {};
+      try { tickets = JSON.parse(localStorage.getItem(`f1_user_tickets_${currentUserId}`) || "{}"); } catch (e) {}
+
+      const curRound = String(window.activeRaceRound || "");
+      if (curRound) {
+        const hasPred = Boolean(localStorage.getItem(`f1_pred_v2_${currentUserId}_r${curRound}`));
+        const curTier = tickets[curRound];
+        if (hasPred && curTier !== "paddock") {
+          tickets[curRound] = "vip";
+        } else if (!curTier) {
+          tickets[curRound] = "standard";
+        }
+        localStorage.setItem(`f1_user_tickets_${currentUserId}`, JSON.stringify(tickets));
+      }
+
+      const earnedCount = Object.keys(tickets).length;
+      if (badge) badge.innerText = `${earnedCount} / ${races.length}`;
+      if (!grid) return;
+
+      grid.innerHTML = races.map(r => {
+        const roundStr = String(r.round);
+        const tier = tickets[roundStr] || null;
+        let cardCls = "ticket-stub";
+        let stampTxt = "🔒 Не посещён";
+
+        if (tier === "paddock") {
+          cardCls += " earned paddock";
+          stampTxt = "👑 PADDOCK CLUB";
+        } else if (tier === "vip") {
+          cardCls += " earned vip";
+          stampTxt = "⭐ VIP ПРОГНОЗ";
+        } else if (tier === "standard") {
+          cardCls += " earned";
+          stampTxt = "✓ ATTENDED";
+        }
+
+        return `
+          <div class="${cardCls}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:10px; font-weight:900; color:var(--accent);">ЭТАП ${String(roundStr).padStart(2, "0")}</span>
+                <span style="font-size:10px; color:var(--text-muted); font-weight:700;">${r.date || ""}</span>
+              </div>
+              <div style="font-size:13px; font-weight:900; color:var(--text); margin-top:4px; line-height:1.2;">${r.name}</div>
+              <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">${r.circuit}</div>
+            </div>
+            <div class="ticket-stamp">${stampTxt}</div>
+          </div>
+        `;
+      }).join("");
+    }
 
     // =========================================================================
     // ЛОГИКА ЭКРАНА "ГАРАЖ" (ПРОГРЕСС РАНГОВ, МОДАЛКА КАРЬЕРЫ, 28 ДОСТИЖЕНИЙ)
@@ -3279,9 +3656,12 @@
       const fullName = `${fName} ${lName}`.trim();
       const realName = fullName ? fullName : "Пилот Формулы-1";
       const realHandle = tgUser.username ? `@${tgUser.username}` : `ID: ${currentUserId}`;
+      const favTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || "ferrari";
+      const raceNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || "16";
 
       if (nameEl) nameEl.innerText = realName;
-      if (handleEl) handleEl.innerText = `${realHandle} • Участник сезона`;
+      if (handleEl) handleEl.innerText = `${realHandle} • №${raceNum}`;
+      applyFanIdCardVisuals(favTeam, raceNum, currentUserId);
 
       if (tgUser.photo_url) {
         avatarEl.innerHTML = `<img src="${tgUser.photo_url}" style="width:100%; height:100%; object-fit:cover;">`;
@@ -3290,6 +3670,11 @@
       }
 
       await syncCloudUserProfile();
+
+      const updatedTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || favTeam;
+      const updatedNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || raceNum;
+      if (handleEl) handleEl.innerText = `${realHandle} • №${updatedNum}`;
+      applyFanIdCardVisuals(updatedTeam, updatedNum, currentUserId);
 
       const savedBase = localStorage.getItem(`f1_user_base_points_${currentUserId}`);
       const savedPreds = localStorage.getItem(`f1_db_preds_count_${currentUserId}`);
@@ -3319,6 +3704,8 @@
       if (rankEl) {
         rankEl.innerText = calculateUserRankAndRoadmap(totalUserPts, currentUserId);
       }
+
+      updateAndRenderVirtualTickets();
 
       const snapshot = {
         userPts: totalUserPts,
@@ -3452,7 +3839,7 @@
       }).join("");
     }
 
-        function openViewScreen(screenName) {
+    function openViewScreen(screenName) {
       if (screenName !== "season") {
         if (typeof stopLiveRadarPolling === "function") stopLiveRadarPolling();
         const liveBlock = document.getElementById("seasonSubLive");
@@ -3469,7 +3856,6 @@
       }
       window.scrollTo(0, 0);
     }
-
 
     function switchSeasonSubTab(subTab, btn) {
       document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
@@ -3727,12 +4113,14 @@
         }
 
         window.currentLoadedRaces = racesList;
+        updateAndRenderVirtualTickets();
         initPredictionGame(driversData, racesList);
       } catch (e) {
         window.currentLoadedDrivers = DEFAULT_DRIVERS_DATA;
         window.currentLoadedRaces = DEFAULT_RACES_CALENDAR;
         renderDriversList(DEFAULT_DRIVERS_DATA);
         renderCalendarList(DEFAULT_RACES_CALENDAR);
+        updateAndRenderVirtualTickets();
         initPredictionGame(DEFAULT_DRIVERS_DATA, DEFAULT_RACES_CALENDAR);
         initDynamicWeekendSessions(null);
       }
@@ -3789,7 +4177,6 @@
         evt.preventDefault();
         evt.stopPropagation();
       }
-      // Скрываем мобильную клавиатуру при нажатии на стрелочку, чтобы она не перекрывала список
       if (document.activeElement && typeof document.activeElement.blur === "function") {
         document.activeElement.blur();
       }
@@ -3839,7 +4226,6 @@
       if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
     }
 
-    // Закрытие мобильной клавиатуры и выпадающих списков при касании любого места вне полей ввода
     document.addEventListener("touchstart", (e) => {
       const t = e.target;
       if (!t.closest(".combo-field-wrap")) {
@@ -4578,7 +4964,7 @@
       }
     }
 
-        // =========================================================================
+    // =========================================================================
     // ДВИЖОК LIVE RADAR & TIMING TOWER (ОПТИМИЗИРОВАНО ДЛЯ ТЕЛЕФОНА И ПК)
     // =========================================================================
     let liveRadarState = {
@@ -4691,7 +5077,6 @@
     }
 
     function startLiveRadarPolling() {
-      // Прячем блок педалей/передач, если он остался в HTML
       const hudBox = document.querySelector("#seasonSubLive .telemetry-hud");
       if (hudBox) hudBox.style.display = "none";
 
@@ -4720,7 +5105,6 @@
       }, 4000);
 
       if (liveRadarState.animTimer) clearInterval(liveRadarState.animTimer);
-      // 12 кадров в секунду вместо 60: плавно для глаза и 0% нагрузки на телефон!
       liveRadarState.animTimer = setInterval(renderRadarCarsSvgStep, 85);
     }
 
@@ -4761,8 +5145,7 @@
         clearTimeout(timeoutId);
         if (!liveRadarState.active) return;
 
-        // 1. Проверяем флаги и сообщения дирекции гонки (/api/race-control)
-        let trackFlag = "CLEAR"; // CLEAR, YELLOW, VSC, SC, RED, FINISHED
+        let trackFlag = "CLEAR";
         let lastRcMessage = "";
 
         if (rcRes && rcRes.ok) {
@@ -4805,7 +5188,6 @@
           } catch (e) {}
         }
 
-        // 2. Разбираем данные сессии, кругов, позиций и шин (/api/leaderboard)
         if (lbRes && lbRes.ok) {
           const lbJson = await lbRes.json();
 
@@ -5119,9 +5501,9 @@
     async function initAppRouting() {
       try {
         initThemeAndPreferences();
-        // ВАЖНО: loadAndApplyAiPatches() отключен при старте, чтобы старый патч из БД не ломал верстку на телефоне!
         loadCatalogDatabase();
         syncCloudUserProfile();
+        checkAndOpenSharedPassport();
 
         const hasBetaAccess = isAdmin;
         let globalVersion = "v1";
