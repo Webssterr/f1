@@ -106,6 +106,7 @@
       margin-bottom: 16px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.03);
       overflow: hidden;
+      position: relative;
     }
     .hero-stage-badge {
       display: inline-flex;
@@ -132,7 +133,7 @@
       margin-bottom: 16px;
     }
     .t-col { display: flex; flex-direction: column; }
-    .t-val { font-size: 44px; font-weight: 900; line-height: 0.95; letter-spacing: -1.5px; color: var(--text); }
+    .t-val { font-size: 44px; font-weight: 900; line-height: 0.95; letter-spacing: -1.5px; color: var(--text); font-variant-numeric: tabular-nums; }
     .t-lbl { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
 
     .track-viewport {
@@ -261,7 +262,10 @@
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease;
     }
+    .leader-card:active { transform: scale(0.99); }
     .leader-bg-num {
       position: absolute;
       right: -8px;
@@ -279,40 +283,203 @@
     .leader-pts { font-size: 38px; font-weight: 900; }
     .leader-wins { font-size: 12px; color: #a0a6b5; }
 
+    /* ================= РАСКРЫВАЮЩИЕСЯ ПЛАШКИ ПИЛОТОВ И КАЛЕНДАРЯ ================= */
     .stand-item {
       background: var(--card-bg);
       border-radius: 16px;
       padding: 12px 16px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       border: 1px solid var(--border);
       margin-bottom: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .stand-item:active { transform: scale(0.99); }
+    .stand-item.expanded { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14); }
+    .stand-item-main {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 2;
     }
     .stand-pos { font-size: 16px; font-weight: 900; width: 32px; color: var(--text-muted); }
     .stand-pos.top { color: var(--accent); }
-    .stand-details { flex: 1; }
+    .stand-details { flex: 1; min-width: 0; }
     .stand-name { font-size: 15px; font-weight: 800; color: var(--text); }
     .stand-team { font-size: 12px; color: var(--text-muted); }
     .stand-pts { font-size: 16px; font-weight: 900; color: var(--text); }
 
+    .expand-chevron {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: 8px;
+      transition: transform 0.25s ease;
+      display: inline-block;
+    }
+    .expanded .expand-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .card-expand-drawer {
+      display: none;
+      width: 100%;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      animation: f1FadeIn 0.22s ease;
+      position: relative;
+      z-index: 3;
+    }
+    .stand-item.expanded .card-expand-drawer,
+    .leader-card.expanded .card-expand-drawer,
+    .cal-card.expanded .card-expand-drawer {
+      display: block;
+    }
+    .leader-card .card-expand-drawer {
+      border-top-color: rgba(255, 255, 255, 0.16);
+      background: rgba(12, 14, 20, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .driver-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .driver-stat-pill {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .leader-card .driver-stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .driver-stat-pill-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .leader-card .driver-stat-pill-lbl { color: rgba(255, 255, 255, 0.65); }
+    .driver-stat-pill-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 3px;
+    }
+    .leader-card .driver-stat-pill-val { color: #ffffff; }
+
+    /* Карточки календаря с опциональным затемнённым фоном трассы */
     .cal-card {
       background: var(--card-bg);
       border-radius: 16px;
       padding: 14px 16px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       border: 1px solid var(--border);
       margin-bottom: 8px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .cal-card.past { opacity: 0.5; background: var(--card-sub); }
+    .cal-card:active { transform: scale(0.99); }
+    .cal-card.past { opacity: 0.58; background: var(--card-sub); }
+    .cal-card.past.expanded { opacity: 1; }
     .cal-card.current { border: 2px solid var(--accent); background: var(--card-bg); opacity: 1; }
+    .cal-card.expanded { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14); }
+    .cal-card.has-custom-bg {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .cal-card.has-custom-bg .cal-info h4,
+    .cal-card.has-custom-bg .cal-round,
+    .cal-card.has-custom-bg .expand-chevron { color: #ffffff; }
+    .cal-card.has-custom-bg .cal-info span { color: rgba(255, 255, 255, 0.8); }
+    .cal-card.has-custom-bg .cal-spec-box {
+      background: rgba(12, 14, 20, 0.72);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .cal-card.has-custom-bg .cal-spec-box h6 { color: rgba(255, 255, 255, 0.72); }
+    .cal-card.has-custom-bg .cal-spec-box p { color: #ffffff; }
+    .cal-card.has-custom-bg .cal-mini-track-box {
+      background: rgba(12, 14, 20, 0.72);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .cal-card-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
     .cal-round { font-size: 16px; font-weight: 900; width: 30px; color: var(--text-muted); }
     .cal-card.current .cal-round { color: var(--accent); }
     .cal-info h4 { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); }
     .cal-info span { font-size: 12px; color: var(--text-muted); }
 
-    /* ================= СТИЛИ ВКЛАДКИ ИГРЫ ================= */
+    .cal-expand-drawer {
+      display: none;
+      width: 100%;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(128, 128, 128, 0.25);
+      animation: f1FadeIn 0.22s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .cal-card.expanded .cal-expand-drawer { display: block; }
+
+    .cal-mini-track-box {
+      width: 100%;
+      height: 112px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      padding: 8px;
+    }
+    .cal-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .cal-spec-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+    .cal-spec-box h6 {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .cal-spec-box p {
+      margin: 3px 0 0 0;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    /* ================= СТИЛИ ВКЛАДКИ ИГРЫ (ВКЛЮЧАЯ РУЛЕТКУ И ТАМАГОЧИ) ================= */
     .games-subtabs-nav {
       display: flex;
       gap: 8px;
@@ -322,13 +489,13 @@
     }
     .games-subtab-btn {
       flex: 1;
-      min-width: 95px;
-      padding: 11px 12px;
+      min-width: 92px;
+      padding: 11px 10px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--card-bg);
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
@@ -393,7 +560,28 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      position: relative;
+      overflow: hidden;
     }
+    .pred-stage-card.has-custom-bg {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .pred-stage-card.has-custom-bg > * {
+      position: relative;
+      z-index: 2;
+    }
+    .pred-stage-card.has-custom-bg .pred-driver-select {
+      background: rgba(14, 16, 22, 0.85);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .pred-stage-card.has-custom-bg .pred-info-note {
+      background: rgba(14, 16, 22, 0.76);
+      color: #e4e7f0;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
     .pred-driver-select {
       width: 100%;
       background: var(--input-bg);
@@ -456,9 +644,24 @@
       border-radius: 12px;
       font-size: 13px;
     }
+    .pred-leaderboard-item.top-gold {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.28), rgba(255, 179, 0, 0.08));
+      border-color: rgba(255, 215, 0, 0.65);
+      box-shadow: 0 4px 14px rgba(255, 215, 0, 0.14);
+    }
+    .pred-leaderboard-item.top-silver {
+      background: linear-gradient(135deg, rgba(210, 220, 235, 0.26), rgba(140, 155, 175, 0.08));
+      border-color: rgba(195, 205, 220, 0.6);
+      box-shadow: 0 4px 14px rgba(180, 195, 215, 0.12);
+    }
+    .pred-leaderboard-item.top-bronze {
+      background: linear-gradient(135deg, rgba(205, 127, 50, 0.26), rgba(150, 82, 28, 0.08));
+      border-color: rgba(205, 127, 50, 0.6);
+      box-shadow: 0 4px 14px rgba(205, 127, 50, 0.12);
+    }
     .pred-leaderboard-item.is-me {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: -1px;
     }
     .pred-rank-badge {
       min-width: 24px;
@@ -472,9 +675,9 @@
       color: var(--text);
       background: var(--border);
     }
-    .rank-1 { background: #ffd700; color: #000; }
-    .rank-2 { background: #c0c0c0; color: #000; }
-    .rank-3 { background: #cd7f32; color: #fff; }
+    .rank-1 { background: linear-gradient(135deg, #ffe55c, #d49b00); color: #000; }
+    .rank-2 { background: linear-gradient(135deg, #f2f5f9, #9aa4b2); color: #000; }
+    .rank-3 { background: linear-gradient(135deg, #e59a52, #9c5318); color: #fff; }
 
     /* Стили Стартовых Огней */
     .lights-display-board {
@@ -573,6 +776,114 @@
     .wheel-fr { top: 20px; right: 36px; }
     .wheel-rl { bottom: 20px; left: 36px; }
     .wheel-rr { bottom: 20px; right: 36px; }
+
+    /* Рулетка PTS и Тамагочи-гонщик */
+    .roulette-wheel-box {
+      background: linear-gradient(145deg, #171a24, #0d0f15);
+      border: 2px solid rgba(255, 59, 48, 0.35);
+      border-radius: 20px;
+      padding: 20px 14px;
+      text-align: center;
+      color: #ffffff;
+      margin: 6px 0;
+    }
+    .roulette-number-display {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1;
+      color: #ffd700;
+      text-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
+    .roulette-chances-table {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .roulette-chance-chip {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+    .tama-paddock-stage {
+      background: linear-gradient(180deg, rgba(255, 59, 48, 0.08), var(--card-sub));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tama-scene-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .tama-pilot-avatar {
+      font-size: 36px;
+      line-height: 1;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--card-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .tama-car-badge {
+      padding: 10px 12px;
+      border-radius: 14px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+      flex-shrink: 0;
+    }
+    .tama-bars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .tama-meter-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .tama-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .tama-action-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s, border-color 0.2s;
+    }
+    .tama-action-btn:active { transform: scale(0.97); }
+    .tama-action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     /* Сортировка элементов в Архиве */
     .archive-reorder-ctrls {
@@ -816,7 +1127,7 @@
       display: none;
     }
 
-    /* ================= СТИЛИ ЭКРАНА "ГАРАЖ", РАНГОВ И 28 ТРОФЕЕВ ================= */
+    /* ================= СТИЛИ ЭКРАНА "ГАРАЖ", РАНГОВ И ТРОФЕЕВ ================= */
     .garage-profile-card {
       background: linear-gradient(135deg, rgba(255, 59, 48, 0.16), var(--card-bg));
       border: 1px solid rgba(255, 59, 48, 0.35);
@@ -931,8 +1242,11 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.12s;
     }
+    .trophy-collection-bar:active { transform: scale(0.99); }
     .trophy-collection-top {
       display: flex;
       justify-content: space-between;
@@ -942,13 +1256,15 @@
       margin-bottom: 8px;
     }
     .trophy-filter-tabs {
-      display: flex;
+      display: none;
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-top: 10px;
+      margin-bottom: 12px;
       -webkit-overflow-scrolling: touch;
     }
+    .trophy-filter-tabs.open { display: flex; animation: f1FadeIn 0.2s ease; }
     .trophy-filter-btn {
       border: 1px solid var(--border);
       background: var(--card-sub);
@@ -969,11 +1285,31 @@
     }
 
     .achievements-grid {
-      display: grid;
+      display: none;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-bottom: 8px;
     }
+    .achievements-grid.open { display: grid; animation: f1FadeIn 0.22s ease; }
+
+    .hall-of-fame-season-card {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), var(--card-sub));
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .hall-of-fame-winner-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      margin-top: 6px;
+      font-size: 12.5px;
+    }
+
     .achievement-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -1413,15 +1749,19 @@
     </div>
 
     <div id="seasonSubStandings">
-      <div class="leader-card">
+      <div class="leader-card" id="leaderCardContainer" onclick="toggleDriverCardExpand('leader')">
         <div class="leader-bg-num">01</div>
-        <div class="leader-badge">Лидер сезона 2026</div>
-        <h3 class="leader-name" id="leaderNameDisplay">—</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; position:relative; z-index:2;">
+          <div class="leader-badge" style="margin-bottom:0;">Лидер сезона 2026</div>
+          <span class="expand-chevron" style="color:rgba(255,255,255,0.75);">▼</span>
+        </div>
+        <h3 class="leader-name" id="leaderNameDisplay" style="margin-top:8px;">—</h3>
         <div class="leader-team" id="leaderTeamDisplay">—</div>
         <div class="leader-pts-row">
           <span class="leader-pts" id="leaderPointsDisplay">0</span>
           <span class="leader-wins" id="leaderWinsDisplay">0 побед</span>
         </div>
+        <div class="card-expand-drawer" id="leaderExpandDrawer" onclick="event.stopPropagation()"></div>
       </div>
       <div id="driversStandingsList"></div>
     </div>
@@ -1470,12 +1810,15 @@
       </div>
     </div>
   </div>
+
   <!-- ================= 4. ЭКРАН: ИГРЫ F1 ================= -->
   <div id="view-games" class="view-screen">
     <div class="games-subtabs-nav" id="gamesSubtabsNav">
       <button class="games-subtab-btn active" onclick="switchGamesSubTab('pred', this)">🏎️ Предикшн</button>
       <button class="games-subtab-btn" onclick="switchGamesSubTab('lights', this)">🚦 Огни</button>
       <button class="games-subtab-btn" onclick="switchGamesSubTab('pitstop', this)">🔧 Пит-стоп</button>
+      <button class="games-subtab-btn" onclick="switchGamesSubTab('roulette', this)">🎰 Рулетка</button>
+      <button class="games-subtab-btn" onclick="switchGamesSubTab('tamagotchi', this)">👾 Гонщик</button>
     </div>
 
     <!-- Подвкладка 1: Предикшн V2 -->
@@ -1483,14 +1826,17 @@
       <div class="f1-pred-container">
         <div class="pred-score-card">
           <div>
-            <div style="font-size:11px; color:rgba(255,255,255,0.65); text-transform:uppercase; font-weight:800;">Ваш баланс очков</div>
-            <div class="pred-score-val"><span id="predUserPointsVal">0</span> <span style="font-size:14px; color:var(--accent); font-weight:800;">PTS</span></div>
+            <div style="font-size:11px; color:rgba(255,255,255,0.65); text-transform:uppercase; font-weight:800;">Ваш баланс (Общий / Сезон)</div>
+            <div class="pred-score-val"><span id="predUserPointsVal">0</span> <span style="font-size:14px; color:var(--accent); font-weight:800;">PTS</span> <span style="font-size:13px; color:rgba(255,255,255,0.75); font-weight:700;" id="predSeasonPtsSub">(Сезон: 0 PTS)</span></div>
           </div>
           <span class="f1-pred-badge f1-badge-active" id="predRoundBadge" onclick="handleSecretSimTap()">Раунд 18 / 23 • Сезон 2026</span>
         </div>
 
-        <div class="pred-stage-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="pred-stage-card" id="predStageCardBox">
+          <div id="predStageBgLayer" style="display:none; position:absolute; inset:0; background-size:cover; background-position:center; z-index:0; pointer-events:none;"></div>
+          <div id="predStageDimLayer" style="display:none; position:absolute; inset:0; background:rgba(10,12,18,0.68); z-index:1; pointer-events:none;"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div>
               <div style="font-size:11px; color:var(--accent); font-weight:800; text-transform:uppercase;" id="predStageSubLabel">Актуальный этап</div>
               <div style="font-size:18px; font-weight:900;" id="predStageTitleDisplay">Гран-при США</div>
@@ -1498,17 +1844,17 @@
             <span class="f1-pred-badge f1-badge-active" id="predStatusBadge">Открыт</span>
           </div>
 
-          <div style="font-size:11.5px; color:var(--text-muted); line-height:1.35; background:var(--card-sub); padding:10px 12px; border-radius:12px; border:1px solid var(--border);">
-            🎯 <b>Правила начисления:</b> Если выбранный пилот финиширует на <b>1 месте — +25 очков</b>, на <b>2 месте — +18 очков</b>, на <b>3 месте — +16 очков</b>! За угаданный <b>Быстрейший круг — +10 очков</b>, и <b>+5 очков</b> каждому за участие.
+          <div class="pred-info-note" style="font-size:11.5px; color:var(--text-muted); line-height:1.35; background:var(--card-sub); padding:10px 12px; border-radius:12px; border:1px solid var(--border);">
+            🎯 <b>Правила начисления:</b> Голосовать можно <b>строго до начала гонки</b>. P1 — <b>+25 очков</b>, P2 — <b>+18 очков</b>, P3 — <b>+16 очков</b>, Быстрейший круг (FL) — <b>+10 очков</b>, участие — <b>+5 очков</b>.
           </div>
 
           <div>
-            <label style="font-size:12px; color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">🏆 Ваш фаворит на победу / подиум (P1: +25, P2: +18, P3: +16):</label>
+            <label style="font-size:12px; opacity:0.85; font-weight:700; display:block; margin-bottom:6px;">🏆 Ваш фаворит на победу / подиум:</label>
             <select id="pred-p1-select" class="pred-driver-select"></select>
           </div>
 
           <div>
-            <label style="font-size:12px; color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">⚡ Быстрейший круг (FL, +10 очков):</label>
+            <label style="font-size:12px; opacity:0.85; font-weight:700; display:block; margin-bottom:6px;">⚡ Быстрейший круг (FL, +10 очков):</label>
             <select id="pred-fl-select" class="pred-driver-select"></select>
           </div>
 
@@ -1517,14 +1863,14 @@
           </button>
         </div>
 
-        <!-- ПАНЕЛЬ РУЧНОГО РАСЧЕТА ОЧКОВ ЭТАПА (СТРОГО ТОЛЬКО ДЛЯ АДМИНА: ВЫБОР РАУНДА + ПОДИУМ P1-P3 + FL) -->
+        <!-- ПАНЕЛЬ РУЧНОГО РАСЧЕТА ОЧКОВ ЭТАПА -->
         <div id="adminSimPanelCard" class="pred-stage-card" style="display:none; border: 2px dashed var(--accent);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div style="font-size:14px; font-weight:900; color:var(--accent);">⚙️ Ручной расчет очков за этап</div>
             <span class="badge">ADMIN ONLY</span>
           </div>
           <div style="font-size:12px; color:var(--text-muted);">
-            Выбери этап (даже если уже начался следующий) и укажи реальный подиум (1–3 места) и быстрейший круг. Очки начислятся всем автоматически (P1: 25, P2: 18, P3: 16, FL: 10, Участие: 5):
+            Выбери этап и укажи реальный подиум (1–3 места) и быстрейший круг:
           </div>
 
           <div>
@@ -1563,11 +1909,6 @@
           <div id="predictionLeaderboardList" class="pred-leaderboard-list">
             <div style="text-align:center; padding:20px; color:var(--text-muted); font-size:13px;">Загрузка рейтинга игроков...</div>
           </div>
-        </div>
-
-        <div id="hallOfFameSeasonsCard" class="pred-leaderboard-card" style="display:none;">
-          <div style="font-size:15px; font-weight:900;">👑 Вечный Зал Славы (Чемпионы прошлых сезонов)</div>
-          <div id="hallOfFameSeasonsList" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
       </div>
     </div>
@@ -1628,9 +1969,98 @@
         </button>
       </div>
     </div>
+
+    <!-- Подвкладка 4: Рулетка PTS (от 0 до 50 с шансами) -->
+    <div id="tab-content-roulette" class="games-tab-content">
+      <div class="pred-stage-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:11px; color:var(--accent); font-weight:800; text-transform:uppercase;">Удача паддока</div>
+            <div style="font-size:18px; font-weight:900;">Рулетка PTS (0–50)</div>
+          </div>
+          <span class="f1-pred-badge f1-badge-active" id="rouletteCooldownBadge">Готова</span>
+        </div>
+
+        <div class="roulette-wheel-box">
+          <div style="font-size:11px; color:rgba(255,255,255,0.65); text-transform:uppercase; font-weight:800; margin-bottom:6px;">Выпавший выигрыш</div>
+          <div class="roulette-number-display" id="rouletteResultNum">0</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.75); margin-top:8px; font-weight:600;" id="rouletteStatusMsg">Крутите рулетку и забирайте PTS в общий зачёт!</div>
+        </div>
+
+        <div class="roulette-chances-table">
+          <div class="roulette-chance-chip"><span>0 PTS (Сход)</span><span style="color:var(--accent);">20%</span></div>
+          <div class="roulette-chance-chip"><span>5–10 PTS</span><span style="color:#34c759;">35%</span></div>
+          <div class="roulette-chance-chip"><span>15–25 PTS</span><span style="color:#ff9500;">28%</span></div>
+          <div class="roulette-chance-chip"><span>30–50 PTS</span><span style="color:#ffd700;">17%</span></div>
+        </div>
+
+        <button id="rouletteSpinBtn" class="pred-vote-btn" onclick="spinPtsRoulette()">🎰 Крутить рулетку</button>
+      </div>
+    </div>
+
+    <!-- Подвкладка 5: Тамагочи-гонщик (0–25 PTS за 1 зачётную гонку в сутки) -->
+    <div id="tab-content-tamagotchi" class="games-tab-content">
+      <div class="pred-stage-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <div style="font-size:11px; color:var(--accent); font-weight:800; text-transform:uppercase;">Личный протеже в боксах</div>
+            <div style="font-size:18px; font-weight:900;">Тамагочи-гонщик</div>
+          </div>
+          <span class="f1-pred-badge f1-badge-active" id="tamaDailyRaceBadge">Зачёт: 1/1</span>
+        </div>
+
+        <div>
+          <label style="font-size:12px; color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">🏎️ Выберите пилота из текущего пелотона:</label>
+          <select id="tamaDriverSelect" class="pred-driver-select" onchange="onTamagotchiDriverChange(this.value)"></select>
+        </div>
+
+        <div class="tama-paddock-stage">
+          <div class="tama-scene-row">
+            <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+              <div class="tama-pilot-avatar" id="tamaMoodAvatar">😎</div>
+              <div style="min-width:0;">
+                <div style="font-size:15px; font-weight:900; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="tamaPilotTitle">Пилот • Ур. 1</div>
+                <div style="font-size:11.5px; color:var(--text-muted); font-weight:700;" id="tamaPilotMoodText">Готов к заезду</div>
+              </div>
+            </div>
+            <div class="tama-car-badge" id="tamaCarBadge" style="background:#E80020;">F1 CAR</div>
+          </div>
+
+          <div class="tama-bars-grid">
+            <div class="tama-meter-box">
+              <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:800; color:var(--text-muted);"><span>⚡ ЭНЕРГИЯ</span><span id="tamaEnergyVal">100%</span></div>
+              <div class="rank-progress-bar-bg" style="margin-top:5px; height:6px;"><div class="rank-progress-bar-fill" id="tamaEnergyBar" style="width:100%; background:#34c759;"></div></div>
+            </div>
+            <div class="tama-meter-box">
+              <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:800; color:var(--text-muted);"><span>🏁 СКИЛЛ</span><span id="tamaSkillVal">10</span></div>
+              <div class="rank-progress-bar-bg" style="margin-top:5px; height:6px;"><div class="rank-progress-bar-fill" id="tamaSkillBar" style="width:10%; background:#0090FF;"></div></div>
+            </div>
+            <div class="tama-meter-box">
+              <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:800; color:var(--text-muted);"><span>🔥 НАСТРОЙ</span><span id="tamaMoraleVal">80%</span></div>
+              <div class="rank-progress-bar-bg" style="margin-top:5px; height:6px;"><div class="rank-progress-bar-fill" id="tamaMoraleBar" style="width:80%; background:#ff9500;"></div></div>
+            </div>
+          </div>
+
+          <div id="tamaRaceLogBox" style="background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:12px; color:var(--text); line-height:1.4; min-height:46px;">
+            Тренируйте пилота, давайте ему отдых и выводите на трассу. Зачётная гонка с начислением <b>0–25 PTS</b> доступна <b>1 раз в сутки</b>, внеплановые заезды идут без начисления PTS.
+          </div>
+        </div>
+
+        <div class="tama-actions-grid">
+          <button class="tama-action-btn" onclick="trainTamagotchiDriver('sim')">🏋️ Симулятор (+Скилл)</button>
+          <button class="tama-action-btn" onclick="trainTamagotchiDriver('phys')">🧠 Брифинг (+Настрой)</button>
+          <button class="tama-action-btn" onclick="restTamagotchiDriver()">🛋️ Отдых (+Энергия)</button>
+          <button class="tama-action-btn" id="tamaFreeRaceBtn" onclick="runTamagotchiRace(false)">🧪 Тренировочный заезд (0 PTS)</button>
+        </div>
+
+        <button id="tamaScoredRaceBtn" class="pred-vote-btn" onclick="runTamagotchiRace(true)">
+          🏁 Зачётная гонка дня (0–25 PTS)
+        </button>
+      </div>
+    </div>
   </div>
 
-  <!-- ================= 5. ЭКРАН: ГАРАЖ (ЗАЛ СЛАВЫ ПАДДОКА, ПРОГРЕСС РАНГОВ И 28 ТРОФЕЕВ) ================= -->
+  <!-- ================= 5. ЭКРАН: ГАРАЖ ================= -->
   <div id="view-garage" class="view-screen">
     <div class="garage-profile-card">
       <div class="garage-profile-top">
@@ -1658,8 +2088,9 @@
 
     <div class="garage-stats-grid">
       <div class="garage-stat-box">
-        <div class="garage-stat-lbl">Общий баланс</div>
+        <div class="garage-stat-lbl">Всего PTS (Общий)</div>
         <div class="garage-stat-val" id="garageStatPts">0 PTS</div>
+        <div style="font-size:10.5px; color:var(--accent); font-weight:800; margin-top:3px;" id="garageStatSeasonPts">За сезон: 0 PTS</div>
       </div>
       <div class="garage-stat-box">
         <div class="garage-stat-lbl">Рекорд реакции</div>
@@ -1675,15 +2106,16 @@
       </div>
     </div>
 
+    <!-- КОЛЛЕКЦИЯ ТРОФЕЕВ (СКРЫТА ДО НАЖАТИЯ НА ПРОГРЕСС) -->
     <div class="hero-card" style="padding: 18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 style="margin: 0; font-size: 17px; font-weight: 900;">🏆 Зал Славы Паддока</h3>
-        <span class="badge" id="garageTrophyCounterBadge">0 / 28</span>
+        <span class="badge" id="garageTrophyCounterBadge">0 / 40</span>
       </div>
 
-      <div class="trophy-collection-bar">
+      <div class="trophy-collection-bar" onclick="toggleAchievementsDrawer()" title="Нажмите, чтобы открыть или скрыть список трофеев">
         <div class="trophy-collection-top">
-          <span>Прогресс коллекции трофеев</span>
+          <span>Прогресс коллекции трофеев <span style="font-size:11px; color:var(--text-muted); font-weight:700;" id="trophyDrawerHint">(нажмите, чтобы открыть)</span></span>
           <span id="garageTrophyPercentText" style="color:var(--accent);">0%</span>
         </div>
         <div class="rank-progress-bar-bg">
@@ -1692,13 +2124,22 @@
       </div>
 
       <div class="trophy-filter-tabs" id="trophyFilterTabs">
-        <button class="trophy-filter-btn active" onclick="filterGarageAchievements('all', this)">Все (28)</button>
-        <button class="trophy-filter-btn" onclick="filterGarageAchievements('hardcore', this)">👑 Легендарные (3)</button>
-        <button class="trophy-filter-btn" onclick="filterGarageAchievements('medium', this)">🏎️ Средние (10)</button>
-        <button class="trophy-filter-btn" onclick="filterGarageAchievements('normal', this)">🏁 Обычные (15)</button>
+        <button class="trophy-filter-btn active" onclick="filterGarageAchievements('all', this)">Все (40)</button>
+        <button class="trophy-filter-btn" onclick="filterGarageAchievements('hardcore', this)">👑 Легендарные</button>
+        <button class="trophy-filter-btn" onclick="filterGarageAchievements('medium', this)">🏎️ Средние</button>
+        <button class="trophy-filter-btn" onclick="filterGarageAchievements('normal', this)">🏁 Обычные</button>
       </div>
 
       <div class="achievements-grid" id="garageAchievementsGrid"></div>
+    </div>
+
+    <!-- ВЕЧНЫЙ ЗАЛ СЛАВЫ ПО СЕЗОНАМ (ПОСЛЕ МЯГКОГО СБРОСА) -->
+    <div class="hero-card" id="garageHallOfFameCard" style="padding: 18px; display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin: 0; font-size: 17px; font-weight: 900;">👑 Зал Славы по сезонам</h3>
+        <span class="badge">АРХИВ СЕЗОНОВ</span>
+      </div>
+      <div id="garageHallOfFameList" style="display:flex; flex-direction:column; gap:10px;"></div>
     </div>
   </div>
 
@@ -1710,7 +2151,7 @@
         <button style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer;" onclick="toggleRankRoadmapModal(false)">✕</button>
       </div>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
-        Зарабатывайте очки (PTS) в прогнозах на этапы и открывайте трофеи в Гараже, чтобы продвигаться от Картингиста до Чемпиона Мира F1! За каждый новый ранг начисляется бонус <b>+50 PTS</b>.
+        Ранг рассчитывается из <b>общего баланса PTS</b> за всё время. Зарабатывайте очки в прогнозах, рулетке и зачётных гонках, чтобы двигаться от Картингиста до Чемпиона Мира F1!
       </div>
       <div id="rankRoadmapListContainer"></div>
       <button class="btn-action" onclick="toggleRankRoadmapModal(false)">Понятно</button>
@@ -1720,6 +2161,42 @@
   <!-- ================= 6. ПАНЕЛЬ АДМИНИСТРАТОРА ================= -->
   <div id="view-admin" class="view-screen">
     <button class="icon-circle-btn" style="width:auto; padding:0 14px; border-radius:12px; margin-bottom:14px; font-size:13px; font-weight:800;" onclick="navigateBackFromAdmin()">← Выйти из админки</button>
+
+    <!-- ФОНЫ ЭТАПОВ И ИКОНКИ КОМАНД КУБКА (ЗАГРУЗКА С ТЕЛЕФОНА) -->
+    <div class="hero-card" style="border: 1.5px solid var(--accent);">
+      <h3 style="margin:0 0 6px 0; font-size:17px; font-weight:900;">🖼️ Фоны этапов и иконки команд Кубка</h3>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.35;">
+        Загрузи картинку с телефона для фона конкретного Гран-при (используется в <b>Предикшне</b> и <b>Календаре</b> с мягким затемнением под яркий текст) или иконку для команды из <b>Кубка конструкторов</b>.
+      </div>
+
+      <label style="font-size:11px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:4px;">🏁 Этап Гран-при (фон Предикшна и Календаря):</label>
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;">
+        <select id="admStageBgRoundSelect" class="pred-driver-select" style="flex:1;" onchange="onAdminStageBgRoundChange()"></select>
+        <label class="icon-circle-btn" style="flex-shrink:0; cursor:pointer;" title="Загрузить фон этапа с телефона">
+          📁
+          <input type="file" id="admStageBgFileInput" accept="image/*" style="display:none;" onchange="handleStageBgUpload(event)">
+        </label>
+        <button type="button" class="icon-circle-btn" style="flex-shrink:0; font-size:13px;" onclick="clearStageBgImage()" title="Удалить фон этапа">🗑</button>
+      </div>
+      <div id="admStageBgPreviewWrap" style="display:none; position:relative; border-radius:12px; overflow:hidden; height:84px; margin-bottom:14px; border:1px solid var(--border);">
+        <img id="admStageBgPreviewImg" src="" style="width:100%; height:100%; object-fit:cover;">
+        <div style="position:absolute; inset:0; background:rgba(10,12,18,0.65); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:13px;">Пример текста поверх затемнённого фона</div>
+      </div>
+
+      <label style="font-size:11px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:4px;">🛡️ Команда Кубка конструкторов (иконка команды):</label>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <select id="admTeamIconSelect" class="pred-driver-select" style="flex:1;" onchange="onAdminTeamIconChange()"></select>
+        <label class="icon-circle-btn" style="flex-shrink:0; cursor:pointer;" title="Загрузить иконку команды с телефона">
+          📁
+          <input type="file" id="admTeamIconFileInput" accept="image/*" style="display:none;" onchange="handleTeamIconUpload(event)">
+        </label>
+        <button type="button" class="icon-circle-btn" style="flex-shrink:0; font-size:13px;" onclick="clearTeamIconImage()" title="Удалить иконку команды">🗑</button>
+      </div>
+      <div id="admTeamIconPreviewWrap" style="display:none; align-items:center; gap:10px; margin-top:10px; background:var(--card-sub); padding:8px 12px; border-radius:12px;">
+        <img id="admTeamIconPreviewImg" src="" style="width:36px; height:36px; border-radius:10px; object-fit:cover;">
+        <span style="font-size:12px; font-weight:700; color:var(--text-muted);">Иконка сохранена</span>
+      </div>
+    </div>
 
     <!-- ИИ-АГЕНТ -->
     <div class="hero-card" style="border: 2px solid var(--accent); background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-sub) 100%);">
@@ -1830,7 +2307,7 @@
       <h3 style="margin:0 0 6px 0; font-size:17px; font-weight:900;">🏆 Завершение сезона и Зал Славы (Мягкий сброс)</h3>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.4;">
         Активный сезон предикшнов: <b id="adminActiveSeasonText" style="color:var(--accent);">2026</b>.<br>
-        При переходе на новый сезон топ-3 лидеров текущего сезона навсегда записываются в <b>Вечный Зал Славы</b>, очки за прогнозы обнуляются для новой битвы, а <b>все открытые ачивки, звания и рекорды мини-игр остаются у игроков навсегда!</b>
+        При переходе на новый сезон топ-3 лидеров текущего сезона навсегда записываются в <b>Вечный Зал Славы</b>, очки сезона обнуляются для новой битвы, а <b>все открытые ачивки, звания и общий баланс PTS остаются у игроков навсегда!</b>
       </div>
       <input class="search-input" id="adminNextSeasonInput" placeholder="Новый сезон (например: 2027)" value="2027">
       <button class="btn-action" onclick="runAdminSoftSeasonReset()">👑 Заархивировать сезон в Зал Славы и начать новый</button>
@@ -1991,6 +2468,73 @@
     const isAdmin = (currentUserId === ADMIN_ID);
 
     // =========================================================================
+    // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ КАСТОМИЗАЦИИ (ФОНЫ ЭТАПОВ, ИКОНКИ КОМАНД, АЧИВКИ)
+    // =========================================================================
+    function getStageBackgroundsMap() {
+      try { return JSON.parse(localStorage.getItem("f1_stage_bg_map") || "{}"); } catch (e) { return {}; }
+    }
+    function saveStageBackgroundsMap(mapObj) {
+      try { localStorage.setItem("f1_stage_bg_map", JSON.stringify(mapObj)); } catch (e) {}
+    }
+
+    function getTeamIconsMap() {
+      try { return JSON.parse(localStorage.getItem("f1_team_icons_map") || "{}"); } catch (e) { return {}; }
+    }
+    function saveTeamIconsMap(mapObj) {
+      try { localStorage.setItem("f1_team_icons_map", JSON.stringify(mapObj)); } catch (e) {}
+    }
+
+    function getUserExtraPts() {
+      return parseInt(localStorage.getItem(`f1_extra_pts_${currentUserId}`) || "0", 10) || 0;
+    }
+    function addUserExtraPts(amount) {
+      const val = Math.max(0, Number(amount) || 0);
+      if (val <= 0) return;
+      const cur = getUserExtraPts() + val;
+      localStorage.setItem(`f1_extra_pts_${currentUserId}`, String(cur));
+      syncCloudUserProfile();
+      loadPredictionLeaderboard();
+    }
+
+    function incrementLocalCounter(key, amount = 1) {
+      const cur = parseInt(localStorage.getItem(key) || "0", 10) || 0;
+      localStorage.setItem(key, String(cur + amount));
+    }
+
+    function addUniqueSetItem(storageKey, value) {
+      if (!value) return;
+      try {
+        const arr = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (!arr.includes(String(value))) {
+          arr.push(String(value));
+          localStorage.setItem(storageKey, JSON.stringify(arr));
+        }
+      } catch (e) {}
+    }
+
+    function compressImageToDataUrl(file, maxW = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / (img.width || maxW));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
+            canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = evt.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
     // СЕРВЕРНАЯ СИНХРОНИЗАЦИЯ И ВАЛИДАЦИЯ ПРОФИЛЯ / АЧИВОК / HEARTBEAT
     // =========================================================================
     async function syncCloudUserProfile() {
@@ -2003,12 +2547,20 @@
       const loginStreak = parseInt(localStorage.getItem(`f1_login_streak_${currentUserId}`) ? localStorage.getItem(`f1_login_streak_${currentUserId}`) : "1");
       const seasonSwitches = parseInt(localStorage.getItem("f1_season_subtab_switches") ? localStorage.getItem("f1_season_subtab_switches") : "0");
       const lbRefreshes = parseInt(localStorage.getItem("f1_leaderboard_refresh_count") ? localStorage.getItem("f1_leaderboard_refresh_count") : "0");
+      const extraPts = getUserExtraPts();
 
       let visitedTabs = [];
       try {
         const vRaw = localStorage.getItem(`f1_visited_tabs_${currentUserId}`);
         visitedTabs = JSON.parse(vRaw ? vRaw : "[]");
       } catch (e) {}
+
+      let inspectedDrivers = [];
+      let inspectedCircuits = [];
+      let liveSwitchedDrivers = [];
+      try { inspectedDrivers = JSON.parse(localStorage.getItem(`f1_inspected_drivers_${currentUserId}`) || "[]"); } catch (e) {}
+      try { inspectedCircuits = JSON.parse(localStorage.getItem(`f1_inspected_circuits_${currentUserId}`) || "[]"); } catch (e) {}
+      try { liveSwitchedDrivers = JSON.parse(localStorage.getItem(`f1_live_drivers_set_${currentUserId}`) || "[]"); } catch (e) {}
 
       const flags = {
         falseStart: localStorage.getItem("f1_achievement_false_start") === "true",
@@ -2021,7 +2573,23 @@
         viewedCalendar: localStorage.getItem("f1_viewed_calendar_tab") === "true",
         kartingDriver: localStorage.getItem("f1_got_first_rank") === "true",
         pitPenalty: localStorage.getItem("f1_pit_had_penalty") === "true",
-        cleanFastPit: localStorage.getItem("f1_pit_clean_fast") === "true"
+        cleanFastPit: localStorage.getItem("f1_pit_clean_fast") === "true",
+        coldCalc: localStorage.getItem(`f1_ach_cold_calc_${currentUserId}`) === "true",
+        lastMinute: localStorage.getItem(`f1_ach_last_minute_${currentUserId}`) === "true",
+        supersonicLap: localStorage.getItem(`f1_ach_supersonic_lap_${currentUserId}`) === "true",
+        officialPass: localStorage.getItem(`f1_ach_official_pass_${currentUserId}`) === "true",
+        paddockAmbassador: localStorage.getItem(`f1_ach_paddock_ambassador_${currentUserId}`) === "true",
+        ticketCollector: localStorage.getItem(`f1_ach_ticket_collector_${currentUserId}`) === "true",
+        vipPerson: localStorage.getItem(`f1_ach_vip_person_${currentUserId}`) === "true",
+        grandSlamSeason: localStorage.getItem(`f1_ach_grand_slam_${currentUserId}`) === "true",
+        pelotonScout: inspectedDrivers.length >= 10,
+        circuitExpert: inspectedCircuits.length >= 10,
+        f1Archaeologist: localStorage.getItem(`f1_ach_archaeologist_${currentUserId}`) === "true",
+        sundayRitual: localStorage.getItem(`f1_ach_sunday_ritual_${currentUserId}`) === "true",
+        raceEngineer: liveSwitchedDrivers.length >= 5,
+        redFlagWitness: localStorage.getItem(`f1_ach_red_flag_witness_${currentUserId}`) === "true",
+        redBullCrew: localStorage.getItem(`f1_ach_redbull_crew_${currentUserId}`) === "true",
+        boxDisaster: localStorage.getItem(`f1_ach_box_disaster_${currentUserId}`) === "true"
       };
 
       try {
@@ -2041,6 +2609,7 @@
             season_switches: seasonSwitches,
             visited_tabs_count: visitedTabs.length,
             lb_refreshes: lbRefreshes,
+            extra_pts: extraPts,
             flags
           })
         });
@@ -2110,6 +2679,18 @@
         }
         localStorage.setItem(`f1_last_login_date_${currentUserId}`, todayStr);
         localStorage.setItem(`f1_login_streak_${currentUserId}`, String(streak));
+      }
+
+      if (now.getDay() === 0) {
+        const sunWeeks = JSON.parse(localStorage.getItem(`f1_sunday_weeks_${currentUserId}`) || "[]");
+        const weekKey = `${now.getFullYear()}-${Math.ceil((((now - new Date(now.getFullYear(), 0, 1)) / 86400000) + new Date(now.getFullYear(), 0, 1).getDay() + 1) / 7)}`;
+        if (!sunWeeks.includes(weekKey)) {
+          sunWeeks.push(weekKey);
+          localStorage.setItem(`f1_sunday_weeks_${currentUserId}`, JSON.stringify(sunWeeks));
+          if (sunWeeks.length >= 4) {
+            localStorage.setItem(`f1_ach_sunday_ritual_${currentUserId}`, "true");
+          }
+        }
       }
     }
 
@@ -2230,14 +2811,20 @@
       document.getElementById("tab-content-pred").classList.toggle("active", tabKey === "pred");
       document.getElementById("tab-content-lights").classList.toggle("active", tabKey === "lights");
       document.getElementById("tab-content-pitstop").classList.toggle("active", tabKey === "pitstop");
+      document.getElementById("tab-content-roulette").classList.toggle("active", tabKey === "roulette");
+      document.getElementById("tab-content-tamagotchi").classList.toggle("active", tabKey === "tamagotchi");
+
+      if (tabKey === "roulette") updateRouletteBadgeUI();
+      if (tabKey === "tamagotchi") initTamagotchiGameUI();
     }
 
     // =========================================================================
-    // ИГРА 1: ПРЕДИКШН V2 + АДМИН-РАСЧЕТ ПОДИУМА (P1: 25, P2: 18, P3: 16, FL: 10, УЧАСТИЕ: 5)
+    // ИГРА 1: ПРЕДИКШН V2 (СТРОГО ДО НАЧАЛА ГОНКИ + ФОН ЭТАПА + АДМИН-РАСЧЕТ)
     // =========================================================================
     window.activeRaceRound = "18";
     window.totalSeasonRounds = "23";
     window.activeRaceName = "Гран-при США";
+    window.activeRaceStartMs = 0;
 
     let simTapCounter = 0;
     let simTapTimer = null;
@@ -2277,6 +2864,30 @@
       loadPredictionLeaderboard();
     }
 
+    function applyPredictionStageBackground(roundStr) {
+      const bgLayer = document.getElementById("predStageBgLayer");
+      const dimLayer = document.getElementById("predStageDimLayer");
+      const cardBox = document.getElementById("predStageCardBox");
+      const mapObj = getStageBackgroundsMap();
+      const imgUrl = mapObj[String(roundStr)] || "";
+
+      if (imgUrl && bgLayer && dimLayer && cardBox) {
+        bgLayer.style.backgroundImage = `url("${imgUrl}")`;
+        bgLayer.style.display = "block";
+        dimLayer.style.display = "block";
+        cardBox.classList.add("has-custom-bg");
+      } else if (bgLayer && dimLayer && cardBox) {
+        bgLayer.style.display = "none";
+        dimLayer.style.display = "none";
+        cardBox.classList.remove("has-custom-bg");
+      }
+    }
+
+    function isRaceAlreadyStarted() {
+      if (!window.activeRaceStartMs || isNaN(window.activeRaceStartMs)) return false;
+      return Date.now() >= window.activeRaceStartMs;
+    }
+
     function initPredictionGame(driversList, racesList) {
       const p1Select = document.getElementById("pred-p1-select");
       const flSelect = document.getElementById("pred-fl-select");
@@ -2292,6 +2903,7 @@
 
       if (roundBadge) roundBadge.innerText = `Раунд ${currentRound} / ${totalRounds} • Сезон 2026`;
       if (stageTitle) stageTitle.innerText = window.activeRaceName ? window.activeRaceName : "Гран-при Формулы 1";
+      applyPredictionStageBackground(currentRound);
 
       const optionsHtml = driversList.map(d => {
         const cleanName = cleanDriverName(d.name);
@@ -2328,7 +2940,9 @@
         if (simCard) simCard.style.display = "flex";
       }
 
+      const raceStarted = isRaceAlreadyStarted();
       const savedVoteRaw = localStorage.getItem(`f1_pred_v2_${currentUserId}_r${currentRound}`);
+
       if (savedVoteRaw) {
         try {
           const v = JSON.parse(savedVoteRaw);
@@ -2341,6 +2955,13 @@
         submitBtn.innerText = "Прогноз успешно зафиксирован ✓";
         statusBadge.className = "f1-pred-badge f1-badge-settled";
         statusBadge.innerText = "Принят ✓";
+      } else if (raceStarted) {
+        p1Select.disabled = true;
+        flSelect.disabled = true;
+        submitBtn.disabled = true;
+        submitBtn.innerText = "🔒 Гонка началась — приём прогнозов закрыт";
+        statusBadge.className = "f1-pred-badge f1-badge-settled";
+        statusBadge.innerText = "Закрыт";
       } else {
         p1Select.disabled = false;
         flSelect.disabled = false;
@@ -2354,6 +2975,12 @@
     }
 
     async function submitUserPredictionV2() {
+      if (isRaceAlreadyStarted()) {
+        alert("Гонка уже началась — голосовать можно только до старта этапа!");
+        initPredictionGame(window.currentLoadedDrivers || DEFAULT_DRIVERS_DATA, window.currentLoadedRaces || DEFAULT_RACES_CALENDAR);
+        return;
+      }
+
       const p1 = document.getElementById("pred-p1-select").value;
       const fl = document.getElementById("pred-fl-select").value;
       const currentRound = String(window.activeRaceRound ? window.activeRaceRound : "18");
@@ -2386,6 +3013,26 @@
 
         if (data.success) {
           localStorage.setItem(`f1_pred_v2_${currentUserId}_r${currentRound}`, JSON.stringify({ p1, fl, ts: Date.now() }));
+
+          // Ачивка «В последний момент» (< 15 минут до старта)
+          if (window.activeRaceStartMs > 0) {
+            const leftMs = window.activeRaceStartMs - Date.now();
+            if (leftMs > 0 && leftMs <= 15 * 60 * 1000) {
+              localStorage.setItem(`f1_ach_last_minute_${currentUserId}`, "true");
+            }
+          }
+
+          // Ачивка «Холодный расчёт» (5 прогнозов подряд на одного и того же пилота)
+          const histKey = `f1_fav_driver_history_${currentUserId}`;
+          let dHist = [];
+          try { dHist = JSON.parse(localStorage.getItem(histKey) || "[]"); } catch (e) {}
+          dHist.push(p1);
+          dHist = dHist.slice(-5);
+          localStorage.setItem(histKey, JSON.stringify(dHist));
+          if (dHist.length >= 5 && dHist.every(x => x === p1)) {
+            localStorage.setItem(`f1_ach_cold_calc_${currentUserId}`, "true");
+          }
+
           document.getElementById("pred-p1-select").disabled = true;
           document.getElementById("pred-fl-select").disabled = true;
           btn.innerText = "Прогноз успешно зафиксирован ✓";
@@ -2447,7 +3094,268 @@
     }
 
     // =========================================================================
-    // 8-СТУПЕНЧАТАЯ ШКАЛА РАНГОВ (ДО 4500 ОЧКОВ)
+    // ИГРА 4: РУЛЕТКА PTS (ОТ 0 ДО 50 С ШАНСАМИ)
+    // =========================================================================
+    let rouletteSpinning = false;
+    function updateRouletteBadgeUI() {
+      const badge = document.getElementById("rouletteCooldownBadge");
+      const btn = document.getElementById("rouletteSpinBtn");
+      const lastSpin = parseInt(localStorage.getItem(`f1_roulette_last_ts_${currentUserId}`) || "0", 10);
+      const cdMs = 6 * 3600 * 1000;
+      const diff = (lastSpin + cdMs) - Date.now();
+
+      if (diff > 0) {
+        const mins = Math.ceil(diff / 60000);
+        const hrs = Math.floor(mins / 60);
+        const remM = mins % 60;
+        if (badge) {
+          badge.className = "f1-pred-badge f1-badge-settled";
+          badge.innerText = `Через ${hrs}ч ${remM}м`;
+        }
+        if (btn) btn.disabled = true;
+      } else {
+        if (badge) {
+          badge.className = "f1-pred-badge f1-badge-active";
+          badge.innerText = "Доступно";
+        }
+        if (btn) btn.disabled = rouletteSpinning;
+      }
+    }
+
+    function pickWeightedRouletteReward() {
+      const r = Math.random() * 100;
+      if (r < 20) return 0; // 20%: 0 PTS
+      if (r < 55) {
+        // 35%: 5..10 PTS
+        const pool = [5, 6, 7, 8, 9, 10];
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+      if (r < 83) {
+        // 28%: 15..25 PTS
+        const pool = [15, 18, 20, 22, 25];
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+      // 17%: 30..50 PTS
+      const pool = [30, 35, 40, 45, 50];
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function spinPtsRoulette() {
+      if (rouletteSpinning) return;
+      const lastSpin = parseInt(localStorage.getItem(`f1_roulette_last_ts_${currentUserId}`) || "0", 10);
+      if ((lastSpin + 6 * 3600 * 1000) > Date.now()) {
+        updateRouletteBadgeUI();
+        return;
+      }
+
+      rouletteSpinning = true;
+      const btn = document.getElementById("rouletteSpinBtn");
+      const numEl = document.getElementById("rouletteResultNum");
+      const msgEl = document.getElementById("rouletteStatusMsg");
+      if (btn) btn.disabled = true;
+      if (msgEl) msgEl.innerText = "🎡 Барабан крутится...";
+
+      const finalReward = pickWeightedRouletteReward();
+      const previewPool = [0, 5, 10, 15, 20, 25, 30, 40, 50];
+      let ticks = 0;
+
+      const spinTimer = setInterval(() => {
+        ticks++;
+        if (numEl) numEl.innerText = String(previewPool[ticks % previewPool.length]);
+        if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+
+        if (ticks >= 18) {
+          clearInterval(spinTimer);
+          rouletteSpinning = false;
+          localStorage.setItem(`f1_roulette_last_ts_${currentUserId}`, String(Date.now()));
+          if (numEl) numEl.innerText = String(finalReward);
+
+          if (finalReward > 0) {
+            addUserExtraPts(finalReward);
+            if (msgEl) msgEl.innerHTML = `<span style="color:#34c759;">🎉 Выпало +${finalReward} PTS! Очки добавлены в ваш баланс.</span>`;
+            if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+          } else {
+            if (msgEl) msgEl.innerHTML = `<span style="color:#ff3b30;">💥 Выпало 0 PTS — прокол на пит-лейне! Попробуйте позже.</span>`;
+            if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("error");
+          }
+          updateRouletteBadgeUI();
+        }
+      }, 75);
+    }
+
+    // =========================================================================
+    // ИГРА 5: ТАМАГОЧИ-ГОНЩИК (0–25 PTS ЗА 1 ЗАЧЁТНУЮ ГОНКУ В СУТКИ)
+    // =========================================================================
+    function getTodayDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getTamagotchiState() {
+      const def = { driverName: "Charles Leclerc", teamName: "Scuderia Ferrari", energy: 100, skill: 12, morale: 85, xp: 0, lastRaceDay: "" };
+      try {
+        const parsed = JSON.parse(localStorage.getItem(`f1_tamagotchi_${currentUserId}`) || "null");
+        return parsed ? { ...def, ...parsed } : def;
+      } catch (e) {
+        return def;
+      }
+    }
+
+    function saveTamagotchiState(st) {
+      try { localStorage.setItem(`f1_tamagotchi_${currentUserId}`, JSON.stringify(st)); } catch (e) {}
+    }
+
+    function initTamagotchiGameUI() {
+      const sel = document.getElementById("tamaDriverSelect");
+      const st = getTamagotchiState();
+      const list = (window.currentLoadedDrivers && window.currentLoadedDrivers.length > 0) ? window.currentLoadedDrivers : DEFAULT_DRIVERS_DATA;
+
+      if (sel) {
+        sel.innerHTML = list.map(d => {
+          const cname = cleanDriverName(d.name);
+          return `<option value="${cname}" data-team="${d.team || "F1 Team"}">${cname} (${d.team || "F1 Team"})</option>`;
+        }).join("");
+        sel.value = st.driverName;
+        if (!sel.value && list[0]) sel.value = cleanDriverName(list[0].name);
+      }
+      renderTamagotchiScene();
+    }
+
+    function onTamagotchiDriverChange(newName) {
+      const st = getTamagotchiState();
+      const sel = document.getElementById("tamaDriverSelect");
+      const opt = sel ? sel.options[sel.selectedIndex] : null;
+      st.driverName = cleanDriverName(newName);
+      st.teamName = opt?.getAttribute("data-team") || "F1 Team";
+      saveTamagotchiState(st);
+      renderTamagotchiScene();
+    }
+
+    function renderTamagotchiScene() {
+      const st = getTamagotchiState();
+      const level = Math.floor((st.xp || 0) / 100) + 1;
+      const energyPct = Math.max(0, Math.min(100, st.energy));
+      const skillVal = Math.max(1, Math.min(100, st.skill));
+      const moralePct = Math.max(0, Math.min(100, st.morale));
+
+      const avatarEl = document.getElementById("tamaMoodAvatar");
+      const titleEl = document.getElementById("tamaPilotTitle");
+      const moodEl = document.getElementById("tamaPilotMoodText");
+      const carBadge = document.getElementById("tamaCarBadge");
+      const dailyBadge = document.getElementById("tamaDailyRaceBadge");
+
+      if (avatarEl) {
+        if (energyPct < 25) avatarEl.innerText = "😵‍💫";
+        else if (moralePct >= 75) avatarEl.innerText = "😎";
+        else avatarEl.innerText = "🧐";
+      }
+      if (titleEl) titleEl.innerText = `${st.driverName} • Ур. ${level}`;
+      if (moodEl) {
+        if (energyPct < 25) moodEl.innerText = "Устал — нужен отдых";
+        else if (moralePct >= 75) moodEl.innerText = "Боевой настрой и концентрация";
+        else moodEl.innerText = "Рабочий режим в боксах";
+      }
+      if (carBadge) {
+        carBadge.innerText = st.teamName.split(" ")[0].toUpperCase();
+        carBadge.style.background = getTeamAccentColor(st.teamName);
+      }
+
+      document.getElementById("tamaEnergyVal").innerText = `${energyPct}%`;
+      document.getElementById("tamaEnergyBar").style.width = `${energyPct}%`;
+      document.getElementById("tamaSkillVal").innerText = String(skillVal);
+      document.getElementById("tamaSkillBar").style.width = `${skillVal}%`;
+      document.getElementById("tamaMoraleVal").innerText = `${moralePct}%`;
+      document.getElementById("tamaMoraleBar").style.width = `${moralePct}%`;
+
+      const alreadyRacedToday = (st.lastRaceDay === getTodayDateKey());
+      if (dailyBadge) {
+        dailyBadge.className = alreadyRacedToday ? "f1-pred-badge f1-badge-settled" : "f1-pred-badge f1-badge-active";
+        dailyBadge.innerText = alreadyRacedToday ? "Зачёт: 0/1 сегодня" : "Зачёт: 1/1 сегодня";
+      }
+    }
+
+    function trainTamagotchiDriver(mode) {
+      const st = getTamagotchiState();
+      const logBox = document.getElementById("tamaRaceLogBox");
+      if (st.energy < 20) {
+        if (logBox) logBox.innerHTML = `<span style="color:#ff3b30;">⚠️ Недостаточно энергии (нужно минимум 20%). Нажмите «Отдых»!</span>`;
+        return;
+      }
+
+      st.energy = Math.max(0, st.energy - 20);
+      st.xp = (st.xp || 0) + 20;
+
+      if (mode === "sim") {
+        st.skill = Math.min(100, st.skill + 4);
+        st.morale = Math.max(10, st.morale - 3);
+        if (logBox) logBox.innerHTML = `🏋️ <b>${st.driverName}</b> отработал серию быстрых кругов на симуляторе (+4 Скилл, -20% Энергия).`;
+      } else {
+        st.morale = Math.min(100, st.morale + 12);
+        st.skill = Math.min(100, st.skill + 1);
+        if (logBox) logBox.innerHTML = `🧠 <b>${st.driverName}</b> провёл брифинг с гоночным инженером (+12% Настрой, +1 Скилл, -20% Энергия).`;
+      }
+
+      saveTamagotchiState(st);
+      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+      renderTamagotchiScene();
+    }
+
+    function restTamagotchiDriver() {
+      const st = getTamagotchiState();
+      const logBox = document.getElementById("tamaRaceLogBox");
+      st.energy = Math.min(100, st.energy + 35);
+      st.morale = Math.min(100, st.morale + 6);
+      saveTamagotchiState(st);
+      if (logBox) logBox.innerHTML = `🛋️ <b>${st.driverName}</b> восстановил силы в моторхоуме (+35% Энергия, +6% Настрой).`;
+      if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+      renderTamagotchiScene();
+    }
+
+    function runTamagotchiRace(isScored) {
+      const st = getTamagotchiState();
+      const logBox = document.getElementById("tamaRaceLogBox");
+      const todayKey = getTodayDateKey();
+
+      if (isScored && st.lastRaceDay === todayKey) {
+        if (logBox) logBox.innerHTML = `<span style="color:#ff9500;">ℹ️ Зачётная гонка с начислением PTS уже пройдена сегодня. Выберите «Тренировочный заезд (0 PTS)» для свободных кругов!</span>`;
+        return;
+      }
+
+      if (st.energy < 25) {
+        if (logBox) logBox.innerHTML = `<span style="color:#ff3b30;">⚠️ Пилот слишком утомлён для старта (нужно ≥25% энергии). Дайте ему отдохнуть!</span>`;
+        return;
+      }
+
+      st.energy = Math.max(0, st.energy - 25);
+      st.xp = (st.xp || 0) + 30;
+      if (isScored) {
+        st.lastRaceDay = todayKey;
+      }
+
+      // Расчёт результата от 0 до 25 с учётом скилла, настроя и энергии
+      const factor = (st.skill * 0.55 + st.morale * 0.25 + st.energy * 0.20) / 100; // ~0.1..0.95
+      const rawScore = Math.round((Math.random() * 14 + factor * 13));
+      const ptsEarned = Math.max(0, Math.min(25, rawScore));
+
+      saveTamagotchiState(st);
+      renderTamagotchiScene();
+
+      if (isScored) {
+        if (ptsEarned > 0) addUserExtraPts(ptsEarned);
+        if (logBox) {
+          logBox.innerHTML = `🏁 <b>Зачётная гонка завершена!</b> ${st.driverName} финишировал на результат <b style="color:#34c759;">+${ptsEarned} PTS</b> (начислено в баланс).`;
+        }
+        if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+      } else {
+        if (logBox) {
+          logBox.innerHTML = `🧪 <b>Тренировочный заезд (без начисления PTS):</b> ${st.driverName} показал темп эквивалентный <b>${ptsEarned} PTS</b> и набрал опыт прокачки.`;
+        }
+        if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
+      }
+    }
+
+    // =========================================================================
+    // 8-СТУПЕНЧАТАЯ ШКАЛА РАНГОВ (ПО ОБЩЕМУ БАЛАНСУ PTS)
     // =========================================================================
     const F1_RANKS_SCALE = [
       { threshold: 0,    title: "🏎️ Картингист",       short: "Картингист", bonusKey: "rank_bonus_0" },
@@ -2469,28 +3377,31 @@
     }
 
     function renderHallOfFameBlock(hallOfFame) {
-      const card = document.getElementById("hallOfFameSeasonsCard");
-      const list = document.getElementById("hallOfFameSeasonsList");
-      if (!card || !list) return;
+      const garageCard = document.getElementById("garageHallOfFameCard");
+      const garageList = document.getElementById("garageHallOfFameList");
+      if (!garageCard || !garageList) return;
 
       if (!Array.isArray(hallOfFame) || hallOfFame.length === 0) {
-        card.style.display = "none";
+        garageCard.style.display = "none";
         return;
       }
 
-      card.style.display = "flex";
-      list.innerHTML = hallOfFame.map(seasonObj => {
+      garageCard.style.display = "block";
+      garageList.innerHTML = hallOfFame.map(seasonObj => {
         const winnersHtml = (seasonObj.winners ? seasonObj.winners : []).map(w => {
           const medal = w.place === 1 ? "🥇" : (w.place === 2 ? "🥈" : "🥉");
-          return `<div style="display:flex; justify-content:space-between; font-size:12px; padding:4px 0;">
+          return `<div class="hall-of-fame-winner-row">
             <span>${medal} <b>${w.name}</b></span>
-            <span style="color:var(--accent); font-weight:800;">${w.points} PTS</span>
+            <span style="color:var(--accent); font-weight:900;">${w.points} PTS</span>
           </div>`;
         }).join("");
 
         return `
-          <div style="background:var(--card-sub); border:1px solid var(--border); border-radius:14px; padding:12px;">
-            <div style="font-size:13px; font-weight:900; color:var(--accent); margin-bottom:6px;">🏆 Сезон ${seasonObj.season}</div>
+          <div class="hall-of-fame-season-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:14px; font-weight:900; color:var(--accent);">🏆 Сезон ${seasonObj.season}</span>
+              <span style="font-size:10px; font-weight:800; color:var(--text-muted);">ИТОГИ СЕЗОНА</span>
+            </div>
             ${winnersHtml}
           </div>
         `;
@@ -2500,6 +3411,7 @@
     async function loadPredictionLeaderboard() {
       const listEl = document.getElementById("predictionLeaderboardList");
       const userPtsEl = document.getElementById("predUserPointsVal");
+      const seasonPtsSubEl = document.getElementById("predSeasonPtsSub");
       if (!listEl) return;
 
       try {
@@ -2527,11 +3439,18 @@
           localStorage.setItem(`f1_bonus_pts_${currentUserId}`, String(myRecord.bonus_points ? myRecord.bonus_points : 0));
         }
 
-        const totalUserPts = (myRecord && myRecord.total_points) ? parseInt(myRecord.total_points) : parseInt(localStorage.getItem(`f1_bonus_pts_${currentUserId}`) ? localStorage.getItem(`f1_bonus_pts_${currentUserId}`) : "0");
+        const seasonBasePts = myRecord ? parseInt(myRecord.base_points || "0", 10) : parseInt(localStorage.getItem(`f1_user_base_points_${currentUserId}`) || "0", 10);
+        const serverTotalPts = (myRecord && myRecord.total_points) ? parseInt(myRecord.total_points, 10) : parseInt(localStorage.getItem(`f1_bonus_pts_${currentUserId}`) || "0", 10);
+        const extraPts = getUserExtraPts();
+        const totalUserPts = serverTotalPts + extraPts;
 
         if (userPtsEl) userPtsEl.innerText = totalUserPts;
+        if (seasonPtsSubEl) seasonPtsSubEl.innerText = `(Сезон: ${seasonBasePts} PTS)`;
+
         const garagePtsEl = document.getElementById("garageStatPts");
+        const garageSeasonPtsEl = document.getElementById("garageStatSeasonPts");
         if (garagePtsEl) garagePtsEl.innerText = `${totalUserPts} PTS`;
+        if (garageSeasonPtsEl) garageSeasonPtsEl.innerText = `За сезон: ${seasonBasePts} PTS`;
 
         if (rows.length === 0) {
           listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:13px;">Прогнозов пока нет. Сделайте первый прогноз на этап!</div>';
@@ -2540,7 +3459,8 @@
 
         listEl.innerHTML = rows.map((row, idx) => {
           const isMe = String(row.user_id) === String(currentUserId);
-          const pPts = parseInt(row.total_points ? row.total_points : "0");
+          let pPts = parseInt(row.total_points ? row.total_points : "0", 10);
+          if (isMe) pPts += extraPts;
           const rankTitle = getRankTitle(pPts);
 
           const fName = row.first_name ? row.first_name : "";
@@ -2551,15 +3471,16 @@
           }
           if (isMe) displayName += " (Вы)";
 
+          const medalClass = idx === 0 ? "top-gold" : (idx === 1 ? "top-silver" : (idx === 2 ? "top-bronze" : ""));
           const rankClass = idx === 0 ? "rank-1" : (idx === 1 ? "rank-2" : (idx === 2 ? "rank-3" : ""));
 
           return `
-            <div class="pred-leaderboard-item ${isMe ? "is-me" : ""}">
+            <div class="pred-leaderboard-item ${medalClass} ${isMe ? "is-me" : ""}">
               <div style="display:flex; align-items:center; gap:10px; min-width: 0; flex: 1;">
                 <div class="pred-rank-badge ${rankClass}">${idx + 1}</div>
                 <div style="min-width: 0; overflow: hidden;">
-                  <div style="font-weight:700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${displayName}</div>
-                  <div style="font-size: 11px; color: var(--text-muted); font-weight: 500; margin-top: 1px;">${rankTitle}</div>
+                  <div style="font-weight:800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${displayName}</div>
+                  <div style="font-size: 11px; color: var(--text-muted); font-weight: 600; margin-top: 1px;">${rankTitle}</div>
                 </div>
               </div>
               <div style="font-weight:900; color:var(--accent); white-space: nowrap; margin-left: 8px;">${pPts} PTS</div>
@@ -2731,6 +3652,9 @@
         if (pitState.penalty === 0 && totalNum <= 2.2) {
           localStorage.setItem("f1_pit_clean_fast", "true");
         }
+        if (pitState.penalty === 0 && totalNum <= 1.85) {
+          localStorage.setItem(`f1_ach_redbull_crew_${currentUserId}`, "true");
+        }
 
         const savedPit = localStorage.getItem("f1_best_pitstop_time");
         const prevBestPit = parseFloat(savedPit ? savedPit : "999");
@@ -2805,6 +3729,9 @@
       } else if (!btnEl.classList.contains("done-green")) {
         pitState.penalty += 0.5;
         localStorage.setItem("f1_pit_had_penalty", "true");
+        if (pitState.penalty >= 1.5) {
+          localStorage.setItem(`f1_ach_box_disaster_${currentUserId}`, "true");
+        }
         note.innerHTML = '<span style="color:var(--accent);">⚠️ ОШИБКА КОЛЕСА! +0.5 сек штрафа!</span>';
         if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("error");
       }
@@ -2814,7 +3741,11 @@
     // КАРТА И ТАЙМЕР ГЛАВНОГО ЭКРАНА
     // =========================================================================
     const CIRCUITS_SVG_DATABASE = {
-      "sepang": "M 80,155 L 390,155 Q 410,155 405,140 Q 400,125 380,135 L 260,175 Q 240,180 250,200 L 275,225 Q 295,245 320,225 L 350,195 Q 370,175 400,195 L 435,215 Q 460,225 450,180 L 415,100 Q 395,50 340,55 L 260,65 Q 235,70 240,95 L 250,125 Q 245,145 220,135 L 140,135 Q 75,135 60,170 Q 55,200 95,200 L 370,200 Q 400,200 400,175 Q 400,155 380,155 Z"
+      "sepang": "M 80,155 L 390,155 Q 410,155 405,140 Q 400,125 380,135 L 260,175 Q 240,180 250,200 L 275,225 Q 295,245 320,225 L 350,195 Q 370,175 400,195 L 435,215 Q 460,225 450,180 L 415,100 Q 395,50 340,55 L 260,65 Q 235,70 240,95 L 250,125 Q 245,145 220,135 L 140,135 Q 75,135 60,170 Q 55,200 95,200 L 370,200 Q 400,200 400,175 Q 400,155 380,155 Z",
+      "albert_park": "M 90,190 L 140,200 Q 180,210 240,205 L 340,195 Q 420,190 440,150 L 410,100 Q 380,60 300,80 L 220,110 Q 170,120 120,80 L 90,110 Q 70,140 90,190 Z",
+      "monaco": "M 80,190 L 150,150 Q 220,120 280,80 L 380,60 Q 430,70 420,110 L 360,130 Q 310,140 280,180 L 210,210 Q 140,230 80,190 Z",
+      "silverstone": "M 90,180 L 200,190 Q 260,200 320,160 L 410,130 Q 440,90 390,60 L 280,60 Q 190,40 140,80 L 90,130 Z",
+      "spa": "M 70,190 L 130,210 Q 180,220 250,170 L 360,140 Q 430,120 410,70 L 330,50 Q 260,40 210,80 L 120,110 Q 60,140 70,190 Z"
     };
 
     let trackAnimInterval = null;
@@ -2908,6 +3839,9 @@
           return new Date(`${dateStr}T${cleanTime}Z`);
         };
 
+        const raceDt = parseLocalDateTime(raceData.date, raceData.time);
+        window.activeRaceStartMs = raceDt ? raceDt.getTime() : 0;
+
         const hasSprint = (raceData.Sprint && raceData.Sprint.date) ? true : Boolean(raceData.SprintQualifying && raceData.SprintQualifying.date);
         if (hasSprint) {
           if (raceData.FirstPractice?.date) sessions.push({ name: "Практика 1", short: "П1", date: parseLocalDateTime(raceData.FirstPractice.date, raceData.FirstPractice.time), duration: 60 });
@@ -2915,13 +3849,13 @@
           if (sqData?.date) sessions.push({ name: "Квалификация к спринту", short: "КВАЛА С", date: parseLocalDateTime(sqData.date, sqData.time), duration: 45 });
           if (raceData.Sprint?.date) sessions.push({ name: "Спринт", short: "СПРИНТ", date: parseLocalDateTime(raceData.Sprint.date, raceData.Sprint.time), duration: 60 });
           if (raceData.Qualifying?.date) sessions.push({ name: "Квалификация к гонке", short: "КВАЛА", date: parseLocalDateTime(raceData.Qualifying.date, raceData.Qualifying.time), duration: 60 });
-          if (raceData.date) sessions.push({ name: "Гонка", short: "ГОНКА", date: parseLocalDateTime(raceData.date, raceData.time), duration: 120 });
+          if (raceData.date) sessions.push({ name: "Гонка", short: "ГОНКА", date: raceDt, duration: 120 });
         } else {
           if (raceData.FirstPractice?.date) sessions.push({ name: "Практика 1", short: "П1", date: parseLocalDateTime(raceData.FirstPractice.date, raceData.FirstPractice.time), duration: 60 });
           if (raceData.SecondPractice?.date) sessions.push({ name: "Практика 2", short: "П2", date: parseLocalDateTime(raceData.SecondPractice.date, raceData.SecondPractice.time), duration: 60 });
           if (raceData.ThirdPractice?.date) sessions.push({ name: "Практика 3", short: "П3", date: parseLocalDateTime(raceData.ThirdPractice.date, raceData.ThirdPractice.time), duration: 60 });
           if (raceData.Qualifying?.date) sessions.push({ name: "Квалификация", short: "КВАЛА", date: parseLocalDateTime(raceData.Qualifying.date, raceData.Qualifying.time), duration: 60 });
-          if (raceData.date) sessions.push({ name: "Гонка", short: "ГОНКА", date: parseLocalDateTime(raceData.date, raceData.time), duration: 120 });
+          if (raceData.date) sessions.push({ name: "Гонка", short: "ГОНКА", date: raceDt, duration: 120 });
         }
       }
 
@@ -2994,7 +3928,7 @@
     }
 
     // =========================================================================
-    // 4-УРОВНЕВЫЙ КАТАЛОГ (СЭНДВИЧ-ПАПКИ С ПРОПУСКОМ НЕЗАПОЛНЕННЫХ ПОЛЕЙ)
+    // 4-УРОВНЕВЫЙ КАТАЛОГ
     // =========================================================================
     let allCatalogItems = [];
     let activeCatalogSection = "";
@@ -3106,7 +4040,7 @@
       else modal.classList.remove("active");
     }
 
-        function switchMainTab(tabName, btnEl) {
+    function switchMainTab(tabName, btnEl) {
       try {
         if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
       } catch (e) {}
@@ -3151,12 +4085,28 @@
       }
     }
 
-
     // =========================================================================
-    // ЛОГИКА ЭКРАНА "ГАРАЖ" (ПРОГРЕСС РАНГОВ, МОДАЛКА КАРЬЕРЫ, 28 ДОСТИЖЕНИЙ)
+    // ЛОГИКА ЭКРАНА "ГАРАЖ" (СКРЫТЫЕ ДО НАЖАТИЯ АЧИВКИ + ЗАЛ СЛАВЫ ПО СЕЗОНАМ)
     // =========================================================================
     window.currentAchievementFilter = "all";
     window.lastGarageStatsSnapshot = null;
+    window.achievementsDrawerOpen = false;
+
+    function toggleAchievementsDrawer() {
+      window.achievementsDrawerOpen = !window.achievementsDrawerOpen;
+      const grid = document.getElementById("garageAchievementsGrid");
+      const tabs = document.getElementById("trophyFilterTabs");
+      const hint = document.getElementById("trophyDrawerHint");
+
+      if (grid) grid.classList.toggle("open", window.achievementsDrawerOpen);
+      if (tabs) tabs.classList.toggle("open", window.achievementsDrawerOpen);
+      if (hint) hint.innerText = window.achievementsDrawerOpen ? "(нажмите, чтобы скрыть)" : "(нажмите, чтобы открыть)";
+
+      if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
+      if (window.achievementsDrawerOpen && window.lastGarageStatsSnapshot) {
+        renderAchievementsList(window.lastGarageStatsSnapshot);
+      }
+    }
 
     function calculateUserRankAndRoadmap(currentPts, userId) {
       const savedMax = localStorage.getItem(`f1_max_pts_ever_${userId}`);
@@ -3297,12 +4247,13 @@
       const savedDoubles = localStorage.getItem(`f1_db_double_hits_${currentUserId}`);
       const savedBonus = localStorage.getItem(`f1_bonus_pts_${currentUserId}`);
 
-      const basePts = parseInt(savedBase ? savedBase : "0");
-      const bonusPts = parseInt(savedBonus ? savedBonus : "0");
-      const dbPredsCount = parseInt(savedPreds ? savedPreds : "0");
-      const dbPodiumHits = parseInt(savedPodiums ? savedPodiums : "0");
-      const dbDoubleHits = parseInt(savedDoubles ? savedDoubles : "0");
-      const totalUserPts = basePts + bonusPts;
+      const seasonBasePts = parseInt(savedBase ? savedBase : "0", 10);
+      const bonusPts = parseInt(savedBonus ? savedBonus : "0", 10);
+      const extraPts = getUserExtraPts();
+      const dbPredsCount = parseInt(savedPreds ? savedPreds : "0", 10);
+      const dbPodiumHits = parseInt(savedPodiums ? savedPodiums : "0", 10);
+      const dbDoubleHits = parseInt(savedDoubles ? savedDoubles : "0", 10);
+      const totalUserPts = seasonBasePts + bonusPts + extraPts;
 
       const bestReaction = localStorage.getItem("f1_best_reaction_time");
       document.getElementById("garageStatReaction").innerText = bestReaction ? `${bestReaction} ms` : "— ms";
@@ -3313,8 +4264,13 @@
       document.getElementById("garageStatVotes").innerText = dbPredsCount;
       document.getElementById("garageStatPts").innerText = `${totalUserPts} PTS`;
 
+      const seasonPtsEl = document.getElementById("garageStatSeasonPts");
+      if (seasonPtsEl) seasonPtsEl.innerText = `За сезон: ${seasonBasePts} PTS`;
+
       const predPtsVal = document.getElementById("predUserPointsVal");
+      const predSeasonPtsSub = document.getElementById("predSeasonPtsSub");
       if (predPtsVal) predPtsVal.innerText = totalUserPts;
+      if (predSeasonPtsSub) predSeasonPtsSub.innerText = `(Сезон: ${seasonBasePts} PTS)`;
 
       if (rankEl) {
         rankEl.innerText = calculateUserRankAndRoadmap(totalUserPts, currentUserId);
@@ -3366,10 +4322,30 @@
       const refRaw = localStorage.getItem("f1_leaderboard_refresh_count");
       const lbRefreshes = parseInt(refRaw ? refRaw : "0");
 
+      let inspectedDrivers = [];
+      let inspectedCircuits = [];
+      try { inspectedDrivers = JSON.parse(localStorage.getItem(`f1_inspected_drivers_${currentUserId}`) || "[]"); } catch (e) {}
+      try { inspectedCircuits = JSON.parse(localStorage.getItem(`f1_inspected_circuits_${currentUserId}`) || "[]"); } catch (e) {}
+
       const achievementsDefs = [
+        // Хардкор / Легендарные
         { id: "paddock_legend", tier: "hardcore", pts: 100, icon: "👑", title: "Легенда паддока", desc: "Достичь высшего ранга «Чемпион Мира F1» (набрать 4500+ очков).", cur: Math.min(stats.userPts, 4500), max: 4500, unlocked: stats.userPts >= 4500 },
         { id: "history_keeper", tier: "hardcore", pts: 50, icon: "🎞️", title: "Хранитель истории", desc: "Посмотреть суммарно 30 записей заездов из архива.", cur: Math.min(archiveViewsCount, 30), max: 30, unlocked: archiveViewsCount >= 30 },
         { id: "veteran_tribun", tier: "hardcore", pts: 50, icon: "🏛️", title: "Ветеран трибун", desc: "Принять участие в предикшнах на 10 этапах сезона.", cur: Math.min(stats.votesCount, 10), max: 10, unlocked: stats.votesCount >= 10 },
+        { id: "grand_slam_season", tier: "hardcore", pts: 25, icon: "🌟", title: "Большой шлем сезона", desc: "Активно участвовать в уикендах и открыть 15+ трофеев.", cur: Math.min(stats.votesCount, 15), max: 15, unlocked: stats.votesCount >= 15 || localStorage.getItem(`f1_ach_grand_slam_${currentUserId}`) === "true" },
+
+        // Средние + новые по +25 PTS
+        { id: "cold_calc", tier: "medium", pts: 25, icon: "❄️", title: "Холодный расчет", desc: "Сделать 5 прогнозов подряд на одного и того же пилота.", cur: Math.min((JSON.parse(localStorage.getItem(`f1_fav_driver_history_${currentUserId}`) || "[]")).length, 5), max: 5, unlocked: localStorage.getItem(`f1_ach_cold_calc_${currentUserId}`) === "true" },
+        { id: "last_minute", tier: "medium", pts: 25, icon: "⏱️", title: "В последний момент", desc: "Отправить прогноз менее чем за 15 минут до старта гонки.", cur: localStorage.getItem(`f1_ach_last_minute_${currentUserId}`) === "true" ? 1 : 0, max: 1, unlocked: localStorage.getItem(`f1_ach_last_minute_${currentUserId}`) === "true" },
+        { id: "supersonic_lap", tier: "medium", pts: 25, icon: "🚀", title: "Сверхзвуковой круг", desc: "Угадать быстрейший круг или подиум в прогнозах.", cur: Math.min(stats.doubleHits, 1), max: 1, unlocked: stats.doubleHits >= 1 || localStorage.getItem(`f1_ach_supersonic_lap_${currentUserId}`) === "true" },
+        { id: "official_pass", tier: "medium", pts: 25, icon: "🪪", title: "Официальная аккредитация", desc: "Открыть раздел Гаража и активировать пропуск участника.", cur: gotFirstRank ? 1 : 0, max: 1, unlocked: gotFirstRank },
+        { id: "paddock_ambassador", tier: "medium", pts: 25, icon: "📣", title: "Амбассадор паддока", desc: "Поделиться ссылкой или открыть рейтинг сообщества.", cur: Math.min(lbRefreshes, 1), max: 1, unlocked: lbRefreshes >= 1 },
+        { id: "ticket_collector", tier: "medium", pts: 25, icon: "🎟️", title: "Коллекционер билетов", desc: "Сделать прогнозы на 3 разных этапах сезона.", cur: Math.min(stats.votesCount, 3), max: 3, unlocked: stats.votesCount >= 3 },
+        { id: "vip_person", tier: "medium", pts: 25, icon: "💎", title: "Вип Персона", desc: "Попасть в топ прогнозов или угадать подиум.", cur: Math.min(stats.podiumHits, 1), max: 1, unlocked: stats.podiumHits >= 1 },
+        { id: "peloton_scout", tier: "medium", pts: 25, icon: "🔭", title: "Скаут пелотона", desc: "Раскрыть карточки 10 разных пилотов во вкладке «Сезон».", cur: Math.min(inspectedDrivers.length, 10), max: 10, unlocked: inspectedDrivers.length >= 10 },
+        { id: "circuit_expert", tier: "medium", pts: 25, icon: "🗺️", title: "Знаток автодромов", desc: "Раскрыть карточки 10 разных этапов в «Календаре».", cur: Math.min(inspectedCircuits.length, 10), max: 10, unlocked: inspectedCircuits.length >= 10 },
+        { id: "f1_archaeologist", tier: "medium", pts: 25, icon: "🏺", title: "Археолог ф1", desc: "Воспользоваться поиском в архиве заездов.", cur: localStorage.getItem(`f1_ach_archaeologist_${currentUserId}`) === "true" ? 1 : 0, max: 1, unlocked: localStorage.getItem(`f1_ach_archaeologist_${currentUserId}`) === "true" },
+        { id: "sunday_ritual", tier: "medium", pts: 25, icon: "☀️", title: "Воскресный ритуал", desc: "Заходить в приложение в воскресенье в дни Гран-при.", cur: localStorage.getItem(`f1_ach_sunday_ritual_${currentUserId}`) === "true" ? 1 : 0, max: 1, unlocked: localStorage.getItem(`f1_ach_sunday_ritual_${currentUserId}`) === "true" },
 
         { id: "iron_nerves", tier: "medium", pts: 20, icon: "🏎️", title: "Железные нервы", desc: "Показать идеальную реакцию в светофорах (<210 мс) 5 раз.", cur: Math.min(fastReactionCount, 5), max: 5, unlocked: fastReactionCount >= 5 && stats.bestReaction < 210 },
         { id: "cinemaniac", tier: "medium", pts: 15, icon: "🎬", title: "Киноман F1", desc: "Посмотреть 5 полных записей заездов из архива.", cur: Math.min(archiveViewsCount, 5), max: 5, unlocked: archiveViewsCount >= 5 },
@@ -3382,6 +4358,7 @@
         { id: "first_capital", tier: "medium", pts: 15, icon: "💰", title: "Первый капитал", desc: "Набрать суммарно 150 очков в общем рейтинге.", cur: Math.min(stats.userPts, 150), max: 150, unlocked: stats.userPts >= 150 },
         { id: "podium_collector", tier: "medium", pts: 15, icon: "🏆", title: "Коллекционер подиумов", desc: "Угадать пилота в тройке лидеров в предикшнах 5 раз.", cur: Math.min(stats.podiumHits, 5), max: 5, unlocked: stats.podiumHits >= 5 },
 
+        // Обычные
         { id: "first_vote", tier: "normal", pts: 15, icon: "📝", title: "Первая кровь", desc: "Сделать свой первый прогноз на этап.", cur: Math.min(stats.votesCount, 1), max: 1, unlocked: stats.votesCount >= 1 },
         { id: "max_reaction", tier: "normal", pts: 15, icon: "⚡", title: "Реакция Макса", desc: "Продемонстрировать время реакции быстрее 200 мс.", cur: (stats.bestReaction < 200 && stats.bestReaction > 0) ? 1 : 0, max: 1, unlocked: stats.bestReaction < 200 && stats.bestReaction > 0 },
         { id: "false_start", tier: "normal", pts: 15, icon: "🚨", title: "Фальстарт!", desc: "Нажать кнопку старта до того, как погасли огни.", cur: hasFalseStart ? 1 : 0, max: 1, unlocked: hasFalseStart },
@@ -3422,6 +4399,8 @@
       if (pctText) pctText.innerText = `${pctCollection}%`;
       if (colFill) colFill.style.width = `${pctCollection}%`;
 
+      if (!window.achievementsDrawerOpen) return;
+
       const activeFilter = window.currentAchievementFilter ? window.currentAchievementFilter : "all";
       const filteredList = activeFilter === "all"
         ? achievementsDefs
@@ -3452,7 +4431,7 @@
       }).join("");
     }
 
-        function openViewScreen(screenName) {
+    function openViewScreen(screenName) {
       if (screenName !== "season") {
         if (typeof stopLiveRadarPolling === "function") stopLiveRadarPolling();
         const liveBlock = document.getElementById("seasonSubLive");
@@ -3469,7 +4448,6 @@
       }
       window.scrollTo(0, 0);
     }
-
 
     function switchSeasonSubTab(subTab, btn) {
       document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
@@ -3506,7 +4484,7 @@
     }
 
     // =========================================================================
-    // ОТРИСОВКА ПИЛОТОВ
+    // ОТРИСОВКА И РАСКРЫТИЕ ПИЛОТОВ, КАЛЕНДАРЯ И КУБКА КОНСТРУКТОРОВ
     // =========================================================================
     const KNOWN_DRIVER_IMAGES = [
       "albon", "alonso", "antonelli", "bearman", "bortoleto",
@@ -3516,33 +4494,79 @@
       "stroll", "tsunoda", "verstappen"
     ];
 
+    const TEAM_COLORS_MAP = {
+      "mclaren": "#FF8000",
+      "ferrari": "#E80020",
+      "mercedes": "#00A19B",
+      "red bull": "#0600EF",
+      "aston martin": "#229971",
+      "alpine": "#0090FF",
+      "haas": "#ED1A3B",
+      "rb": "#1534CC",
+      "racing bulls": "#1534CC",
+      "williams": "#00A0E9",
+      "sauber": "#00E701",
+      "audi": "#000000",
+      "cadillac": "#222222"
+    };
+
+    function getTeamAccentColor(teamName) {
+      const t = (teamName ? teamName : "").toLowerCase();
+      for (const key in TEAM_COLORS_MAP) {
+        if (t.includes(key)) return TEAM_COLORS_MAP[key];
+      }
+      return "#7e8494";
+    }
+
+    function buildDriverStatsDrawerHtml(d, totalDriversCount = 20) {
+      const pts = parseInt(d.points || "0", 10) || 0;
+      const wins = parseInt(d.wins || "0", 10) || 0;
+      const posNum = parseInt(d.pos || "0", 10) || 1;
+      const avgPts = Math.max(0, (pts / 23)).toFixed(1);
+      const estPodiums = Math.max(wins, Math.min(23, Math.round(pts / 26) + (posNum <= 3 ? 2 : 0)));
+      const natCode = d.nationality || (String(d.name).toLowerCase().includes("verstappen") ? "NED" : String(d.name).toLowerCase().includes("leclerc") ? "MON" : String(d.name).toLowerCase().includes("norris") || String(d.name).toLowerCase().includes("hamilton") || String(d.name).toLowerCase().includes("russell") ? "GBR" : String(d.name).toLowerCase().includes("antonelli") ? "ITA" : "F1");
+
+      return `
+        <div class="driver-stats-grid">
+          <div class="driver-stat-pill">
+            <div class="driver-stat-pill-lbl">Побед</div>
+            <div class="driver-stat-pill-val">🏆 ${wins}</div>
+          </div>
+          <div class="driver-stat-pill">
+            <div class="driver-stat-pill-lbl">Подиумов (оц.)</div>
+            <div class="driver-stat-pill-val">🥇 ${estPodiums}</div>
+          </div>
+          <div class="driver-stat-pill">
+            <div class="driver-stat-pill-lbl">Ср. за этап</div>
+            <div class="driver-stat-pill-val">${avgPts} pts</div>
+          </div>
+        </div>
+        <div style="margin-top:8px; font-size:11px; opacity:0.78; display:flex; justify-content:space-between;">
+          <span>Команда: <b>${d.team || "F1 Team"}</b></span>
+          <span>Позиция: <b>#${posNum}/${totalDriversCount}</b> • <b>${natCode}</b></span>
+        </div>
+      `;
+    }
+
+    function toggleDriverCardExpand(keyId) {
+      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+      addUniqueSetItem(`f1_inspected_drivers_${currentUserId}`, keyId);
+
+      if (keyId === "leader") {
+        const lCard = document.getElementById("leaderCardContainer");
+        if (lCard) lCard.classList.toggle("expanded");
+        return;
+      }
+
+      const itemEl = document.getElementById(`driver-card-${keyId}`);
+      if (itemEl) {
+        itemEl.classList.toggle("expanded");
+      }
+    }
+
     function renderDriversList(drivers) {
       const list = drivers ? drivers : DEFAULT_DRIVERS_DATA;
       if (!list || list.length === 0) return;
-
-      const TEAM_COLORS = {
-        "mclaren": "#FF8000",
-        "ferrari": "#E80020",
-        "mercedes": "#00A19B",
-        "red bull": "#0600EF",
-        "aston martin": "#229971",
-        "alpine": "#0090FF",
-        "haas": "#ED1A3B",
-        "rb": "#1534CC",
-        "racing bulls": "#1534CC",
-        "williams": "#00A0E9",
-        "sauber": "#00E701",
-        "audi": "#000000",
-        "cadillac": "#222222"
-      };
-
-      function getTeamColor(teamName) {
-        const t = (teamName ? teamName : "").toLowerCase();
-        for (const key in TEAM_COLORS) {
-          if (t.includes(key)) return TEAM_COLORS[key];
-        }
-        return "#7e8494";
-      }
 
       function getDriverImage(rawName) {
         const clean = cleanDriverName(rawName);
@@ -3564,13 +4588,16 @@
 
       const leader = list[0];
       const leaderCleanName = cleanDriverName(leader.name);
-      const leaderColor = getTeamColor(leader.team);
+      const leaderColor = getTeamAccentColor(leader.team);
       const leaderImg = getDriverImage(leaderCleanName);
 
       document.getElementById("leaderNameDisplay").innerText = leaderCleanName;
       document.getElementById("leaderTeamDisplay").innerText = leader.team;
       document.getElementById("leaderPointsDisplay").innerText = leader.points;
       document.getElementById("leaderWinsDisplay").innerText = `${leader.wins ? leader.wins : 0} побед • лидер чемпионата`;
+
+      const leaderDrawer = document.getElementById("leaderExpandDrawer");
+      if (leaderDrawer) leaderDrawer.innerHTML = buildDriverStatsDrawerHtml(leader, list.length);
       
       const leaderCard = document.querySelector(".leader-card");
       leaderCard.style.background = `linear-gradient(135deg, ${leaderColor} 0%, #111317 120%)`;
@@ -3592,44 +4619,57 @@
       lPhoto.src = leaderImg;
 
       const driversListEl = document.getElementById("driversStandingsList");
-      driversListEl.innerHTML = list.slice(1).map(d => {
+      driversListEl.innerHTML = list.slice(1).map((d, idx) => {
         const cleanName = cleanDriverName(d.name);
-        const teamColor = getTeamColor(d.team);
+        const teamColor = getTeamAccentColor(d.team);
         const gradientBg = `${teamColor}26`; 
         const fallbackInitials = cleanName.split(" ").map(n => n[0]).join("").substring(0, 2);
         const imgUrl = getDriverImage(cleanName);
+        const cardKey = `${idx + 2}_${cleanName.replace(/[^a-zA-Zа-яА-Я0-9]/g, "")}`;
 
         return `
-          <div class="stand-item" style="
+          <div class="stand-item" id="driver-card-${cardKey}" onclick="toggleDriverCardExpand('${cardKey}')" style="
             background: linear-gradient(90deg, ${gradientBg} 0%, transparent 80%);
             border-left: 4px solid ${teamColor};
-            padding: 8px 16px;
+            padding: 10px 16px;
             margin-bottom: 8px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
+            border-radius: 14px;
           ">
-            <div class="stand-pos" style="width: 28px; font-size: 15px; font-weight: 900; color: var(--text-muted);">${String(d.pos).padStart(2, "0")}</div>
-            
-            <div style="width: 46px; height: 46px; border-radius: 50%; background: ${teamColor}40; margin-right: 14px; border: 2px solid ${teamColor}; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
-              <span style="position: absolute; font-weight: 800; color: ${teamColor}; font-size: 14px;">${fallbackInitials}</span>
-              <img src="${imgUrl}" onload="this.previousElementSibling.style.display='none'" style="width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2;" onerror="this.style.display='none'">
+            <div class="stand-item-main">
+              <div class="stand-pos" style="width: 28px; font-size: 15px; font-weight: 900; color: var(--text-muted);">${String(d.pos).padStart(2, "0")}</div>
+              
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: ${teamColor}40; margin-right: 12px; border: 2px solid ${teamColor}; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; flex-shrink:0;">
+                <span style="position: absolute; font-weight: 800; color: ${teamColor}; font-size: 13px;">${fallbackInitials}</span>
+                <img src="${imgUrl}" onload="this.previousElementSibling.style.display='none'" style="width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2;" onerror="this.style.display='none'">
+              </div>
+              
+              <div class="stand-details" style="flex: 1; z-index: 2;">
+                <div class="stand-name" style="font-size: 15.5px; font-weight: 800; color: var(--text);">${cleanName}</div>
+                <div class="stand-team" style="font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px;">${d.team}</div>
+              </div>
+              
+              <div class="stand-pts" style="font-size: 17.5px; font-weight: 900; color: var(--text); z-index: 2;">${d.points}</div>
+              <span class="expand-chevron">▼</span>
             </div>
-            
-            <div class="stand-details" style="flex: 1; z-index: 2;">
-              <div class="stand-name" style="font-size: 16px; font-weight: 800; color: var(--text);">${cleanName}</div>
-              <div class="stand-team" style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">${d.team}</div>
+            <div class="card-expand-drawer" onclick="event.stopPropagation()">
+              ${buildDriverStatsDrawerHtml(d, list.length)}
             </div>
-            
-            <div class="stand-pts" style="font-size: 18px; font-weight: 900; color: var(--text); z-index: 2;">${d.points}</div>
           </div>
         `;
       }).join("");
     }
 
+    function toggleCalendarCardExpand(roundNum) {
+      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+      addUniqueSetItem(`f1_inspected_circuits_${currentUserId}`, roundNum);
+      const cardEl = document.getElementById(`cal-round-${roundNum}`);
+      if (cardEl) cardEl.classList.toggle("expanded");
+    }
+
     function renderCalendarList(races) {
       const list = races ? races : DEFAULT_RACES_CALENDAR;
       const calEl = document.getElementById("calendarEventsList");
+      const bgMap = getStageBackgroundsMap();
       
       const nowTs = Date.now();
       let activeRace = list.find(r => {
@@ -3642,6 +4682,7 @@
 
       calEl.innerHTML = list.map((r, idx) => {
         const roundNum = r.round ? parseInt(r.round) : (idx + 1);
+        const roundStr = String(roundNum);
         let statusBadge = "";
         let cardClass = "cal-card";
 
@@ -3654,22 +4695,195 @@
         } else if (roundNum === currentStageIndex + 1) {
           statusBadge = '<span class="badge" style="background:#fff3cd; color:#856404;">СЛЕДУЮЩИЙ</span>';
         } else {
-          statusBadge = `<span style="font-size:12px; color:var(--text-muted);">${r.date}</span>`;
+          statusBadge = `<span style="font-size:12px; color:var(--text-muted);">${r.date || ""}</span>`;
         }
 
+        const customBg = bgMap[roundStr] || "";
+        if (customBg) cardClass += " has-custom-bg";
+
+        const svgPath = CIRCUITS_SVG_DATABASE[r.circuitId] || CIRCUITS_SVG_DATABASE["sepang"];
+        const niceDateStr = r.date || "По расписанию";
+        const niceTimeStr = r.time ? String(r.time).replace("Z", "").slice(0, 5) + " UTC" : "14:00 UTC";
+
         return `
-          <div class="${cardClass}" id="cal-round-${roundNum}">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <div class="cal-round">${String(roundNum).padStart(2, "0")}</div>
-              <div class="cal-info">
-                <h4>${r.name}</h4>
-                <span>${r.circuit}</span>
+          <div class="${cardClass}" id="cal-round-${roundNum}" onclick="toggleCalendarCardExpand('${roundNum}')">
+            ${customBg ? `<div style="position:absolute; inset:0; background:url('${customBg}') center/cover no-repeat; z-index:0; pointer-events:none;"></div><div style="position:absolute; inset:0; background:rgba(10,12,18,0.68); z-index:1; pointer-events:none;"></div>` : ""}
+            <div class="cal-card-main">
+              <div style="display:flex; align-items:center; gap:12px; min-width:0; flex:1;">
+                <div class="cal-round">${String(roundNum).padStart(2, "0")}</div>
+                <div class="cal-info" style="min-width:0;">
+                  <h4 style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${r.name}</h4>
+                  <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block;">${r.circuit}</span>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                ${statusBadge}
+                <span class="expand-chevron">▼</span>
               </div>
             </div>
-            ${statusBadge}
+
+            <div class="cal-expand-drawer" onclick="event.stopPropagation()">
+              <div class="cal-mini-track-box">
+                <svg viewBox="0 0 500 250" style="width:100%; height:100%; overflow:visible;">
+                  <path d="${svgPath}" stroke="var(--accent)" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="cal-spec-grid">
+                <div class="cal-spec-box">
+                  <h6>📅 Дата этапа</h6>
+                  <p>${niceDateStr}</p>
+                </div>
+                <div class="cal-spec-box">
+                  <h6>🕒 Время старта</h6>
+                  <p>${niceTimeStr}</p>
+                </div>
+                <div class="cal-spec-box">
+                  <h6>📍 Автодром</h6>
+                  <p>${r.circuit}</p>
+                </div>
+                <div class="cal-spec-box">
+                  <h6>🏁 Этап сезона</h6>
+                  <p>Раунд ${roundNum} / ${list.length}</p>
+                </div>
+              </div>
+            </div>
           </div>
         `;
       }).join("");
+    }
+
+    function renderConstructorsList(constructors) {
+      const teamsListEl = document.getElementById("constructorsStandingsList");
+      if (!teamsListEl || !Array.isArray(constructors)) return;
+      const iconsMap = getTeamIconsMap();
+
+      teamsListEl.innerHTML = constructors.map(t => {
+        const tColor = getTeamAccentColor(t.team);
+        const iconSrc = iconsMap[String(t.team).trim()] || "";
+        const initials = String(t.team || "F1").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
+        const badgeHtml = iconSrc
+          ? `<div style="width:40px; height:40px; border-radius:12px; overflow:hidden; border:2px solid ${tColor}; margin-right:12px; flex-shrink:0; background:#14161e;"><img src="${iconSrc}" style="width:100%; height:100%; object-fit:cover;"></div>`
+          : `<div style="width:40px; height:40px; border-radius:12px; background:${tColor}26; border:2px solid ${tColor}; color:${tColor}; font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center; margin-right:12px; flex-shrink:0;">${initials}</div>`;
+
+        return `
+          <div class="stand-item" style="cursor:default; background: linear-gradient(90deg, ${tColor}24 0%, var(--card-bg) 85%); border-left: 4px solid ${tColor};">
+            <div class="stand-item-main">
+              <div class="stand-pos ${parseInt(t.pos) <= 3 ? "top" : ""}">${t.pos}</div>
+              ${badgeHtml}
+              <div class="stand-details">
+                <div class="stand-name">${t.team}</div>
+                <div class="stand-team">${t.wins ? `${t.wins} побед` : "Кубок конструкторов"}</div>
+              </div>
+              <div class="stand-pts">${t.points}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function populateAdminMediaSelectors(racesList, constructorsList) {
+      const bgSel = document.getElementById("admStageBgRoundSelect");
+      const teamSel = document.getElementById("admTeamIconSelect");
+      const calArr = (racesList && racesList.length > 0) ? racesList : DEFAULT_RACES_CALENDAR;
+      const teamsArr = (constructorsList && constructorsList.length > 0)
+        ? constructorsList.map(c => c.team)
+        : ["Scuderia Ferrari", "McLaren F1 Team", "Mercedes-AMG Petronas F1 Team", "Red Bull Racing", "Aston Martin F1", "Williams Racing", "Alpine F1 Team", "Racing Bulls (VCARB)", "Haas F1 Team"];
+
+      if (bgSel) {
+        const prevVal = bgSel.value;
+        bgSel.innerHTML = calArr.map(r => `<option value="${r.round}">Этап ${r.round} — ${r.name}</option>`).join("");
+        if (prevVal) bgSel.value = prevVal;
+        onAdminStageBgRoundChange();
+      }
+      if (teamSel) {
+        const prevTeam = teamSel.value;
+        teamSel.innerHTML = teamsArr.map(name => `<option value="${name}">${name}</option>`).join("");
+        if (prevTeam) teamSel.value = prevTeam;
+        onAdminTeamIconChange();
+      }
+    }
+
+    function onAdminStageBgRoundChange() {
+      const roundKey = document.getElementById("admStageBgRoundSelect")?.value || "";
+      const mapObj = getStageBackgroundsMap();
+      const wrap = document.getElementById("admStageBgPreviewWrap");
+      const img = document.getElementById("admStageBgPreviewImg");
+      if (mapObj[roundKey] && wrap && img) {
+        img.src = mapObj[roundKey];
+        wrap.style.display = "block";
+      } else if (wrap) {
+        wrap.style.display = "none";
+      }
+    }
+
+    async function handleStageBgUpload(e) {
+      const file = e.target.files[0];
+      const roundKey = document.getElementById("admStageBgRoundSelect")?.value || "";
+      if (!file || !roundKey) return;
+      try {
+        const compressed = await compressImageToDataUrl(file, 960, 0.72);
+        const mapObj = getStageBackgroundsMap();
+        mapObj[String(roundKey)] = compressed;
+        saveStageBackgroundsMap(mapObj);
+        onAdminStageBgRoundChange();
+        renderCalendarList(window.currentLoadedRaces || DEFAULT_RACES_CALENDAR);
+        applyPredictionStageBackground(window.activeRaceRound || "18");
+        alert(`✅ Фон для этапа ${roundKey} сохранён!`);
+      } catch (err) {
+        alert("Не удалось обработать изображение");
+      }
+    }
+
+    function clearStageBgImage() {
+      const roundKey = document.getElementById("admStageBgRoundSelect")?.value || "";
+      if (!roundKey) return;
+      const mapObj = getStageBackgroundsMap();
+      delete mapObj[String(roundKey)];
+      saveStageBackgroundsMap(mapObj);
+      onAdminStageBgRoundChange();
+      renderCalendarList(window.currentLoadedRaces || DEFAULT_RACES_CALENDAR);
+      applyPredictionStageBackground(window.activeRaceRound || "18");
+    }
+
+    function onAdminTeamIconChange() {
+      const teamName = document.getElementById("admTeamIconSelect")?.value || "";
+      const mapObj = getTeamIconsMap();
+      const wrap = document.getElementById("admTeamIconPreviewWrap");
+      const img = document.getElementById("admTeamIconPreviewImg");
+      if (mapObj[teamName] && wrap && img) {
+        img.src = mapObj[teamName];
+        wrap.style.display = "flex";
+      } else if (wrap) {
+        wrap.style.display = "none";
+      }
+    }
+
+    async function handleTeamIconUpload(e) {
+      const file = e.target.files[0];
+      const teamName = document.getElementById("admTeamIconSelect")?.value || "";
+      if (!file || !teamName) return;
+      try {
+        const compressed = await compressImageToDataUrl(file, 220, 0.8);
+        const mapObj = getTeamIconsMap();
+        mapObj[teamName] = compressed;
+        saveTeamIconsMap(mapObj);
+        onAdminTeamIconChange();
+        if (window.currentLoadedConstructors) renderConstructorsList(window.currentLoadedConstructors);
+        alert(`✅ Иконка для команды «${teamName}» сохранена!`);
+      } catch (err) {
+        alert("Не удалось загрузить иконку");
+      }
+    }
+
+    function clearTeamIconImage() {
+      const teamName = document.getElementById("admTeamIconSelect")?.value || "";
+      if (!teamName) return;
+      const mapObj = getTeamIconsMap();
+      delete mapObj[teamName];
+      saveTeamIconsMap(mapObj);
+      onAdminTeamIconChange();
+      if (window.currentLoadedConstructors) renderConstructorsList(window.currentLoadedConstructors);
     }
 
     async function loadF1SeasonData() {
@@ -3688,16 +4902,8 @@
         renderDriversList(driversData);
 
         if (data.constructors && data.constructors.length > 0) {
-          const teamsListEl = document.getElementById("constructorsStandingsList");
-          teamsListEl.innerHTML = data.constructors.map(t => `
-            <div class="stand-item">
-              <div class="stand-pos ${parseInt(t.pos) <= 3 ? "top" : ""}">${t.pos}</div>
-              <div class="stand-details">
-                <div class="stand-name">${t.team}</div>
-              </div>
-              <div class="stand-pts">${t.points}</div>
-            </div>
-          `).join("");
+          window.currentLoadedConstructors = data.constructors;
+          renderConstructorsList(data.constructors);
         }
 
         let racesList = DEFAULT_RACES_CALENDAR;
@@ -3727,14 +4933,18 @@
         }
 
         window.currentLoadedRaces = racesList;
+        populateAdminMediaSelectors(racesList, window.currentLoadedConstructors || null);
         initPredictionGame(driversData, racesList);
+        initTamagotchiGameUI();
       } catch (e) {
         window.currentLoadedDrivers = DEFAULT_DRIVERS_DATA;
         window.currentLoadedRaces = DEFAULT_RACES_CALENDAR;
         renderDriversList(DEFAULT_DRIVERS_DATA);
         renderCalendarList(DEFAULT_RACES_CALENDAR);
+        populateAdminMediaSelectors(DEFAULT_RACES_CALENDAR, null);
         initPredictionGame(DEFAULT_DRIVERS_DATA, DEFAULT_RACES_CALENDAR);
         initDynamicWeekendSessions(null);
+        initTamagotchiGameUI();
       }
     }
 
@@ -3789,7 +4999,6 @@
         evt.preventDefault();
         evt.stopPropagation();
       }
-      // Скрываем мобильную клавиатуру при нажатии на стрелочку, чтобы она не перекрывала список
       if (document.activeElement && typeof document.activeElement.blur === "function") {
         document.activeElement.blur();
       }
@@ -3839,7 +5048,6 @@
       if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
     }
 
-    // Закрытие мобильной клавиатуры и выпадающих списков при касании любого места вне полей ввода
     document.addEventListener("touchstart", (e) => {
       const t = e.target;
       if (!t.closest(".combo-field-wrap")) {
@@ -4241,6 +5449,9 @@
 
     function handleSearch(queryText) {
       const query = queryText.trim().toLowerCase();
+      if (query.length > 0) {
+        localStorage.setItem(`f1_ach_archaeologist_${currentUserId}`, "true");
+      }
       const def = document.getElementById("archiveDefaultList");
       const res = document.getElementById("archiveSearchResults");
       if (!query) {
@@ -4290,6 +5501,7 @@
       openViewScreen("admin");
       loadAdminLiveStats();
       renderAdminCategoriesOrder();
+      populateAdminMediaSelectors(window.currentLoadedRaces || DEFAULT_RACES_CALENDAR, window.currentLoadedConstructors || null);
     }
 
     function navigateBackFromAdmin() {
@@ -4327,9 +5539,9 @@
       }
 
       const confirmMsg = `Вы уверены, что хотите завершить текущий сезон и выполнить Мягкий сброс на сезон ${nextSeason}?\n\n` +
-        `• Топ-3 лидеров текущего сезона навсегда сохранятся в Вечный Зал Славы.\n` +
-        `• Очки за прогнозы обнулятся для старта нового сезона ${nextSeason}.\n` +
-        `• Все открытые ачивки, звания и рекорды мини-игр останутся у игроков навсегда!`;
+        `• Топ-3 лидеров текущего сезона навсегда сохранятся в Зале Славы по сезонам.\n` +
+        `• Очки сезона обнулятся для старта нового сезона ${nextSeason}.\n` +
+        `• Все открытые ачивки, звания и общий баланс PTS остаются у игроков навсегда!`;
 
       if (!confirm(confirmMsg)) return;
 
@@ -4341,7 +5553,7 @@
         });
         const data = await res.json();
         if (data.success) {
-          alert(`👑 Сезон ${data.archivedSeason} успешно занесен в Вечный Зал Славы! Начат новый сезон ${data.newSeasonYear}.`);
+          alert(`👑 Сезон ${data.archivedSeason} успешно занесен в Зал Славы! Начат новый сезон ${data.newSeasonYear}.`);
           loadAdminLiveStats();
           loadPredictionLeaderboard();
         } else {
@@ -4578,8 +5790,8 @@
       }
     }
 
-        // =========================================================================
-    // ДВИЖОК LIVE RADAR & TIMING TOWER (ОПТИМИЗИРОВАНО ДЛЯ ТЕЛЕФОНА И ПК)
+    // =========================================================================
+    // ДВИЖОК LIVE RADAR & TIMING TOWER
     // =========================================================================
     let liveRadarState = {
       active: false,
@@ -4691,7 +5903,6 @@
     }
 
     function startLiveRadarPolling() {
-      // Прячем блок педалей/передач, если он остался в HTML
       const hudBox = document.querySelector("#seasonSubLive .telemetry-hud");
       if (hudBox) hudBox.style.display = "none";
 
@@ -4720,7 +5931,6 @@
       }, 4000);
 
       if (liveRadarState.animTimer) clearInterval(liveRadarState.animTimer);
-      // 12 кадров в секунду вместо 60: плавно для глаза и 0% нагрузки на телефон!
       liveRadarState.animTimer = setInterval(renderRadarCarsSvgStep, 85);
     }
 
@@ -4761,9 +5971,7 @@
         clearTimeout(timeoutId);
         if (!liveRadarState.active) return;
 
-        // 1. Проверяем флаги и сообщения дирекции гонки (/api/race-control)
-        let trackFlag = "CLEAR"; // CLEAR, YELLOW, VSC, SC, RED, FINISHED
-        let lastRcMessage = "";
+        let trackFlag = "CLEAR";
 
         if (rcRes && rcRes.ok) {
           try {
@@ -4778,8 +5986,6 @@
               const msg = String(ev.Message || ev.Text || "").toUpperCase();
               const flag = String(ev.Flag || "").toUpperCase();
               const cat = String(ev.Category || "").toUpperCase();
-
-              if (!lastRcMessage && msg) lastRcMessage = ev.Message || ev.Text;
 
               if (flag === "CHEQUERED" || msg.includes("CHEQUERED FLAG") || msg.includes("SESSION ENDED") || msg.includes("RACE ENDED")) {
                 trackFlag = "FINISHED";
@@ -4805,7 +6011,6 @@
           } catch (e) {}
         }
 
-        // 2. Разбираем данные сессии, кругов, позиций и шин (/api/leaderboard)
         if (lbRes && lbRes.ok) {
           const lbJson = await lbRes.json();
 
@@ -4840,6 +6045,10 @@
           liveRadarState.isFinished = isFinished;
           liveRadarState.isRedFlag = isRedFlag;
 
+          if (isRedFlag || trackFlag === "SC" || trackFlag === "VSC") {
+            localStorage.setItem(`f1_ach_red_flag_witness_${currentUserId}`, "true");
+          }
+
           const meetingName = sInfo.Meeting?.Name || sInfo.MeetingName || "Formula 1";
           const sessionName = sInfo.Name || sInfo.Type || "Race";
           const lapText = isFinished
@@ -4873,19 +6082,12 @@
 
           const trackHint = document.getElementById("liveRadarStatusHint");
           if (trackHint) {
-            if (isFinished) {
-              trackHint.innerText = `🏁 Гонка завершена (${totalLaps || leaderLaps || "Финиш"})`;
-            } else if (isRedFlag) {
-              trackHint.innerText = "🔴 КРАСНЫЙ ФЛАГ — Сессия остановлена";
-            } else if (trackFlag === "SC") {
-              trackHint.innerText = "🟠 На трассе Safety Car";
-            } else if (trackFlag === "VSC") {
-              trackHint.innerText = "🟠 Виртуальный Safety Car (VSC)";
-            } else if (trackFlag === "YELLOW") {
-              trackHint.innerText = "🟡 Желтые флаги на трассе";
-            } else {
-              trackHint.innerText = `🟢 Сессия активна${lapText}`;
-            }
+            if (isFinished) trackHint.innerText = `🏁 Гонка завершена (${totalLaps || leaderLaps || "Финиш"})`;
+            else if (isRedFlag) trackHint.innerText = "🔴 КРАСНЫЙ ФЛАГ — Сессия остановлена";
+            else if (trackFlag === "SC") trackHint.innerText = "🟠 На трассе Safety Car";
+            else if (trackFlag === "VSC") trackHint.innerText = "🟠 Виртуальный Safety Car (VSC)";
+            else if (trackFlag === "YELLOW") trackHint.innerText = "🟡 Желтые флаги на трассе";
+            else trackHint.innerText = `🟢 Сессия активна${lapText}`;
           }
 
           if (order.length > 0) {
@@ -5037,6 +6239,7 @@
 
     function selectLiveDriver(driverNum) {
       liveRadarState.selectedDriverNum = String(driverNum);
+      addUniqueSetItem(`f1_live_drivers_set_${currentUserId}`, String(driverNum));
       try {
         if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
       } catch (e) {}
@@ -5119,9 +6322,9 @@
     async function initAppRouting() {
       try {
         initThemeAndPreferences();
-        // ВАЖНО: loadAndApplyAiPatches() отключен при старте, чтобы старый патч из БД не ломал верстку на телефоне!
         loadCatalogDatabase();
         syncCloudUserProfile();
+        updateRouletteBadgeUI();
 
         const hasBetaAccess = isAdmin;
         let globalVersion = "v1";
