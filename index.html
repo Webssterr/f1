@@ -444,7 +444,7 @@
 
     .cal-mini-track-box {
       width: 100%;
-      height: 112px;
+      height: 125px;
       background: var(--card-sub);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -452,7 +452,7 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
-      padding: 8px;
+      padding: 10px;
     }
     .cal-spec-grid {
       display: grid;
@@ -876,10 +876,11 @@
       color: var(--text);
       border-radius: 12px;
       padding: 10px 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
+      line-height: 1.3;
       transition: transform 0.1s, border-color 0.2s;
     }
     .tama-action-btn:active { transform: scale(0.97); }
@@ -1970,21 +1971,21 @@
       </div>
     </div>
 
-    <!-- Подвкладка 4: Рулетка PTS (от 0 до 50 с шансами) -->
+    <!-- Подвкладка 4: Рулетка PTS (1 раз в сутки, обновление в 00:00) -->
     <div id="tab-content-roulette" class="games-tab-content">
       <div class="pred-stage-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <div style="font-size:11px; color:var(--accent); font-weight:800; text-transform:uppercase;">Удача паддока</div>
+            <div style="font-size:11px; color:var(--accent); font-weight:800; text-transform:uppercase;">Ежедневный спин • Сброс в 00:00</div>
             <div style="font-size:18px; font-weight:900;">Рулетка PTS (0–50)</div>
           </div>
-          <span class="f1-pred-badge f1-badge-active" id="rouletteCooldownBadge">Готова</span>
+          <span class="f1-pred-badge f1-badge-active" id="rouletteCooldownBadge">Доступна</span>
         </div>
 
         <div class="roulette-wheel-box">
           <div style="font-size:11px; color:rgba(255,255,255,0.65); text-transform:uppercase; font-weight:800; margin-bottom:6px;">Выпавший выигрыш</div>
           <div class="roulette-number-display" id="rouletteResultNum">0</div>
-          <div style="font-size:12px; color:rgba(255,255,255,0.75); margin-top:8px; font-weight:600;" id="rouletteStatusMsg">Крутите рулетку и забирайте PTS в общий зачёт!</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.75); margin-top:8px; font-weight:600;" id="rouletteStatusMsg">Доступно 1 вращение в день. Новый спин откроется в 00:00!</div>
         </div>
 
         <div class="roulette-chances-table">
@@ -1998,19 +1999,19 @@
       </div>
     </div>
 
-    <!-- Подвкладка 5: Тамагочи-гонщик (0–25 PTS за 1 зачётную гонку в сутки) -->
+    <!-- Подвкладка 5: Тамагочи-гонщик (индивидуальные статы пилотов, кулдауны, -10% скилла/час) -->
     <div id="tab-content-tamagotchi" class="games-tab-content">
       <div class="pred-stage-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
-            <div style="font-size:11px; color:var(--accent); font-weight:800; text-transform:uppercase;">Личный протеже в боксах</div>
+            <div style="font-size:11px; color:var(--accent); font-weight:800; text-transform:uppercase;">-10% скилла за час простоя</div>
             <div style="font-size:18px; font-weight:900;">Тамагочи-гонщик</div>
           </div>
           <span class="f1-pred-badge f1-badge-active" id="tamaDailyRaceBadge">Зачёт: 1/1</span>
         </div>
 
         <div>
-          <label style="font-size:12px; color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">🏎️ Выберите пилота из текущего пелотона:</label>
+          <label style="font-size:12px; color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">🏎️ Выберите пилота (у каждого свой прогресс с нуля):</label>
           <select id="tamaDriverSelect" class="pred-driver-select" onchange="onTamagotchiDriverChange(this.value)"></select>
         </div>
 
@@ -2042,15 +2043,15 @@
           </div>
 
           <div id="tamaRaceLogBox" style="background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:12px; color:var(--text); line-height:1.4; min-height:46px;">
-            Тренируйте пилота, давайте ему отдых и выводите на трассу. Зачётная гонка с начислением <b>0–25 PTS</b> доступна <b>1 раз в сутки</b>, внеплановые заезды идут без начисления PTS.
+            Поддерживайте форму пилота: без тренировок он теряет <b>10% скилла каждый час</b>. Зачётная гонка (<b>0–25 PTS</b>) доступна <b>1 раз в сутки</b> на аккаунт!
           </div>
         </div>
 
         <div class="tama-actions-grid">
-          <button class="tama-action-btn" onclick="trainTamagotchiDriver('sim')">🏋️ Симулятор (+Скилл)</button>
-          <button class="tama-action-btn" onclick="trainTamagotchiDriver('phys')">🧠 Брифинг (+Настрой)</button>
-          <button class="tama-action-btn" onclick="restTamagotchiDriver()">🛋️ Отдых (+Энергия)</button>
-          <button class="tama-action-btn" id="tamaFreeRaceBtn" onclick="runTamagotchiRace(false)">🧪 Тренировочный заезд (0 PTS)</button>
+          <button class="tama-action-btn" id="tamaBtnSim" onclick="trainTamagotchiDriver('sim')">🏋️ Симулятор (+3 Скилл)</button>
+          <button class="tama-action-btn" id="tamaBtnPhys" onclick="trainTamagotchiDriver('phys')">🧠 Брифинг (+Настрой)</button>
+          <button class="tama-action-btn" id="tamaBtnRest" onclick="restTamagotchiDriver()">🛋️ Отдых (+40% Энерг.)</button>
+          <button class="tama-action-btn" id="tamaFreeRaceBtn" onclick="runTamagotchiRace(false)">🧪 Тест-заезд (0 PTS)</button>
         </div>
 
         <button id="tamaScoredRaceBtn" class="pred-vote-btn" onclick="runTamagotchiRace(true)">
@@ -2133,7 +2134,7 @@
       <div class="achievements-grid" id="garageAchievementsGrid"></div>
     </div>
 
-    <!-- ВЕЧНЫЙ ЗАЛ СЛАВЫ ПО СЕЗОНАМ (ПОСЛЕ МЯГКОГО СБРОСА) -->
+    <!-- ВЕЧНЫЙ ЗАЛ СЛАВЫ ПО СЕЗОНАМ -->
     <div class="hero-card" id="garageHallOfFameCard" style="padding: 18px; display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 style="margin: 0; font-size: 17px; font-weight: 900;">👑 Зал Славы по сезонам</h3>
@@ -2162,7 +2163,7 @@
   <div id="view-admin" class="view-screen">
     <button class="icon-circle-btn" style="width:auto; padding:0 14px; border-radius:12px; margin-bottom:14px; font-size:13px; font-weight:800;" onclick="navigateBackFromAdmin()">← Выйти из админки</button>
 
-    <!-- ФОНЫ ЭТАПОВ И ИКОНКИ КОМАНД КУБКА (ЗАГРУЗКА С ТЕЛЕФОНА) -->
+    <!-- ФОНЫ ЭТАПОВ И ИКОНКИ КОМАНД КУБКА -->
     <div class="hero-card" style="border: 1.5px solid var(--accent);">
       <h3 style="margin:0 0 6px 0; font-size:17px; font-weight:900;">🖼️ Фоны этапов и иконки команд Кубка</h3>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.35;">
@@ -2237,7 +2238,7 @@
       </div>
     </div>
 
-    <!-- ФОРМА ДОБАВЛЕНИЯ / РЕДАКТИРОВАНИЯ С КАСТОМНЫМИ ВЫПАДАЮЩИМИ СПИСКАМИ ПО СТРЕЛОЧКЕ -->
+    <!-- ФОРМА ДОБАВЛЕНИЯ / РЕДАКТИРОВАНИЯ -->
     <div class="hero-card" style="overflow: visible;">
       <h3 id="adminFormHeaderTitle" style="margin:0 0 8px 0; font-size:17px; font-weight:900;">➕ Добавить запись в базу D1</h3>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
@@ -2496,11 +2497,6 @@
       loadPredictionLeaderboard();
     }
 
-    function incrementLocalCounter(key, amount = 1) {
-      const cur = parseInt(localStorage.getItem(key) || "0", 10) || 0;
-      localStorage.setItem(key, String(cur + amount));
-    }
-
     function addUniqueSetItem(storageKey, value) {
       if (!value) return;
       try {
@@ -2532,6 +2528,16 @@
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
+    }
+
+    function formatRemainingCooldown(ms) {
+      if (ms <= 0) return "";
+      const totalSec = Math.ceil(ms / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (hrs > 0) return `${hrs}ч ${String(mins).padStart(2, "0")}м`;
+      return `${mins}м ${String(secs).padStart(2, "0")}с`;
     }
 
     // =========================================================================
@@ -3014,7 +3020,6 @@
         if (data.success) {
           localStorage.setItem(`f1_pred_v2_${currentUserId}_r${currentRound}`, JSON.stringify({ p1, fl, ts: Date.now() }));
 
-          // Ачивка «В последний момент» (< 15 минут до старта)
           if (window.activeRaceStartMs > 0) {
             const leftMs = window.activeRaceStartMs - Date.now();
             if (leftMs > 0 && leftMs <= 15 * 60 * 1000) {
@@ -3022,7 +3027,6 @@
             }
           }
 
-          // Ачивка «Холодный расчёт» (5 прогнозов подряд на одного и того же пилота)
           const histKey = `f1_fav_driver_history_${currentUserId}`;
           let dHist = [];
           try { dHist = JSON.parse(localStorage.getItem(histKey) || "[]"); } catch (e) {}
@@ -3094,31 +3098,47 @@
     }
 
     // =========================================================================
-    // ИГРА 4: РУЛЕТКА PTS (ОТ 0 ДО 50 С ШАНСАМИ)
+    // ИГРА 4: РУЛЕТКА PTS (1 РАЗ В СУТКИ, ОБНОВЛЕНИЕ СТРОГО В 00:00)
     // =========================================================================
     let rouletteSpinning = false;
+    let rouletteTickInterval = null;
+
+    function getTodayDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getMsUntilMidnight() {
+      const now = new Date();
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+      return Math.max(0, midnight.getTime() - now.getTime());
+    }
+
     function updateRouletteBadgeUI() {
       const badge = document.getElementById("rouletteCooldownBadge");
       const btn = document.getElementById("rouletteSpinBtn");
-      const lastSpin = parseInt(localStorage.getItem(`f1_roulette_last_ts_${currentUserId}`) || "0", 10);
-      const cdMs = 6 * 3600 * 1000;
-      const diff = (lastSpin + cdMs) - Date.now();
+      const lastSpinDay = localStorage.getItem(`f1_roulette_last_day_${currentUserId}`) || "";
+      const todayKey = getTodayDateKey();
 
-      if (diff > 0) {
-        const mins = Math.ceil(diff / 60000);
-        const hrs = Math.floor(mins / 60);
-        const remM = mins % 60;
+      if (lastSpinDay === todayKey) {
+        const msLeft = getMsUntilMidnight();
         if (badge) {
           badge.className = "f1-pred-badge f1-badge-settled";
-          badge.innerText = `Через ${hrs}ч ${remM}м`;
+          badge.innerText = `В 00:00 (${formatRemainingCooldown(msLeft)})`;
         }
-        if (btn) btn.disabled = true;
+        if (btn) {
+          btn.disabled = true;
+          btn.innerText = `⏳ Доступно в 00:00 (${formatRemainingCooldown(msLeft)})`;
+        }
       } else {
         if (badge) {
           badge.className = "f1-pred-badge f1-badge-active";
-          badge.innerText = "Доступно";
+          badge.innerText = "Доступна";
         }
-        if (btn) btn.disabled = rouletteSpinning;
+        if (btn) {
+          btn.disabled = rouletteSpinning;
+          btn.innerText = "🎰 Крутить рулетку";
+        }
       }
     }
 
@@ -3126,24 +3146,22 @@
       const r = Math.random() * 100;
       if (r < 20) return 0; // 20%: 0 PTS
       if (r < 55) {
-        // 35%: 5..10 PTS
         const pool = [5, 6, 7, 8, 9, 10];
         return pool[Math.floor(Math.random() * pool.length)];
       }
       if (r < 83) {
-        // 28%: 15..25 PTS
         const pool = [15, 18, 20, 22, 25];
         return pool[Math.floor(Math.random() * pool.length)];
       }
-      // 17%: 30..50 PTS
       const pool = [30, 35, 40, 45, 50];
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
     function spinPtsRoulette() {
       if (rouletteSpinning) return;
-      const lastSpin = parseInt(localStorage.getItem(`f1_roulette_last_ts_${currentUserId}`) || "0", 10);
-      if ((lastSpin + 6 * 3600 * 1000) > Date.now()) {
+      const todayKey = getTodayDateKey();
+      const lastSpinDay = localStorage.getItem(`f1_roulette_last_day_${currentUserId}`) || "";
+      if (lastSpinDay === todayKey) {
         updateRouletteBadgeUI();
         return;
       }
@@ -3167,15 +3185,15 @@
         if (ticks >= 18) {
           clearInterval(spinTimer);
           rouletteSpinning = false;
-          localStorage.setItem(`f1_roulette_last_ts_${currentUserId}`, String(Date.now()));
+          localStorage.setItem(`f1_roulette_last_day_${currentUserId}`, todayKey);
           if (numEl) numEl.innerText = String(finalReward);
 
           if (finalReward > 0) {
             addUserExtraPts(finalReward);
-            if (msgEl) msgEl.innerHTML = `<span style="color:#34c759;">🎉 Выпало +${finalReward} PTS! Очки добавлены в ваш баланс.</span>`;
+            if (msgEl) msgEl.innerHTML = `<span style="color:#34c759;">🎉 Выпало +${finalReward} PTS! Новая попытка откроется в 00:00.</span>`;
             if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
           } else {
-            if (msgEl) msgEl.innerHTML = `<span style="color:#ff3b30;">💥 Выпало 0 PTS — прокол на пит-лейне! Попробуйте позже.</span>`;
+            if (msgEl) msgEl.innerHTML = `<span style="color:#ff3b30;">💥 Выпало 0 PTS — прокол на пит-лейне! Новая попытка откроется в 00:00.</span>`;
             if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("error");
           }
           updateRouletteBadgeUI();
@@ -3184,30 +3202,86 @@
     }
 
     // =========================================================================
-    // ИГРА 5: ТАМАГОЧИ-ГОНЩИК (0–25 PTS ЗА 1 ЗАЧЁТНУЮ ГОНКУ В СУТКИ)
+    // ИГРА 5: ТАМАГОЧИ-ГОНЩИК (ОТДЕЛЬНЫЙ ПРОГРЕСС НА КАЖДОГО ПИЛОТА,
+    // КУЛДАУНЫ НА ДЕЙСТВИЯ, -10% СКИЛЛА В ЧАС БЕЗДЕЙСТВИЯ, 1 ЗАЧЁТНАЯ ГОНКА В СУТКИ)
     // =========================================================================
-    function getTodayDateKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const TAMA_COOLDOWNS_MS = {
+      sim: 2 * 3600 * 1000,      // Симулятор: раз в 2 часа
+      phys: 90 * 60 * 1000,      // Брифинг: раз в 1.5 часа
+      rest: 3 * 3600 * 1000,     // Отдых: раз в 3 часа
+      freeRace: 60 * 60 * 1000   // Тренировочный заезд: раз в 1 час
+    };
+
+    let tamaUiInterval = null;
+
+    function createFreshDriverProfile(driverName, teamName) {
+      return {
+        driverName,
+        teamName: teamName || "F1 Team",
+        energy: 100,
+        skill: 10,
+        morale: 80,
+        xp: 0,
+        lastDecayTs: Date.now(),
+        cdSimUntil: 0,
+        cdPhysUntil: 0,
+        cdRestUntil: 0,
+        cdFreeRaceUntil: 0
+      };
     }
 
-    function getTamagotchiState() {
-      const def = { driverName: "Charles Leclerc", teamName: "Scuderia Ferrari", energy: 100, skill: 12, morale: 85, xp: 0, lastRaceDay: "" };
+    function getTamagotchiRosterStore() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(`f1_tamagotchi_${currentUserId}`) || "null");
-        return parsed ? { ...def, ...parsed } : def;
+        return JSON.parse(localStorage.getItem(`f1_tama_roster_${currentUserId}`) || "null") || { activeDriver: "", pilots: {} };
       } catch (e) {
-        return def;
+        return { activeDriver: "", pilots: {} };
       }
     }
 
-    function saveTamagotchiState(st) {
-      try { localStorage.setItem(`f1_tamagotchi_${currentUserId}`, JSON.stringify(st)); } catch (e) {}
+    function saveTamagotchiRosterStore(store) {
+      try { localStorage.setItem(`f1_tama_roster_${currentUserId}`, JSON.stringify(store)); } catch (e) {}
+    }
+
+    function getActiveTamagotchiDriver() {
+      const list = (window.currentLoadedDrivers && window.currentLoadedDrivers.length > 0) ? window.currentLoadedDrivers : DEFAULT_DRIVERS_DATA;
+      const store = getTamagotchiRosterStore();
+      let activeName = store.activeDriver || (list[0] ? cleanDriverName(list[0].name) : "Charles Leclerc");
+      const foundInList = list.find(d => cleanDriverName(d.name) === activeName);
+      const teamName = foundInList ? foundInList.team : "F1 Team";
+
+      if (!store.pilots[activeName]) {
+        store.pilots[activeName] = createFreshDriverProfile(activeName, teamName);
+        store.activeDriver = activeName;
+      }
+
+      const pilot = store.pilots[activeName];
+      // Деградация скилла: -10% от текущего скилла за каждый полный час простоя
+      const now = Date.now();
+      const lastTs = Number(pilot.lastDecayTs || now);
+      const elapsedHours = Math.floor((now - lastTs) / 3600000);
+      if (elapsedHours >= 1) {
+        const decayedSkill = Math.max(5, Math.round(pilot.skill * Math.pow(0.9, elapsedHours)));
+        pilot.skill = decayedSkill;
+        pilot.morale = Math.max(20, pilot.morale - elapsedHours * 4);
+        pilot.lastDecayTs = lastTs + elapsedHours * 3600000;
+      }
+
+      store.pilots[activeName] = pilot;
+      store.activeDriver = activeName;
+      saveTamagotchiRosterStore(store);
+      return pilot;
+    }
+
+    function updateActiveTamagotchiDriver(updatedPilot) {
+      const store = getTamagotchiRosterStore();
+      store.activeDriver = updatedPilot.driverName;
+      store.pilots[updatedPilot.driverName] = updatedPilot;
+      saveTamagotchiRosterStore(store);
     }
 
     function initTamagotchiGameUI() {
       const sel = document.getElementById("tamaDriverSelect");
-      const st = getTamagotchiState();
+      const pilot = getActiveTamagotchiDriver();
       const list = (window.currentLoadedDrivers && window.currentLoadedDrivers.length > 0) ? window.currentLoadedDrivers : DEFAULT_DRIVERS_DATA;
 
       if (sel) {
@@ -3215,24 +3289,44 @@
           const cname = cleanDriverName(d.name);
           return `<option value="${cname}" data-team="${d.team || "F1 Team"}">${cname} (${d.team || "F1 Team"})</option>`;
         }).join("");
-        sel.value = st.driverName;
-        if (!sel.value && list[0]) sel.value = cleanDriverName(list[0].name);
+        sel.value = pilot.driverName;
+      }
+      renderTamagotchiScene();
+
+      if (tamaUiInterval) clearInterval(tamaUiInterval);
+      tamaUiInterval = setInterval(() => {
+        if (document.getElementById("tab-content-tamagotchi")?.classList.contains("active")) {
+          renderTamagotchiScene();
+        }
+        if (document.getElementById("tab-content-roulette")?.classList.contains("active")) {
+          updateRouletteBadgeUI();
+        }
+      }, 1000);
+    }
+
+    function onTamagotchiDriverChange(newName) {
+      const clean = cleanDriverName(newName);
+      const sel = document.getElementById("tamaDriverSelect");
+      const opt = sel ? sel.options[sel.selectedIndex] : null;
+      const teamName = opt?.getAttribute("data-team") || "F1 Team";
+
+      const store = getTamagotchiRosterStore();
+      store.activeDriver = clean;
+      if (!store.pilots[clean]) {
+        store.pilots[clean] = createFreshDriverProfile(clean, teamName);
+      }
+      saveTamagotchiRosterStore(store);
+
+      const logBox = document.getElementById("tamaRaceLogBox");
+      if (logBox) {
+        logBox.innerHTML = `🆕 Выбран пилот <b>${clean}</b>. У каждого гонщика свой прогресс карьеры и свои таймеры тренировок!`;
       }
       renderTamagotchiScene();
     }
 
-    function onTamagotchiDriverChange(newName) {
-      const st = getTamagotchiState();
-      const sel = document.getElementById("tamaDriverSelect");
-      const opt = sel ? sel.options[sel.selectedIndex] : null;
-      st.driverName = cleanDriverName(newName);
-      st.teamName = opt?.getAttribute("data-team") || "F1 Team";
-      saveTamagotchiState(st);
-      renderTamagotchiScene();
-    }
-
     function renderTamagotchiScene() {
-      const st = getTamagotchiState();
+      const st = getActiveTamagotchiDriver();
+      const now = Date.now();
       const level = Math.floor((st.xp || 0) / 100) + 1;
       const energyPct = Math.max(0, Math.min(100, st.energy));
       const skillVal = Math.max(1, Math.min(100, st.skill));
@@ -3252,6 +3346,7 @@
       if (titleEl) titleEl.innerText = `${st.driverName} • Ур. ${level}`;
       if (moodEl) {
         if (energyPct < 25) moodEl.innerText = "Устал — нужен отдых";
+        else if (skillVal <= 8) moodEl.innerText = "Растерял форму — пора на симулятор";
         else if (moralePct >= 75) moodEl.innerText = "Боевой настрой и концентрация";
         else moodEl.innerText = "Рабочий режим в боксах";
       }
@@ -3267,105 +3362,166 @@
       document.getElementById("tamaMoraleVal").innerText = `${moralePct}%`;
       document.getElementById("tamaMoraleBar").style.width = `${moralePct}%`;
 
-      const alreadyRacedToday = (st.lastRaceDay === getTodayDateKey());
+      // Таймеры действий для выбранного пилота
+      const btnSim = document.getElementById("tamaBtnSim");
+      const btnPhys = document.getElementById("tamaBtnPhys");
+      const btnRest = document.getElementById("tamaBtnRest");
+      const btnFree = document.getElementById("tamaFreeRaceBtn");
+
+      const simLeft = (st.cdSimUntil || 0) - now;
+      if (btnSim) {
+        btnSim.disabled = simLeft > 0;
+        btnSim.innerText = simLeft > 0 ? `🏋️ Симулятор (${formatRemainingCooldown(simLeft)})` : "🏋️ Симулятор (+3 Скилл)";
+      }
+
+      const physLeft = (st.cdPhysUntil || 0) - now;
+      if (btnPhys) {
+        btnPhys.disabled = physLeft > 0;
+        btnPhys.innerText = physLeft > 0 ? `🧠 Брифинг (${formatRemainingCooldown(physLeft)})` : "🧠 Брифинг (+Настрой)";
+      }
+
+      const restLeft = (st.cdRestUntil || 0) - now;
+      if (btnRest) {
+        btnRest.disabled = restLeft > 0;
+        btnRest.innerText = restLeft > 0 ? `🛋️ Отдых (${formatRemainingCooldown(restLeft)})` : "🛋️ Отдых (+40% Энерг.)";
+      }
+
+      const freeLeft = (st.cdFreeRaceUntil || 0) - now;
+      if (btnFree) {
+        btnFree.disabled = freeLeft > 0;
+        btnFree.innerText = freeLeft > 0 ? `🧪 Тест (${formatRemainingCooldown(freeLeft)})` : "🧪 Тест-заезд (0 PTS)";
+      }
+
+      // Зачётная гонка дня (1 на аккаунт, сброс в 00:00)
+      const accountLastScoredDay = localStorage.getItem(`f1_tama_account_scored_day_${currentUserId}`) || "";
+      const alreadyRacedToday = (accountLastScoredDay === getTodayDateKey());
+      const scoredBtn = document.getElementById("tamaScoredRaceBtn");
+
       if (dailyBadge) {
         dailyBadge.className = alreadyRacedToday ? "f1-pred-badge f1-badge-settled" : "f1-pred-badge f1-badge-active";
-        dailyBadge.innerText = alreadyRacedToday ? "Зачёт: 0/1 сегодня" : "Зачёт: 1/1 сегодня";
+        dailyBadge.innerText = alreadyRacedToday ? `Сброс в 00:00` : "Зачёт: 1/1 сегодня";
+      }
+      if (scoredBtn) {
+        scoredBtn.disabled = alreadyRacedToday;
+        scoredBtn.innerText = alreadyRacedToday
+          ? `⏳ Зачётная гонка в 00:00 (${formatRemainingCooldown(getMsUntilMidnight())})`
+          : "🏁 Зачётная гонка дня (0–25 PTS)";
       }
     }
 
     function trainTamagotchiDriver(mode) {
-      const st = getTamagotchiState();
+      const st = getActiveTamagotchiDriver();
       const logBox = document.getElementById("tamaRaceLogBox");
-      if (st.energy < 20) {
-        if (logBox) logBox.innerHTML = `<span style="color:#ff3b30;">⚠️ Недостаточно энергии (нужно минимум 20%). Нажмите «Отдых»!</span>`;
+      const now = Date.now();
+
+      if (mode === "sim" && (st.cdSimUntil || 0) > now) return;
+      if (mode === "phys" && (st.cdPhysUntil || 0) > now) return;
+
+      const reqEnergy = mode === "sim" ? 25 : 15;
+      if (st.energy < reqEnergy) {
+        if (logBox) logBox.innerHTML = `<span style="color:#ff3b30;">⚠️ Недостаточно энергии (нужно минимум ${reqEnergy}%). Нажмите «Отдых»!</span>`;
         return;
       }
 
-      st.energy = Math.max(0, st.energy - 20);
+      st.energy = Math.max(0, st.energy - reqEnergy);
       st.xp = (st.xp || 0) + 20;
+      st.lastDecayTs = now;
 
       if (mode === "sim") {
-        st.skill = Math.min(100, st.skill + 4);
+        st.skill = Math.min(100, st.skill + 3);
         st.morale = Math.max(10, st.morale - 3);
-        if (logBox) logBox.innerHTML = `🏋️ <b>${st.driverName}</b> отработал серию быстрых кругов на симуляторе (+4 Скилл, -20% Энергия).`;
+        st.cdSimUntil = now + TAMA_COOLDOWNS_MS.sim;
+        if (logBox) logBox.innerHTML = `🏋️ <b>${st.driverName}</b> отработал на симуляторе (+3 Скилл, -25% Энергия). Следующая сессия через 2 часа.`;
       } else {
         st.morale = Math.min(100, st.morale + 12);
         st.skill = Math.min(100, st.skill + 1);
-        if (logBox) logBox.innerHTML = `🧠 <b>${st.driverName}</b> провёл брифинг с гоночным инженером (+12% Настрой, +1 Скилл, -20% Энергия).`;
+        st.cdPhysUntil = now + TAMA_COOLDOWNS_MS.phys;
+        if (logBox) logBox.innerHTML = `🧠 <b>${st.driverName}</b> провёл брифинг с инженером (+12% Настрой, +1 Скилл). Следующий через 1.5 часа.`;
       }
 
-      saveTamagotchiState(st);
+      updateActiveTamagotchiDriver(st);
       if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
       renderTamagotchiScene();
     }
 
     function restTamagotchiDriver() {
-      const st = getTamagotchiState();
+      const st = getActiveTamagotchiDriver();
       const logBox = document.getElementById("tamaRaceLogBox");
-      st.energy = Math.min(100, st.energy + 35);
+      const now = Date.now();
+      if ((st.cdRestUntil || 0) > now) return;
+
+      st.energy = Math.min(100, st.energy + 40);
       st.morale = Math.min(100, st.morale + 6);
-      saveTamagotchiState(st);
-      if (logBox) logBox.innerHTML = `🛋️ <b>${st.driverName}</b> восстановил силы в моторхоуме (+35% Энергия, +6% Настрой).`;
+      st.cdRestUntil = now + TAMA_COOLDOWNS_MS.rest;
+      updateActiveTamagotchiDriver(st);
+
+      if (logBox) logBox.innerHTML = `🛋️ <b>${st.driverName}</b> отдохнул в моторхоуме (+40% Энергия). Следующий отдых через 3 часа.`;
       if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
       renderTamagotchiScene();
     }
 
     function runTamagotchiRace(isScored) {
-      const st = getTamagotchiState();
+      const st = getActiveTamagotchiDriver();
       const logBox = document.getElementById("tamaRaceLogBox");
+      const now = Date.now();
       const todayKey = getTodayDateKey();
+      const accountLastScoredDay = localStorage.getItem(`f1_tama_account_scored_day_${currentUserId}`) || "";
 
-      if (isScored && st.lastRaceDay === todayKey) {
-        if (logBox) logBox.innerHTML = `<span style="color:#ff9500;">ℹ️ Зачётная гонка с начислением PTS уже пройдена сегодня. Выберите «Тренировочный заезд (0 PTS)» для свободных кругов!</span>`;
+      if (isScored && accountLastScoredDay === todayKey) {
+        if (logBox) logBox.innerHTML = `<span style="color:#ff9500;">ℹ️ Зачётная гонка дня уже использована на вашем аккаунте. Новая откроется в 00:00!</span>`;
         return;
       }
 
+      if (!isScored && (st.cdFreeRaceUntil || 0) > now) return;
+
       if (st.energy < 25) {
-        if (logBox) logBox.innerHTML = `<span style="color:#ff3b30;">⚠️ Пилот слишком утомлён для старта (нужно ≥25% энергии). Дайте ему отдохнуть!</span>`;
+        if (logBox) logBox.innerHTML = `<span style="color:#ff3b30;">⚠️ Пилот слишком утомлён для выезда (нужно ≥25% энергии). Дайте ему отдохнуть!</span>`;
         return;
       }
 
       st.energy = Math.max(0, st.energy - 25);
       st.xp = (st.xp || 0) + 30;
+      st.lastDecayTs = now;
+
       if (isScored) {
-        st.lastRaceDay = todayKey;
+        localStorage.setItem(`f1_tama_account_scored_day_${currentUserId}`, todayKey);
+      } else {
+        st.cdFreeRaceUntil = now + TAMA_COOLDOWNS_MS.freeRace;
       }
 
-      // Расчёт результата от 0 до 25 с учётом скилла, настроя и энергии
-      const factor = (st.skill * 0.55 + st.morale * 0.25 + st.energy * 0.20) / 100; // ~0.1..0.95
+      const factor = (st.skill * 0.55 + st.morale * 0.25 + st.energy * 0.20) / 100;
       const rawScore = Math.round((Math.random() * 14 + factor * 13));
       const ptsEarned = Math.max(0, Math.min(25, rawScore));
 
-      saveTamagotchiState(st);
+      updateActiveTamagotchiDriver(st);
       renderTamagotchiScene();
 
       if (isScored) {
         if (ptsEarned > 0) addUserExtraPts(ptsEarned);
         if (logBox) {
-          logBox.innerHTML = `🏁 <b>Зачётная гонка завершена!</b> ${st.driverName} финишировал на результат <b style="color:#34c759;">+${ptsEarned} PTS</b> (начислено в баланс).`;
+          logBox.innerHTML = `🏁 <b>Зачётная гонка завершена!</b> ${st.driverName} заработал <b style="color:#34c759;">+${ptsEarned} PTS</b>. Следующая зачётная гонка откроется в 00:00.`;
         }
         if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
       } else {
         if (logBox) {
-          logBox.innerHTML = `🧪 <b>Тренировочный заезд (без начисления PTS):</b> ${st.driverName} показал темп эквивалентный <b>${ptsEarned} PTS</b> и набрал опыт прокачки.`;
+          logBox.innerHTML = `🧪 <b>Тест-заезд (0 PTS):</b> ${st.driverName} показал темп на <b>${ptsEarned} усл. очков</b> и набрал опыт прокачки.`;
         }
         if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
       }
     }
 
     // =========================================================================
-    // 8-СТУПЕНЧАТАЯ ШКАЛА РАНГОВ (ПО ОБЩЕМУ БАЛАНСУ PTS)
+    // 8-СТУПЕНЧАТАЯ ШКАЛА РАНГОВ (ОБНОВЛЕННЫЕ ПОРОГИ ДО 6000 PTS)
     // =========================================================================
     const F1_RANKS_SCALE = [
       { threshold: 0,    title: "🏎️ Картингист",       short: "Картингист", bonusKey: "rank_bonus_0" },
       { threshold: 150,  title: "🏁 Пилот Формулы-4",  short: "Пилот Ф-4",  bonusKey: "rank_bonus_150" },
       { threshold: 400,  title: "🚀 Пилот Формулы-3",  short: "Пилот Ф-3",  bonusKey: "rank_bonus_400" },
-      { threshold: 800,  title: "🏆 Пилот Формулы-2",  short: "Пилот Ф-2",  bonusKey: "rank_bonus_800" },
-      { threshold: 1400, title: "🔥 Пилот Формулы-1",  short: "Пилот Ф-1",  bonusKey: "rank_bonus_1400" },
-      { threshold: 2200, title: "⭐ Звезда паддока",   short: "Звезда",     bonusKey: "rank_bonus_2200" },
-      { threshold: 3200, title: "⚡ Легенда F1",       short: "Легенда F1", bonusKey: "rank_bonus_3200" },
-      { threshold: 4500, title: "👑 Чемпион Мира F1",  short: "Чемпион F1", bonusKey: "rank_bonus_4500" }
+      { threshold: 1000, title: "🏆 Пилот Формулы-2",  short: "Пилот Ф-2",  bonusKey: "rank_bonus_1000" },
+      { threshold: 2000, title: "🔥 Пилот Формулы-1",  short: "Пилот Ф-1",  bonusKey: "rank_bonus_2000" },
+      { threshold: 3200, title: "⭐ Звезда паддока",   short: "Звезда",     bonusKey: "rank_bonus_3200" },
+      { threshold: 4600, title: "⚡ Легенда F1",       short: "Легенда F1", bonusKey: "rank_bonus_4600" },
+      { threshold: 6000, title: "👑 Чемпион Мира F1",  short: "Чемпион F1", bonusKey: "rank_bonus_6000" }
     ];
 
     function getRankTitle(pts) {
@@ -3738,7 +3894,7 @@
     }
 
     // =========================================================================
-    // КАРТА И ТАЙМЕР ГЛАВНОГО ЭКРАНА
+    // КАРТА И ТАЙМЕР ГЛАВНОГО ЭКРАНА + КЭШ SVG ТРАСС ИЗ D1 ДЛЯ КАЛЕНДАРЯ
     // =========================================================================
     const CIRCUITS_SVG_DATABASE = {
       "sepang": "M 80,155 L 390,155 Q 410,155 405,140 Q 400,125 380,135 L 260,175 Q 240,180 250,200 L 275,225 Q 295,245 320,225 L 350,195 Q 370,175 400,195 L 435,215 Q 460,225 450,180 L 415,100 Q 395,50 340,55 L 260,65 Q 235,70 240,95 L 250,125 Q 245,145 220,135 L 140,135 Q 75,135 60,170 Q 55,200 95,200 L 370,200 Q 400,200 400,175 Q 400,155 380,155 Z",
@@ -3747,6 +3903,72 @@
       "silverstone": "M 90,180 L 200,190 Q 260,200 320,160 L 410,130 Q 440,90 390,60 L 280,60 Q 190,40 140,80 L 90,130 Z",
       "spa": "M 70,190 L 130,210 Q 180,220 250,170 L 360,140 Q 430,120 410,70 L 330,50 Q 260,40 210,80 L 120,110 Q 60,140 70,190 Z"
     };
+
+    window.d1CircuitsSvgCache = {};
+    try {
+      window.d1CircuitsSvgCache = JSON.parse(localStorage.getItem("f1_d1_circuits_svg_cache") || "{}");
+    } catch (e) {}
+
+    function fitMiniTrackSvg(svgId) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      const pathEl = svgEl.querySelector("path");
+      const grpEl = svgEl.querySelector("g");
+      if (!pathEl || !grpEl) return;
+      grpEl.removeAttribute("transform");
+      try {
+        const bbox = pathEl.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          const scale = Math.min(440 / bbox.width, 190 / bbox.height);
+          const cx = bbox.x + bbox.width / 2;
+          const cy = bbox.y + bbox.height / 2;
+          grpEl.setAttribute("transform", `translate(${250 - cx * scale}, ${125 - cy * scale}) scale(${scale})`);
+        }
+      } catch (e) {}
+    }
+
+    async function fetchAndHydrateCalendarCircuit(roundNum, circuitId) {
+      const cleanKey = String(circuitId || "").trim().toLowerCase();
+      if (!cleanKey) return;
+
+      const svgId = `cal-mini-svg-${roundNum}`;
+      const pathEl = document.getElementById(`cal-mini-path-${roundNum}`);
+      const specsWrap = document.getElementById(`cal-extra-specs-${roundNum}`);
+
+      const applyCircuitObj = (cObj) => {
+        if (cObj.path && pathEl) {
+          pathEl.setAttribute("d", cObj.path);
+          fitMiniTrackSvg(svgId);
+        }
+        if (specsWrap && (cObj.length || cObj.laps || cObj.fastLap)) {
+          specsWrap.innerHTML = `
+            <div class="cal-spec-box"><h6>📏 Длина круга</h6><p>${cObj.length ? cObj.length + " км" : "—"}</p></div>
+            <div class="cal-spec-box"><h6>🔁 Кругов</h6><p>${cObj.laps || "—"}</p></div>
+            <div class="cal-spec-box"><h6>⚡ Рекорд круга</h6><p style="color:var(--accent);">${cObj.fastLap || "—"}</p></div>
+            <div class="cal-spec-box"><h6>🏁 Дистанция</h6><p>${cObj.distance ? cObj.distance + " км" : "—"}</p></div>
+          `;
+        }
+      };
+
+      if (window.d1CircuitsSvgCache[cleanKey]) {
+        applyCircuitObj(window.d1CircuitsSvgCache[cleanKey]);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${WORKER_URL}/api/circuits/${encodeURIComponent(cleanKey)}`);
+        const data = await res.json();
+        if (data && data.success && data.path) {
+          window.d1CircuitsSvgCache[cleanKey] = data;
+          try { localStorage.setItem("f1_d1_circuits_svg_cache", JSON.stringify(window.d1CircuitsSvgCache)); } catch (e) {}
+          applyCircuitObj(data);
+        } else {
+          fitMiniTrackSvg(svgId);
+        }
+      } catch (e) {
+        fitMiniTrackSvg(svgId);
+      }
+    }
 
     let trackAnimInterval = null;
     function runCarAnimationOnTrack(circuitKey = "sepang", customPath = null) {
@@ -3808,6 +4030,9 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         if (!data.success || !data.path) throw new Error("SVG не найден в D1");
+
+        window.d1CircuitsSvgCache[String(circuitKey).toLowerCase()] = data;
+        try { localStorage.setItem("f1_d1_circuits_svg_cache", JSON.stringify(window.d1CircuitsSvgCache)); } catch (e) {}
 
         runCarAnimationOnTrack(circuitKey, data.path);
 
@@ -3961,29 +4186,29 @@
     ];
 
     const DEFAULT_RACES_CALENDAR = [
-      { round: "1", name: "Гран-при Австралии", circuit: "Альберт-Парк", date: "8 марта" },
-      { round: "2", name: "Гран-при Китая", circuit: "Шанхай", date: "22 марта" },
-      { round: "3", name: "Гран-при Японии", circuit: "Сузука", date: "5 апреля" },
-      { round: "4", name: "Гран-при Бахрейна", circuit: "Сахир", date: "12 апреля" },
-      { round: "5", name: "Гран-при Саудовской Аравии", circuit: "Джидда", date: "19 апреля" },
-      { round: "6", name: "Гран-при Майами", circuit: "Майами", date: "3 мая" },
-      { round: "7", name: "Гран-при Эмилии-Романьи", circuit: "Имола", date: "17 мая" },
-      { round: "8", name: "Гран-при Монако", circuit: "Монте-Карло", date: "24 мая" },
-      { round: "9", name: "Гран-при Испании", circuit: "Барселона", date: "7 июня" },
-      { round: "10", name: "Гран-при Канады", circuit: "Монреаль", date: "14 июня" },
-      { round: "11", name: "Гран-при Австрии", circuit: "Шпильберг", date: "28 июня" },
-      { round: "12", name: "Гран-при Великобритании", circuit: "Сильверстоун", date: "5 июля" },
-      { round: "13", name: "Гран-при Бельгии", circuit: "Спа-Франкоршам", date: "19 июля" },
-      { round: "14", name: "Гран-при Венгрии", circuit: "Хунгароринг", date: "26 июля" },
-      { round: "15", name: "Гран-при Нидерландов", circuit: "Зандворт", date: "23 августа" },
-      { round: "16", name: "Гран-при Малайзии", circuit: "Сепанг", date: "2-4 октября" },
-      { round: "17", name: "Гран-при Сингапура", circuit: "Марина-Бей", date: "11 октября" },
-      { round: "18", name: "Гран-при США", circuit: "Остин, Техас", date: "25 октября" },
-      { round: "19", name: "Гран-при Мексики", circuit: "Мехико", date: "1 ноября" },
-      { round: "20", name: "Гран-при Бразилии", circuit: "Интерлагос", date: "8 ноября" },
-      { round: "21", name: "Гран-при Лас-Вегаса", circuit: "Лас-Вегас Стрип", date: "21 ноября" },
-      { round: "22", name: "Гран-при Катара", circuit: "Лусаил", date: "29 ноября" },
-      { round: "23", name: "Гран-при Абу-Даби", circuit: "Яс-Марина", date: "6 декабря" }
+      { round: "1", name: "Гран-при Австралии", circuit: "Альберт-Парк", circuitId: "albert_park", date: "8 марта" },
+      { round: "2", name: "Гран-при Китая", circuit: "Шанхай", circuitId: "shanghai", date: "22 марта" },
+      { round: "3", name: "Гран-при Японии", circuit: "Сузука", circuitId: "suzuka", date: "5 апреля" },
+      { round: "4", name: "Гран-при Бахрейна", circuit: "Сахир", circuitId: "bahrain", date: "12 апреля" },
+      { round: "5", name: "Гран-при Саудовской Аравии", circuit: "Джидда", circuitId: "jeddah", date: "19 апреля" },
+      { round: "6", name: "Гран-при Майами", circuit: "Майами", circuitId: "miami", date: "3 мая" },
+      { round: "7", name: "Гран-при Эмилии-Романьи", circuit: "Имола", circuitId: "imola", date: "17 мая" },
+      { round: "8", name: "Гран-при Монако", circuit: "Монте-Карло", circuitId: "monaco", date: "24 мая" },
+      { round: "9", name: "Гран-при Испании", circuit: "Барселона", circuitId: "catalunya", date: "7 июня" },
+      { round: "10", name: "Гран-при Канады", circuit: "Монреаль", circuitId: "villeneuve", date: "14 июня" },
+      { round: "11", name: "Гран-при Австрии", circuit: "Шпильберг", circuitId: "red_bull_ring", date: "28 июня" },
+      { round: "12", name: "Гран-при Великобритании", circuit: "Сильверстоун", circuitId: "silverstone", date: "5 июля" },
+      { round: "13", name: "Гран-при Бельгии", circuit: "Спа-Франкоршам", circuitId: "spa", date: "19 июля" },
+      { round: "14", name: "Гран-при Венгрии", circuit: "Хунгароринг", circuitId: "hungaroring", date: "26 июля" },
+      { round: "15", name: "Гран-при Нидерландов", circuit: "Зандворт", circuitId: "zandvoort", date: "23 августа" },
+      { round: "16", name: "Гран-при Малайзии", circuit: "Сепанг", circuitId: "sepang", date: "2-4 октября" },
+      { round: "17", name: "Гран-при Сингапура", circuit: "Марина-Бей", circuitId: "marina_bay", date: "11 октября" },
+      { round: "18", name: "Гран-при США", circuit: "Остин, Техас", circuitId: "americas", date: "25 октября" },
+      { round: "19", name: "Гран-при Мексики", circuit: "Мехико", circuitId: "rodriguez", date: "1 ноября" },
+      { round: "20", name: "Гран-при Бразилии", circuit: "Интерлагос", circuitId: "interlagos", date: "8 ноября" },
+      { round: "21", name: "Гран-при Лас-Вегаса", circuit: "Лас-Вегас Стрип", circuitId: "vegas", date: "21 ноября" },
+      { round: "22", name: "Гран-при Катара", circuit: "Лусаил", circuitId: "losail", date: "29 ноября" },
+      { round: "23", name: "Гран-при Абу-Даби", circuit: "Яс-Марина", circuitId: "yas_marina", date: "6 декабря" }
     ];
 
     function initThemeAndPreferences() {
@@ -4140,7 +4365,7 @@
         if (hintEl) hintEl.innerText = `До «${nextRank.short}»: ${leftPts} PTS`;
       } else {
         if (fillEl) fillEl.style.width = "100%";
-        if (textEl) textEl.innerText = `${maxPtsEver} / 4500+ PTS`;
+        if (textEl) textEl.innerText = `${maxPtsEver} / 6000+ PTS`;
         if (hintEl) hintEl.innerText = "Максимальный титул Чемпиона! 👑";
       }
 
@@ -4329,10 +4554,10 @@
 
       const achievementsDefs = [
         // Хардкор / Легендарные
-        { id: "paddock_legend", tier: "hardcore", pts: 100, icon: "👑", title: "Легенда паддока", desc: "Достичь высшего ранга «Чемпион Мира F1» (набрать 4500+ очков).", cur: Math.min(stats.userPts, 4500), max: 4500, unlocked: stats.userPts >= 4500 },
+        { id: "paddock_legend", tier: "hardcore", pts: 100, icon: "👑", title: "Легенда паддока", desc: "Достичь высшего ранга «Чемпион Мира F1» (набрать 6000+ очков).", cur: Math.min(stats.userPts, 6000), max: 6000, unlocked: stats.userPts >= 6000 },
         { id: "history_keeper", tier: "hardcore", pts: 50, icon: "🎞️", title: "Хранитель истории", desc: "Посмотреть суммарно 30 записей заездов из архива.", cur: Math.min(archiveViewsCount, 30), max: 30, unlocked: archiveViewsCount >= 30 },
         { id: "veteran_tribun", tier: "hardcore", pts: 50, icon: "🏛️", title: "Ветеран трибун", desc: "Принять участие в предикшнах на 10 этапах сезона.", cur: Math.min(stats.votesCount, 10), max: 10, unlocked: stats.votesCount >= 10 },
-        { id: "grand_slam_season", tier: "hardcore", pts: 25, icon: "🌟", title: "Большой шлем сезона", desc: "Активно участвовать в уикендах и открыть 15+ трофеев.", cur: Math.min(stats.votesCount, 15), max: 15, unlocked: stats.votesCount >= 15 || localStorage.getItem(`f1_ach_grand_slam_${currentUserId}`) === "true" },
+        { id: "grand_slam_season", tier: "hardcore", pts: 25, icon: "🌟", title: "Большой шлем сезона", desc: "Активно участвовать в уикендах и сделать 15+ прогнозов.", cur: Math.min(stats.votesCount, 15), max: 15, unlocked: stats.votesCount >= 15 || localStorage.getItem(`f1_ach_grand_slam_${currentUserId}`) === "true" },
 
         // Средние + новые по +25 PTS
         { id: "cold_calc", tier: "medium", pts: 25, icon: "❄️", title: "Холодный расчет", desc: "Сделать 5 прогнозов подряд на одного и того же пилота.", cur: Math.min((JSON.parse(localStorage.getItem(`f1_fav_driver_history_${currentUserId}`) || "[]")).length, 5), max: 5, unlocked: localStorage.getItem(`f1_ach_cold_calc_${currentUserId}`) === "true" },
@@ -4484,7 +4709,7 @@
     }
 
     // =========================================================================
-    // ОТРИСОВКА И РАСКРЫТИЕ ПИЛОТОВ, КАЛЕНДАРЯ И КУБКА КОНСТРУКТОРОВ
+    // ОТРИСОВКА И РАСКРЫТИЕ ПИЛОТОВ, КАЛЕНДАРЯ (С РЕАЛЬНЫМИ SVG ИЗ D1) И КУБКА
     // =========================================================================
     const KNOWN_DRIVER_IMAGES = [
       "albon", "alonso", "antonelli", "bearman", "bortoleto",
@@ -4659,11 +4884,17 @@
       }).join("");
     }
 
-    function toggleCalendarCardExpand(roundNum) {
+    function toggleCalendarCardExpand(roundNum, circuitId) {
       if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
       addUniqueSetItem(`f1_inspected_circuits_${currentUserId}`, roundNum);
       const cardEl = document.getElementById(`cal-round-${roundNum}`);
-      if (cardEl) cardEl.classList.toggle("expanded");
+      if (!cardEl) return;
+      const willOpen = !cardEl.classList.contains("expanded");
+      cardEl.classList.toggle("expanded");
+
+      if (willOpen) {
+        fetchAndHydrateCalendarCircuit(roundNum, circuitId);
+      }
     }
 
     function renderCalendarList(races) {
@@ -4683,6 +4914,7 @@
       calEl.innerHTML = list.map((r, idx) => {
         const roundNum = r.round ? parseInt(r.round) : (idx + 1);
         const roundStr = String(roundNum);
+        const cId = String(r.circuitId || "").trim().toLowerCase();
         let statusBadge = "";
         let cardClass = "cal-card";
 
@@ -4701,12 +4933,16 @@
         const customBg = bgMap[roundStr] || "";
         if (customBg) cardClass += " has-custom-bg";
 
-        const svgPath = CIRCUITS_SVG_DATABASE[r.circuitId] || CIRCUITS_SVG_DATABASE["sepang"];
+        const cachedCircuit = window.d1CircuitsSvgCache[cId] || null;
+        const svgPath = (cachedCircuit && cachedCircuit.path)
+          ? cachedCircuit.path
+          : (CIRCUITS_SVG_DATABASE[cId] || CIRCUITS_SVG_DATABASE["sepang"]);
+
         const niceDateStr = r.date || "По расписанию";
         const niceTimeStr = r.time ? String(r.time).replace("Z", "").slice(0, 5) + " UTC" : "14:00 UTC";
 
         return `
-          <div class="${cardClass}" id="cal-round-${roundNum}" onclick="toggleCalendarCardExpand('${roundNum}')">
+          <div class="${cardClass}" id="cal-round-${roundNum}" onclick="toggleCalendarCardExpand('${roundNum}', '${cId}')">
             ${customBg ? `<div style="position:absolute; inset:0; background:url('${customBg}') center/cover no-repeat; z-index:0; pointer-events:none;"></div><div style="position:absolute; inset:0; background:rgba(10,12,18,0.68); z-index:1; pointer-events:none;"></div>` : ""}
             <div class="cal-card-main">
               <div style="display:flex; align-items:center; gap:12px; min-width:0; flex:1;">
@@ -4724,11 +4960,13 @@
 
             <div class="cal-expand-drawer" onclick="event.stopPropagation()">
               <div class="cal-mini-track-box">
-                <svg viewBox="0 0 500 250" style="width:100%; height:100%; overflow:visible;">
-                  <path d="${svgPath}" stroke="var(--accent)" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <svg id="cal-mini-svg-${roundNum}" viewBox="0 0 500 250" style="width:100%; height:100%; overflow:visible;">
+                  <g>
+                    <path id="cal-mini-path-${roundNum}" d="${svgPath}" stroke="var(--accent)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
                 </svg>
               </div>
-              <div class="cal-spec-grid">
+              <div class="cal-spec-grid" id="cal-extra-specs-${roundNum}">
                 <div class="cal-spec-box">
                   <h6>📅 Дата этапа</h6>
                   <p>${niceDateStr}</p>
