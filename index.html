@@ -678,7 +678,6 @@
     .rank-2 { background: linear-gradient(135deg, #f2f5f9, #9aa4b2); color: #000; }
     .rank-3 { background: linear-gradient(135deg, #e59a52, #9c5318); color: #fff; }
 
-    /* Стили Стартовых Огней */
     .lights-display-board {
       background: #0e0e12;
       border: 2px solid #23232c;
@@ -711,7 +710,6 @@
       box-shadow: 0 0 14px #ff2a2a, 0 0 24px #ff0000;
     }
 
-    /* Стили Пит-стопа */
     .pit-car-arena {
       position: relative;
       width: 100%;
@@ -776,7 +774,6 @@
     .wheel-rl { bottom: 20px; left: 36px; }
     .wheel-rr { bottom: 20px; right: 36px; }
 
-    /* Рулетка PTS и Тамагочи-гонщик */
     .roulette-wheel-box {
       background: linear-gradient(145deg, #171a24, #0d0f15);
       border: 2px solid rgba(255, 59, 48, 0.35);
@@ -885,7 +882,6 @@
     .tama-action-btn:active { transform: scale(0.97); }
     .tama-action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Сортировка элементов в Архиве */
     .archive-reorder-ctrls {
       display: inline-flex;
       gap: 5px;
@@ -954,7 +950,6 @@
       color: var(--accent);
     }
 
-    /* ================= ВЫПАДАЮЩИЕ СПИСКИ СО СТРЕЛОЧКОЙ В АДМИНКЕ ================= */
     .combo-field-wrap {
       position: relative;
       margin-bottom: 12px;
@@ -1160,16 +1155,34 @@
       gap: 8px;
     }
     .fan-id-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 10px;
       font-weight: 900;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       padding: 4px 9px;
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       text-transform: uppercase;
       white-space: nowrap;
     }
+    .fan-id-pred-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .fan-id-pred-val { font-size: 15px; font-weight: 900; color: #fff; }
+    .fan-id-pred-lbl { font-size: 9.5px; font-weight: 700; color: rgba(255,255,255,0.72); text-transform: uppercase; margin-top: 2px; }
     .fan-id-actions {
       display: flex;
       gap: 8px;
@@ -1199,11 +1212,15 @@
     }
     .fan-id-btn:active { transform: scale(0.97); }
 
+    /* Памятные билеты: скрыты до нажатия как ачивки */
     .tickets-grid {
-      display: grid;
+      display: none;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
+      margin-top: 10px;
     }
+    .tickets-grid.open { display: grid; animation: f1FadeIn 0.22s ease; }
+
     .ticket-stub {
       position: relative;
       background: var(--card-sub);
@@ -1565,7 +1582,6 @@
     .toast-content h4 { margin: 0 0 2px 0; font-size: 12px; color: #34c759; text-transform: uppercase; font-weight: 800; }
     .toast-content p { margin: 0; font-size: 13px; font-weight: 900; color: var(--text); }
 
-    /* ================= СТИЛИ LIVE РАДАРА И ТЕЛЕМЕТРИИ F1 ================= */
     .live-radar-card {
       background: #12141c;
       color: #ffffff;
@@ -1695,7 +1711,6 @@
     }
     .pedal-bar-fill { height: 100%; transition: width 0.2s ease; }
 
-    /* Башня тайминга */
     .timing-tower-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -2120,7 +2135,7 @@
         </div>
 
         <div>
-          <label style="font-size:12px; color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">🏎️ Выберите пилота (у каждого свой прогресс с нуля):</label>
+          <label style="font-size:12px; color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">🏎️ Выберите пилота из API (у каждого свой прогресс с нуля):</label>
           <select id="tamaDriverSelect" class="pred-driver-select" onchange="onTamagotchiDriverChange(this.value)"></select>
         </div>
 
@@ -2177,7 +2192,10 @@
       <div class="fan-id-watermark" id="fanIdNumberWatermark">#16</div>
       <div class="fan-id-top">
         <span class="fan-id-chip" id="fanIdLicenseCode">FIA PASS • 2026</span>
-        <span class="fan-id-chip" id="fanIdTeamNameBadge">SCUDERIA FERRARI</span>
+        <span class="fan-id-chip" id="fanIdTeamNameBadge">
+          <img id="fanIdTeamMiniImg" src="" style="display:none; width:16px; height:16px; border-radius:4px; object-fit:cover;">
+          <span id="fanIdTeamBadgeText">F1 TEAM</span>
+        </span>
       </div>
 
       <div class="garage-profile-top" style="position:relative; z-index:2;">
@@ -2185,6 +2203,21 @@
         <div class="garage-user-info">
           <h3 id="garageUserName" style="color:#fff;">Пилот F1</h3>
           <p id="garageUserHandle" style="color:rgba(255,255,255,0.78);">@username • №16</p>
+        </div>
+      </div>
+
+      <div class="fan-id-pred-stats">
+        <div>
+          <div class="fan-id-pred-val" id="fanIdPredTotalVal">0</div>
+          <div class="fan-id-pred-lbl">Прогнозов</div>
+        </div>
+        <div>
+          <div class="fan-id-pred-val" id="fanIdPredHitsVal">0</div>
+          <div class="fan-id-pred-lbl">Угадано</div>
+        </div>
+        <div>
+          <div class="fan-id-pred-val" id="fanIdPredAccVal" style="color:#34c759;">0%</div>
+          <div class="fan-id-pred-lbl">Точность</div>
         </div>
       </div>
 
@@ -2230,15 +2263,23 @@
       </div>
     </div>
 
-    <!-- ПАМЯТНЫЕ БИЛЕТЫ СЕЗОНА (ВХОД В ЭТАП / ПРОГНОЗ / PADDOCK CLUB) -->
+    <!-- ПАМЯТНЫЕ БИЛЕТЫ СЕЗОНА (ОТКРЫВАЮТСЯ ПО НАЖАТИЮ КАК АЧИВКИ И ОБНОВЛЯЮТСЯ С КАЛЕНДАРЁМ) -->
     <div class="hero-card" style="padding: 18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 style="margin: 0; font-size: 17px; font-weight: 900;">🎟️ Памятные билеты сезона</h3>
         <span class="badge" id="garageTicketsCounterBadge">0 / 23</span>
       </div>
-      <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px; line-height:1.35;">
-        Заходите в дни этапов для билета <b>ATTENDED</b>, делайте прогноз для <b>VIP ПРОГНОЗ</b> и угадайте подиум для статуса <b>PADDOCK CLUB</b>!
+
+      <div class="trophy-collection-bar" onclick="toggleTicketsDrawer()" title="Нажмите, чтобы открыть или скрыть билеты этапов">
+        <div class="trophy-collection-top">
+          <span>Билеты этапов календаря <span style="font-size:11px; color:var(--text-muted); font-weight:700;" id="ticketsDrawerHint">(нажмите, чтобы открыть)</span></span>
+          <span id="garageTicketsPercentText" style="color:var(--accent);">0%</span>
+        </div>
+        <div class="rank-progress-bar-bg">
+          <div class="rank-progress-bar-fill" id="garageTicketsProgressFill" style="background: linear-gradient(90deg, #ff9500, #ffd700);"></div>
+        </div>
       </div>
+
       <div class="tickets-grid" id="garageTicketsGrid"></div>
     </div>
 
@@ -2287,22 +2328,11 @@
         <button style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer;" onclick="closeFanIdEditorModal()">✕</button>
       </div>
 
-      <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🏎️ Любимая команда (оформление карточки):</label>
-      <select id="fanIdTeamSelect" class="pred-driver-select" style="margin-bottom:14px;">
-        <option value="ferrari">Scuderia Ferrari (Красный)</option>
-        <option value="mclaren">McLaren F1 Team (Оранжевый)</option>
-        <option value="mercedes">Mercedes-AMG Petronas (Бирюзовый)</option>
-        <option value="redbull">Red Bull Racing (Темно-синий)</option>
-        <option value="aston">Aston Martin F1 (Изумрудный)</option>
-        <option value="williams">Williams Racing (Синий)</option>
-        <option value="alpine">Alpine F1 Team (Голубой)</option>
-        <option value="audi">Audi / Kick Sauber (Неоново-зеленый)</option>
-        <option value="rb">Racing Bulls (Кобальтовый)</option>
-        <option value="haas">Haas F1 Team (Графитовый)</option>
-      </select>
+      <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🏎️ Любимая команда (из данных сезона):</label>
+      <select id="fanIdTeamSelect" class="pred-driver-select" style="margin-bottom:14px;"></select>
 
       <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🔢 Ваш личный гоночный номер (1–99):</label>
-      <input type="number" id="fanIdNumberInput" class="search-input" min="1" max="99" placeholder="Например: 16 или 44">
+      <input type="number" id="fanIdNumberInput" class="search-input" min="1" max="99" placeholder="Например: 16, 44, 77 или 11">
 
       <button class="btn-action" onclick="saveFanIdSettings()">💾 Сохранить паспорт</button>
     </div>
@@ -2339,11 +2369,11 @@
   <div id="view-admin" class="view-screen">
     <button class="icon-circle-btn" style="width:auto; padding:0 14px; border-radius:12px; margin-bottom:14px; font-size:13px; font-weight:800;" onclick="navigateBackFromAdmin()">← Выйти из админки</button>
 
-    <!-- ФОНЫ ЭТАПОВ И ИКОНКИ КОМАНД КУБКА (ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ ЧЕРЕЗ D1) -->
+    <!-- ФОНЫ ЭТАПОВ, ИКОНКИ КОМАНД КУБКА И КАРТИНКИ ПАСПОРТОВ -->
     <div class="hero-card" style="border: 1.5px solid var(--accent);">
-      <h3 style="margin:0 0 6px 0; font-size:17px; font-weight:900;">🖼️ Фоны этапов и иконки команд Кубка</h3>
+      <h3 style="margin:0 0 6px 0; font-size:17px; font-weight:900;">🖼️ Фоны этапов, иконки команд и паспорта</h3>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.35;">
-        Загруженные с телефона картинки сохраняются в базу D1 и автоматически синхронизируются с ПК и всеми сессиями.
+        Загруженные с телефона картинки сохраняются в базу D1 и синхронизируются между телефоном и ПК.
       </div>
 
       <label style="font-size:11px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:4px;">🏁 Этап Гран-при (фон Предикшна и Календаря):</label>
@@ -2361,7 +2391,7 @@
       </div>
 
       <label style="font-size:11px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:4px;">🛡️ Команда Кубка конструкторов (иконка команды):</label>
-      <div style="display:flex; gap:8px; align-items:center;">
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;">
         <select id="admTeamIconSelect" class="pred-driver-select" style="flex:1;" onchange="onAdminTeamIconChange()"></select>
         <label class="icon-circle-btn" style="flex-shrink:0; cursor:pointer;" title="Загрузить иконку команды с телефона">
           📁
@@ -2369,9 +2399,23 @@
         </label>
         <button type="button" class="icon-circle-btn" style="flex-shrink:0; font-size:13px;" onclick="clearTeamIconImage()" title="Удалить иконку команды">🗑</button>
       </div>
-      <div id="admTeamIconPreviewWrap" style="display:none; align-items:center; gap:10px; margin-top:10px; background:var(--card-sub); padding:8px 12px; border-radius:12px;">
+      <div id="admTeamIconPreviewWrap" style="display:none; align-items:center; gap:10px; margin-bottom:12px; background:var(--card-sub); padding:8px 12px; border-radius:12px;">
         <img id="admTeamIconPreviewImg" src="" style="width:36px; height:36px; border-radius:10px; object-fit:cover;">
         <span style="font-size:12px; font-weight:700; color:var(--text-muted);">Иконка синхронизирована</span>
+      </div>
+
+      <label style="font-size:11px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:4px;">🪪 Картинка команды при настройке паспорта:</label>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <select id="admPassportTeamImgSelect" class="pred-driver-select" style="flex:1;" onchange="onAdminPassportTeamImgChange()"></select>
+        <label class="icon-circle-btn" style="flex-shrink:0; cursor:pointer;" title="Загрузить картинку команды для паспорта">
+          📁
+          <input type="file" id="admPassportTeamImgFileInput" accept="image/*" style="display:none;" onchange="handlePassportTeamImgUpload(event)">
+        </label>
+        <button type="button" class="icon-circle-btn" style="flex-shrink:0; font-size:13px;" onclick="clearPassportTeamImg()" title="Удалить картинку паспорта">🗑</button>
+      </div>
+      <div id="admPassportTeamImgPreviewWrap" style="display:none; align-items:center; gap:10px; margin-top:10px; background:var(--card-sub); padding:8px 12px; border-radius:12px;">
+        <img id="admPassportTeamImgPreviewEl" src="" style="width:36px; height:36px; border-radius:10px; object-fit:cover;">
+        <span style="font-size:12px; font-weight:700; color:var(--text-muted);">Картинка паспорта сохранена</span>
       </div>
     </div>
 
@@ -2645,7 +2689,7 @@
     const isAdmin = (currentUserId === ADMIN_ID);
 
     // =========================================================================
-    // ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ КАРТИНОК (ФОНЫ ЭТАПОВ + ИКОНКИ КОМАНД) И ПРОФИЛЯ
+    // ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ КАРТИНОК (ЭТАПЫ, КОМАНДЫ КУБКА, ПАСПОРТА) И ПРОФИЛЯ
     // =========================================================================
     function getStageBackgroundsMap() {
       try { return JSON.parse(localStorage.getItem("f1_stage_bg_map") || "{}"); } catch (e) { return {}; }
@@ -2661,17 +2705,23 @@
       try { localStorage.setItem("f1_team_icons_map", JSON.stringify(mapObj)); } catch (e) {}
     }
 
+    function getPassportTeamImagesMap() {
+      try { return JSON.parse(localStorage.getItem("f1_passport_team_imgs_map") || "{}"); } catch (e) { return {}; }
+    }
+    function savePassportTeamImagesMap(mapObj) {
+      try { localStorage.setItem("f1_passport_team_imgs_map", JSON.stringify(mapObj)); } catch (e) {}
+    }
+
     async function persistMediaMapsToCloud() {
-      const stageBg = getStageBackgroundsMap();
-      const teamIcons = getTeamIconsMap();
       try {
         await fetch(`${WORKER_URL}/api/user/sync_bonus`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             user_id: currentUserId,
-            stage_backgrounds: stageBg,
-            team_icons: teamIcons
+            stage_backgrounds: getStageBackgroundsMap(),
+            team_icons: getTeamIconsMap(),
+            passport_team_images: getPassportTeamImagesMap()
           })
         });
       } catch (e) {}
@@ -2737,7 +2787,7 @@
     // =========================================================================
     // СЕРВЕРНАЯ СИНХРОНИЗАЦИЯ И ВАЛИДАЦИЯ ПРОФИЛЯ / ПАСПОРТА / БИЛЕТОВ / АЧИВОК
     // =========================================================================
-    async function syncCloudUserProfile() {
+    async function syncCloudUserProfile(forceFanIdOverride = false) {
       if (!currentUserId || currentUserId === "user_guest") return null;
       const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {};
       const localReact = parseInt(localStorage.getItem("f1_best_reaction_time") ? localStorage.getItem("f1_best_reaction_time") : "0");
@@ -2748,8 +2798,11 @@
       const seasonSwitches = parseInt(localStorage.getItem("f1_season_subtab_switches") ? localStorage.getItem("f1_season_subtab_switches") : "0");
       const lbRefreshes = parseInt(localStorage.getItem("f1_leaderboard_refresh_count") ? localStorage.getItem("f1_leaderboard_refresh_count") : "0");
       const extraPts = getUserExtraPts();
-      const favTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || "ferrari";
-      const raceNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || "16";
+
+      const hasLocalFanPrefs = localStorage.getItem(`f1_fan_configured_${currentUserId}`) === "true";
+      const favTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || "";
+      const raceNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || "";
+      const fanUpdatedAt = parseInt(localStorage.getItem(`f1_fan_updated_at_${currentUserId}`) || "0", 10);
 
       let localTickets = {};
       try { localTickets = JSON.parse(localStorage.getItem(`f1_user_tickets_${currentUserId}`) || "{}"); } catch (e) {}
@@ -2797,31 +2850,38 @@
         boxDisaster: localStorage.getItem(`f1_ach_box_disaster_${currentUserId}`) === "true"
       };
 
+      const reqBody = {
+        user_id: currentUserId,
+        username: tgUser.username ? tgUser.username : "",
+        first_name: tgUser.first_name ? tgUser.first_name : "",
+        last_name: tgUser.last_name ? tgUser.last_name : "",
+        tickets: localTickets,
+        stage_backgrounds: getStageBackgroundsMap(),
+        team_icons: getTeamIconsMap(),
+        passport_team_images: getPassportTeamImagesMap(),
+        best_reaction: localReact,
+        best_pit: localPit,
+        fast_reaction_streak: localStreak,
+        archive_views: localViews,
+        login_streak: loginStreak,
+        season_switches: seasonSwitches,
+        visited_tabs_count: visitedTabs.length,
+        lb_refreshes: lbRefreshes,
+        extra_pts: extraPts,
+        flags
+      };
+
+      if (forceFanIdOverride || hasLocalFanPrefs) {
+        if (favTeam) reqBody.fav_team = favTeam;
+        if (raceNum) reqBody.race_number = raceNum;
+        reqBody.fan_updated_at = fanUpdatedAt || Date.now();
+      }
+
       try {
         const res = await fetch(`${WORKER_URL}/api/user/sync_bonus`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            user_id: currentUserId,
-            username: tgUser.username ? tgUser.username : "",
-            first_name: tgUser.first_name ? tgUser.first_name : "",
-            last_name: tgUser.last_name ? tgUser.last_name : "",
-            fav_team: favTeam,
-            race_number: raceNum,
-            tickets: localTickets,
-            stage_backgrounds: getStageBackgroundsMap(),
-            team_icons: getTeamIconsMap(),
-            best_reaction: localReact,
-            best_pit: localPit,
-            fast_reaction_streak: localStreak,
-            archive_views: localViews,
-            login_streak: loginStreak,
-            season_switches: seasonSwitches,
-            visited_tabs_count: visitedTabs.length,
-            lb_refreshes: lbRefreshes,
-            extra_pts: extraPts,
-            flags
-          })
+          body: JSON.stringify(reqBody)
         });
         const data = await res.json();
         if (data && data.success && data.profile) {
@@ -2830,8 +2890,21 @@
           if (p.maxPtsEver) {
             localStorage.setItem(`f1_max_pts_ever_${currentUserId}`, String(p.maxPtsEver));
           }
-          if (p.favTeam) localStorage.setItem(`f1_fan_team_${currentUserId}`, String(p.favTeam));
-          if (p.raceNumber) localStorage.setItem(`f1_fan_num_${currentUserId}`, String(p.raceNumber));
+
+          const cloudFanTs = Number(p.fanUpdatedAt || 0);
+          if (!forceFanIdOverride && (!hasLocalFanPrefs || cloudFanTs >= fanUpdatedAt)) {
+            if (p.favTeam) {
+              localStorage.setItem(`f1_fan_team_${currentUserId}`, String(p.favTeam));
+              localStorage.setItem(`f1_fan_configured_${currentUserId}`, "true");
+            }
+            if (p.raceNumber) {
+              localStorage.setItem(`f1_fan_num_${currentUserId}`, String(p.raceNumber));
+            }
+            if (cloudFanTs > 0) {
+              localStorage.setItem(`f1_fan_updated_at_${currentUserId}`, String(cloudFanTs));
+            }
+          }
+
           if (p.tickets && typeof p.tickets === "object") {
             localStorage.setItem(`f1_user_tickets_${currentUserId}`, JSON.stringify(p.tickets));
           }
@@ -2840,6 +2913,9 @@
           }
           if (p.teamIcons && typeof p.teamIcons === "object") {
             saveTeamIconsMap({ ...getTeamIconsMap(), ...p.teamIcons });
+          }
+          if (p.passportTeamImages && typeof p.passportTeamImages === "object") {
+            savePassportTeamImagesMap({ ...getPassportTeamImagesMap(), ...p.passportTeamImages });
           }
           if (p.bestReaction && Number(p.bestReaction) > 0) {
             if (localReact === 0 ? true : (Number(p.bestReaction) < localReact)) {
@@ -2866,6 +2942,7 @@
           if (data.verifiedStats) {
             localStorage.setItem(`f1_user_base_points_${currentUserId}`, String(data.verifiedStats.basePoints ? data.verifiedStats.basePoints : 0));
             localStorage.setItem(`f1_db_preds_count_${currentUserId}`, String(data.verifiedStats.predictionsCount ? data.verifiedStats.predictionsCount : 0));
+            localStorage.setItem(`f1_db_correct_preds_${currentUserId}`, String(data.verifiedStats.correctPredictions ? data.verifiedStats.correctPredictions : 0));
             localStorage.setItem(`f1_db_podium_hits_${currentUserId}`, String(data.verifiedStats.podiumHits ? data.verifiedStats.podiumHits : 0));
             localStorage.setItem(`f1_db_double_hits_${currentUserId}`, String(data.verifiedStats.doubleHits ? data.verifiedStats.doubleHits : 0));
           }
@@ -3116,7 +3193,8 @@
       if (stageTitle) stageTitle.innerText = window.activeRaceName ? window.activeRaceName : "Гран-при Формулы 1";
       applyPredictionStageBackground(currentRound);
 
-      const optionsHtml = driversList.map(d => {
+      const activeDrivers = (Array.isArray(driversList) && driversList.length > 0) ? driversList : DEFAULT_DRIVERS_DATA;
+      const optionsHtml = activeDrivers.map(d => {
         const cleanName = cleanDriverName(d.name);
         return `<option value="${cleanName}">${cleanName} (${d.team})</option>`;
       }).join("");
@@ -3132,11 +3210,11 @@
       if (simP1) simP1.innerHTML = optionsHtml;
       if (simP2) {
         simP2.innerHTML = optionsHtml;
-        if (driversList.length > 1) simP2.selectedIndex = 1;
+        if (activeDrivers.length > 1) simP2.selectedIndex = 1;
       }
       if (simP3) {
         simP3.innerHTML = optionsHtml;
-        if (driversList.length > 2) simP3.selectedIndex = 2;
+        if (activeDrivers.length > 2) simP3.selectedIndex = 2;
       }
       if (simFl) simFl.innerHTML = optionsHtml;
 
@@ -3225,7 +3303,6 @@
         if (data.success) {
           localStorage.setItem(`f1_pred_v2_${currentUserId}_r${currentRound}`, JSON.stringify({ p1, fl, ts: Date.now() }));
 
-          // Апгрейд билета текущего этапа до VIP ПРОГНОЗ
           try {
             const tMap = JSON.parse(localStorage.getItem(`f1_user_tickets_${currentUserId}`) || "{}");
             if (tMap[currentRound] !== "paddock") tMap[currentRound] = "vip";
@@ -3357,16 +3434,13 @@
       const r = Math.random() * 100;
       if (r < 25) return 0; // 25%: 0 PTS
       if (r < 68) {
-        // 43%: 5..10 PTS
         const pool = [5, 6, 7, 8, 9, 10];
         return pool[Math.floor(Math.random() * pool.length)];
       }
       if (r < 98) {
-        // 30%: 15..25 PTS
         const pool = [15, 18, 20, 22, 25];
         return pool[Math.floor(Math.random() * pool.length)];
       }
-      // 2%: 30..50 PTS
       const pool = [30, 35, 40, 45, 50];
       return pool[Math.floor(Math.random() * pool.length)];
     }
@@ -3416,15 +3490,14 @@
     }
 
     // =========================================================================
-    // ИГРА 5: ТАМАГОЧИ-ГОНЩИК (ОТДЕЛЬНЫЙ ПРОГРЕСС НА КАЖДОГО ПИЛОТА,
-    // КУЛДАУНЫ НА ДЕЙСТВИЯ, -10% СКИЛЛА В ЧАС БЕЗДЕЙСТВИЯ, ЗАЧЁТНАЯ ГОНКА РАЗ В 3 СУТОК)
+    // ИГРА 5: ТАМАГОЧИ-ГОНЩИК (ДИНАМИЧЕСКИЕ ПИЛОТЫ ИЗ API, ЗАЧЁТНАЯ ГОНКА РАЗ В 3 СУТОК)
     // =========================================================================
     const TAMA_COOLDOWNS_MS = {
       sim: 2 * 3600 * 1000,
       phys: 90 * 60 * 1000,
       rest: 3 * 3600 * 1000,
       freeRace: 60 * 60 * 1000,
-      scoredRace: 3 * 86400 * 1000 // Раз в 3 суток на аккаунт
+      scoredRace: 3 * 86400 * 1000
     };
 
     let tamaUiInterval = null;
@@ -3460,7 +3533,7 @@
     function getActiveTamagotchiDriver() {
       const list = (window.currentLoadedDrivers && window.currentLoadedDrivers.length > 0) ? window.currentLoadedDrivers : DEFAULT_DRIVERS_DATA;
       const store = getTamagotchiRosterStore();
-      let activeName = store.activeDriver || (list[0] ? cleanDriverName(list[0].name) : "Charles Leclerc");
+      let activeName = store.activeDriver || (list[0] ? cleanDriverName(list[0].name) : "Driver 1");
       const foundInList = list.find(d => cleanDriverName(d.name) === activeName);
       const teamName = foundInList ? foundInList.team : "F1 Team";
 
@@ -3714,14 +3787,14 @@
         if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
       } else {
         if (logBox) {
-          logBox.innerHTML = `🧪 <b>Тест-заезд (0 PTS):</b> ${st.driverName} показал темп на <b>${ptsEarned} усл. очков</b> и набрал опыт прокачки.`;
+          logBox.innerHTML = `🧪 <b>Тренировочный заезд (без начисления PTS):</b> ${st.driverName} показал темп на <b>${ptsEarned} усл. очков</b> и набрал опыт прокачки.`;
         }
         if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
       }
     }
 
     // =========================================================================
-    // 8-СТУПЕНЧАТАЯ ШКАЛА РАНГОВ (ОБНОВЛЕННЫЕ ПОРОГИ ДО 6000 PTS)
+    // 8-СТУПЕНЧАТАЯ ШКАЛА РАНГОВ (ДО 6000 PTS)
     // =========================================================================
     const F1_RANKS_SCALE = [
       { threshold: 0,    title: "🏎️ Картингист",       short: "Картингист", bonusKey: "rank_bonus_0" },
@@ -3799,6 +3872,7 @@
         const myRecord = rows.find(r => String(r.user_id) === String(currentUserId));
         if (myRecord) {
           localStorage.setItem(`f1_db_preds_count_${currentUserId}`, String(myRecord.predictions_count ? myRecord.predictions_count : 0));
+          localStorage.setItem(`f1_db_correct_preds_${currentUserId}`, String(myRecord.correct_predictions ? myRecord.correct_predictions : 0));
           localStorage.setItem(`f1_db_podium_hits_${currentUserId}`, String(myRecord.podium_hits ? myRecord.podium_hits : 0));
           localStorage.setItem(`f1_db_double_hits_${currentUserId}`, String(myRecord.double_hits ? myRecord.double_hits : 0));
           localStorage.setItem(`f1_user_base_points_${currentUserId}`, String(myRecord.base_points ? myRecord.base_points : 0));
@@ -4398,10 +4472,12 @@
       { pos: "14", name: "Franco Colapinto", team: "Alpine F1 Team", points: "24", wins: 0 },
       { pos: "15", name: "Yuki Tsunoda", team: "Racing Bulls (VCARB)", points: "22", wins: 0 },
       { pos: "16", name: "Isack Hadjar", team: "Racing Bulls (VCARB)", points: "18", wins: 0 },
-      { pos: "17", name: "Nico Hülkenberg", team: "Stake F1 Team Kick Sauber / Audi", points: "16", wins: 0 },
-      { pos: "18", name: "Gabriel Bortoleto", team: "Stake F1 Team Kick Sauber / Audi", points: "12", wins: 0 },
+      { pos: "17", name: "Nico Hülkenberg", team: "Audi F1 Team", points: "16", wins: 0 },
+      { pos: "18", name: "Gabriel Bortoleto", team: "Audi F1 Team", points: "12", wins: 0 },
       { pos: "19", name: "Esteban Ocon", team: "Haas F1 Team", points: "10", wins: 0 },
-      { pos: "20", name: "Oliver Bearman", team: "Haas F1 Team", points: "8", wins: 0 }
+      { pos: "20", name: "Oliver Bearman", team: "Haas F1 Team", points: "8", wins: 0 },
+      { pos: "21", name: "Valtteri Bottas", team: "Cadillac F1 Team", points: "6", wins: 0 },
+      { pos: "22", name: "Sergio Pérez", team: "Cadillac F1 Team", points: "4", wins: 0 }
     ];
 
     const DEFAULT_RACES_CALENDAR = [
@@ -4530,33 +4606,92 @@
     }
 
     // =========================================================================
-    // ПАСПОРТ БОЛЕЛЬЩИКА (F1 FAN ID) И ПАМЯТНЫЕ БИЛЕТЫ ЭТАПОВ
+    // ДИНАМИЧЕСКИЕ КОМАНДЫ ИЗ API, ПАСПОРТ БОЛЕЛЬЩИКА И ПАМЯТНЫЕ БИЛЕТЫ
     // =========================================================================
-    const FAN_ID_TEAMS = {
-      ferrari:  { name: "SCUDERIA FERRARI", color: "#E80020" },
-      mclaren:  { name: "MCLAREN F1 TEAM",  color: "#FF8000" },
-      mercedes: { name: "MERCEDES-AMG F1",  color: "#00A19B" },
-      redbull:  { name: "RED BULL RACING",  color: "#1E41FF" },
-      aston:    { name: "ASTON MARTIN F1",  color: "#229971" },
-      williams: { name: "WILLIAMS RACING",  color: "#00A0E9" },
-      alpine:   { name: "ALPINE F1 TEAM",   color: "#0090FF" },
-      audi:     { name: "AUDI F1 TEAM",     color: "#00C853" },
-      rb:       { name: "RACING BULLS",     color: "#2B4562" },
-      haas:     { name: "HAAS F1 TEAM",     color: "#555966" }
-    };
+    function getDynamicSeasonTeamsList() {
+      const teamsSet = new Set();
+      if (Array.isArray(window.currentLoadedConstructors)) {
+        window.currentLoadedConstructors.forEach(c => {
+          if (c && c.team) teamsSet.add(String(c.team).trim());
+        });
+      }
+      if (Array.isArray(window.currentLoadedDrivers)) {
+        window.currentLoadedDrivers.forEach(d => {
+          if (d && d.team) teamsSet.add(String(d.team).trim());
+        });
+      }
+      if (teamsSet.size === 0) {
+        DEFAULT_DRIVERS_DATA.forEach(d => teamsSet.add(d.team));
+      }
+      return [...teamsSet];
+    }
 
-    function applyFanIdCardVisuals(teamKey, raceNum, userId) {
-      const teamInfo = FAN_ID_TEAMS[teamKey] || FAN_ID_TEAMS.ferrari;
+    function populateDynamicTeamSelects() {
+      const teams = getDynamicSeasonTeamsList();
+      const passportTeamImgMap = getPassportTeamImagesMap();
+
+      const fanSel = document.getElementById("fanIdTeamSelect");
+      if (fanSel) {
+        const curVal = localStorage.getItem(`f1_fan_team_${currentUserId}`) || fanSel.value || teams[0] || "Scuderia Ferrari";
+        fanSel.innerHTML = teams.map(tName => {
+          const hasImg = Boolean(passportTeamImgMap[tName]);
+          return `<option value="${tName}">${tName}${hasImg ? " 🖼️" : ""}</option>`;
+        }).join("");
+        if (teams.includes(curVal)) {
+          fanSel.value = curVal;
+        } else if (teams[0]) {
+          fanSel.value = teams[0];
+        }
+      }
+
+      const admTeamSel = document.getElementById("admTeamIconSelect");
+      if (admTeamSel) {
+        const prev = admTeamSel.value;
+        admTeamSel.innerHTML = teams.map(tName => `<option value="${tName}">${tName}</option>`).join("");
+        if (prev && teams.includes(prev)) admTeamSel.value = prev;
+        onAdminTeamIconChange();
+      }
+
+      const admPassSel = document.getElementById("admPassportTeamImgSelect");
+      if (admPassSel) {
+        const prevP = admPassSel.value;
+        admPassSel.innerHTML = teams.map(tName => `<option value="${tName}">${tName}</option>`).join("");
+        if (prevP && teams.includes(prevP)) admPassSel.value = prevP;
+        onAdminPassportTeamImgChange();
+      }
+    }
+
+    function applyFanIdCardVisuals(teamNameInput, raceNum, userId) {
+      const teams = getDynamicSeasonTeamsList();
+      const resolvedTeam = teamNameInput || teams[0] || "Scuderia Ferrari";
+      const teamColor = getTeamAccentColor(resolvedTeam);
+      const passImgMap = getPassportTeamImagesMap();
+      const teamIconMap = getTeamIconsMap();
+      const customImg = passImgMap[resolvedTeam] || teamIconMap[resolvedTeam] || "";
+
       const cardEl = document.getElementById("fanIdCardContainer");
       const wmEl = document.getElementById("fanIdNumberWatermark");
-      const badgeEl = document.getElementById("fanIdTeamNameBadge");
+      const badgeTextEl = document.getElementById("fanIdTeamBadgeText");
+      const miniImgEl = document.getElementById("fanIdTeamMiniImg");
       const licEl = document.getElementById("fanIdLicenseCode");
 
       if (cardEl) {
-        cardEl.style.background = `linear-gradient(135deg, ${teamInfo.color} 0%, #14161e 118%)`;
+        if (customImg) {
+          cardEl.style.background = `linear-gradient(135deg, rgba(14,16,22,0.58), rgba(14,16,22,0.82)), url("${customImg}") center/cover no-repeat`;
+        } else {
+          cardEl.style.background = `linear-gradient(135deg, ${teamColor} 0%, #14161e 118%)`;
+        }
       }
       if (wmEl) wmEl.innerText = `#${raceNum}`;
-      if (badgeEl) badgeEl.innerText = teamInfo.name;
+      if (badgeTextEl) badgeTextEl.innerText = String(resolvedTeam).toUpperCase();
+      if (miniImgEl) {
+        if (customImg) {
+          miniImgEl.src = customImg;
+          miniImgEl.style.display = "inline-block";
+        } else {
+          miniImgEl.style.display = "none";
+        }
+      }
       if (licEl) {
         const shortId = String(userId).replace(/\D/g, "").slice(-4).padStart(4, "0");
         licEl.innerText = `FIA PASS • 2026-${shortId}`;
@@ -4564,7 +4699,8 @@
     }
 
     function openFanIdEditorModal() {
-      const curTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || "ferrari";
+      populateDynamicTeamSelects();
+      const curTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || getDynamicSeasonTeamsList()[0] || "Scuderia Ferrari";
       const curNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || "16";
       const sel = document.getElementById("fanIdTeamSelect");
       const inp = document.getElementById("fanIdNumberInput");
@@ -4578,16 +4714,28 @@
     }
 
     async function saveFanIdSettings() {
-      const teamVal = document.getElementById("fanIdTeamSelect")?.value || "ferrari";
-      let numVal = parseInt(document.getElementById("fanIdNumberInput")?.value || "16", 10);
+      const sel = document.getElementById("fanIdTeamSelect");
+      const inp = document.getElementById("fanIdNumberInput");
+      const teamVal = (sel && sel.value) ? sel.value.trim() : (getDynamicSeasonTeamsList()[0] || "Scuderia Ferrari");
+      let numVal = parseInt(inp ? inp.value : "16", 10);
       if (isNaN(numVal) || numVal < 1 || numVal > 99) numVal = 16;
 
       localStorage.setItem(`f1_fan_team_${currentUserId}`, teamVal);
       localStorage.setItem(`f1_fan_num_${currentUserId}`, String(numVal));
+      localStorage.setItem(`f1_fan_configured_${currentUserId}`, "true");
+      localStorage.setItem(`f1_fan_updated_at_${currentUserId}`, String(Date.now()));
+
       closeFanIdEditorModal();
       if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
-      renderGarageProfileData();
-      await syncCloudUserProfile();
+
+      // Мгновенно перерисовываем карточку паспорта без ожидания сети
+      const handleEl = document.getElementById("garageUserHandle");
+      const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {};
+      const realHandle = tgUser.username ? `@${tgUser.username}` : `ID: ${currentUserId}`;
+      if (handleEl) handleEl.innerText = `${realHandle} • №${numVal}`;
+      applyFanIdCardVisuals(teamVal, numVal, currentUserId);
+
+      await syncCloudUserProfile(true);
     }
 
     function shareFanPassportLink() {
@@ -4617,26 +4765,27 @@
         if (!data.success || !data.passport) return;
 
         const p = data.passport;
-        const teamInfo = FAN_ID_TEAMS[p.favTeam] || FAN_ID_TEAMS.ferrari;
+        const teamColor = getTeamAccentColor(p.favTeam);
         const rankName = getRankTitle(p.totalPoints);
         const shortId = String(p.user_id).replace(/\D/g, "").slice(-4).padStart(4, "0");
+        const accPct = p.predictionsCount > 0 ? Math.round((p.correctPredictions / p.predictionsCount) * 100) : 0;
 
         const bodyEl = document.getElementById("publicPassportCardBody");
         if (bodyEl) {
           bodyEl.innerHTML = `
-            <div class="fan-id-card" style="background: linear-gradient(135deg, ${teamInfo.color} 0%, #14161e 118%); margin-bottom:12px;">
+            <div class="fan-id-card" style="background: linear-gradient(135deg, ${teamColor} 0%, #14161e 118%); margin-bottom:12px;">
               <div class="fan-id-watermark">#${p.raceNumber}</div>
               <div class="fan-id-top">
                 <span class="fan-id-chip">FIA PASS • 2026-${shortId}</span>
-                <span class="fan-id-chip">${teamInfo.name}</span>
+                <span class="fan-id-chip">${String(p.favTeam).toUpperCase()}</span>
               </div>
               <div style="position:relative; z-index:2;">
                 <div style="font-size:20px; font-weight:900;">${p.name}</div>
                 <div style="font-size:12px; opacity:0.8; margin-top:2px;">${rankName} • №${p.raceNumber}</div>
                 <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; background:rgba(0,0,0,0.3); padding:10px; border-radius:12px; text-align:center;">
                   <div><div style="font-size:15px; font-weight:900;">${p.totalPoints}</div><div style="font-size:10px; opacity:0.75;">PTS</div></div>
+                  <div><div style="font-size:15px; font-weight:900;">${p.correctPredictions}/${p.predictionsCount}</div><div style="font-size:10px; opacity:0.75;">Прогнозы (${accPct}%)</div></div>
                   <div><div style="font-size:15px; font-weight:900;">${p.ticketsCount}</div><div style="font-size:10px; opacity:0.75;">Билетов</div></div>
-                  <div><div style="font-size:15px; font-weight:900;">${p.unlockedCount}/40</div><div style="font-size:10px; opacity:0.75;">Трофеев</div></div>
                 </div>
               </div>
             </div>
@@ -4646,15 +4795,31 @@
       } catch (e) {}
     }
 
+    // =========================================================================
+    // ПАМЯТНЫЕ БИЛЕТЫ СЕЗОНА (ОТКРЫВАЮТСЯ ПО НАЖАТИЮ И ОБНОВЛЯЮТСЯ С КАЛЕНДАРЁМ)
+    // =========================================================================
+    window.ticketsDrawerOpen = false;
+
+    function toggleTicketsDrawer() {
+      window.ticketsDrawerOpen = !window.ticketsDrawerOpen;
+      const grid = document.getElementById("garageTicketsGrid");
+      const hint = document.getElementById("ticketsDrawerHint");
+      if (grid) grid.classList.toggle("open", window.ticketsDrawerOpen);
+      if (hint) hint.innerText = window.ticketsDrawerOpen ? "(нажмите, чтобы скрыть)" : "(нажмите, чтобы открыть)";
+      if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
+      if (window.ticketsDrawerOpen) updateAndRenderVirtualTickets();
+    }
+
     function updateAndRenderVirtualTickets() {
       const grid = document.getElementById("garageTicketsGrid");
       const badge = document.getElementById("garageTicketsCounterBadge");
+      const pctText = document.getElementById("garageTicketsPercentText");
+      const fillBar = document.getElementById("garageTicketsProgressFill");
       const races = (window.currentLoadedRaces && window.currentLoadedRaces.length > 0) ? window.currentLoadedRaces : DEFAULT_RACES_CALENDAR;
 
       let tickets = {};
       try { tickets = JSON.parse(localStorage.getItem(`f1_user_tickets_${currentUserId}`) || "{}"); } catch (e) {}
 
-      // Если пользователь заходит в день этапа (или рядом с датой этапа) — выдаётся билет ATTENDED
       const nowTs = Date.now();
       races.forEach(r => {
         const rStr = String(r.round);
@@ -4676,9 +4841,16 @@
 
       localStorage.setItem(`f1_user_tickets_${currentUserId}`, JSON.stringify(tickets));
 
-      const earnedCount = Object.keys(tickets).length;
+      const activeRoundIds = new Set(races.map(r => String(r.round)));
+      const earnedCount = Object.keys(tickets).filter(k => activeRoundIds.has(String(k))).length;
+      const totalRaces = Math.max(1, races.length);
+      const pct = Math.min(100, Math.round((earnedCount / totalRaces) * 100));
+
       if (badge) badge.innerText = `${earnedCount} / ${races.length}`;
-      if (!grid) return;
+      if (pctText) pctText.innerText = `${pct}%`;
+      if (fillBar) fillBar.style.width = `${pct}%`;
+
+      if (!grid || !window.ticketsDrawerOpen) return;
 
       grid.innerHTML = races.map(r => {
         const roundStr = String(r.round);
@@ -4857,7 +5029,8 @@
       const fullName = `${fName} ${lName}`.trim();
       const realName = fullName ? fullName : "Пилот Формулы-1";
       const realHandle = tgUser.username ? `@${tgUser.username}` : `ID: ${currentUserId}`;
-      const favTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || "ferrari";
+      const defaultTeam = getDynamicSeasonTeamsList()[0] || "Scuderia Ferrari";
+      const favTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || defaultTeam;
       const raceNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || "16";
 
       if (nameEl) nameEl.innerText = realName;
@@ -4879,6 +5052,7 @@
 
       const savedBase = localStorage.getItem(`f1_user_base_points_${currentUserId}`);
       const savedPreds = localStorage.getItem(`f1_db_preds_count_${currentUserId}`);
+      const savedCorrectPreds = localStorage.getItem(`f1_db_correct_preds_${currentUserId}`);
       const savedPodiums = localStorage.getItem(`f1_db_podium_hits_${currentUserId}`);
       const savedDoubles = localStorage.getItem(`f1_db_double_hits_${currentUserId}`);
       const savedBonus = localStorage.getItem(`f1_bonus_pts_${currentUserId}`);
@@ -4887,9 +5061,18 @@
       const bonusPts = parseInt(savedBonus ? savedBonus : "0", 10);
       const extraPts = getUserExtraPts();
       const dbPredsCount = parseInt(savedPreds ? savedPreds : "0", 10);
+      const dbCorrectCount = parseInt(savedCorrectPreds ? savedCorrectPreds : "0", 10);
       const dbPodiumHits = parseInt(savedPodiums ? savedPodiums : "0", 10);
       const dbDoubleHits = parseInt(savedDoubles ? savedDoubles : "0", 10);
       const totalUserPts = seasonBasePts + bonusPts + extraPts;
+
+      const accuracyPct = dbPredsCount > 0 ? Math.round((dbCorrectCount / dbPredsCount) * 100) : 0;
+      const idPredTotal = document.getElementById("fanIdPredTotalVal");
+      const idPredHits = document.getElementById("fanIdPredHitsVal");
+      const idPredAcc = document.getElementById("fanIdPredAccVal");
+      if (idPredTotal) idPredTotal.innerText = String(dbPredsCount);
+      if (idPredHits) idPredHits.innerText = String(dbCorrectCount);
+      if (idPredAcc) idPredAcc.innerText = `${accuracyPct}%`;
 
       const bestReaction = localStorage.getItem("f1_best_reaction_time");
       document.getElementById("garageStatReaction").innerText = bestReaction ? `${bestReaction} ms` : "— ms";
@@ -5119,7 +5302,7 @@
     }
 
     // =========================================================================
-    // ОТРИСОВКА И РАСКРЫТИЕ ПИЛОТОВ, КАЛЕНДАРЯ (С РЕАЛЬНЫМИ SVG ИЗ D1) И КУБКА
+    // ОТРИСОВКА И РАСКРЫТИЕ ПИЛОТОВ, КАЛЕНДАРЯ И КУБКА КОНСТРУКТОРОВ
     // =========================================================================
     const KNOWN_DRIVER_IMAGES = [
       "albon", "alonso", "antonelli", "bearman", "bortoleto",
@@ -5141,8 +5324,8 @@
       "racing bulls": "#1534CC",
       "williams": "#00A0E9",
       "sauber": "#00E701",
-      "audi": "#000000",
-      "cadillac": "#222222"
+      "audi": "#00C853",
+      "cadillac": "#3A3F4B"
     };
 
     function getTeamAccentColor(teamName) {
@@ -5153,13 +5336,13 @@
       return "#7e8494";
     }
 
-    function buildDriverStatsDrawerHtml(d, totalDriversCount = 20) {
+    function buildDriverStatsDrawerHtml(d, totalDriversCount = 22) {
       const pts = parseInt(d.points || "0", 10) || 0;
       const wins = parseInt(d.wins || "0", 10) || 0;
       const posNum = parseInt(d.pos || "0", 10) || 1;
       const avgPts = Math.max(0, (pts / 23)).toFixed(1);
       const estPodiums = Math.max(wins, Math.min(23, Math.round(pts / 26) + (posNum <= 3 ? 2 : 0)));
-      const natCode = d.nationality || (String(d.name).toLowerCase().includes("verstappen") ? "NED" : String(d.name).toLowerCase().includes("leclerc") ? "MON" : String(d.name).toLowerCase().includes("norris") || String(d.name).toLowerCase().includes("hamilton") || String(d.name).toLowerCase().includes("russell") ? "GBR" : String(d.name).toLowerCase().includes("antonelli") ? "ITA" : "F1");
+      const natCode = d.nationality || "F1";
 
       return `
         <div class="driver-stats-grid">
@@ -5430,13 +5613,9 @@
       }).join("");
     }
 
-    function populateAdminMediaSelectors(racesList, constructorsList) {
+    function populateAdminMediaSelectors(racesList) {
       const bgSel = document.getElementById("admStageBgRoundSelect");
-      const teamSel = document.getElementById("admTeamIconSelect");
       const calArr = (racesList && racesList.length > 0) ? racesList : DEFAULT_RACES_CALENDAR;
-      const teamsArr = (constructorsList && constructorsList.length > 0)
-        ? constructorsList.map(c => c.team)
-        : ["Scuderia Ferrari", "McLaren F1 Team", "Mercedes-AMG Petronas F1 Team", "Red Bull Racing", "Aston Martin F1", "Williams Racing", "Alpine F1 Team", "Racing Bulls (VCARB)", "Haas F1 Team"];
 
       if (bgSel) {
         const prevVal = bgSel.value;
@@ -5444,12 +5623,7 @@
         if (prevVal) bgSel.value = prevVal;
         onAdminStageBgRoundChange();
       }
-      if (teamSel) {
-        const prevTeam = teamSel.value;
-        teamSel.innerHTML = teamsArr.map(name => `<option value="${name}">${name}</option>`).join("");
-        if (prevTeam) teamSel.value = prevTeam;
-        onAdminTeamIconChange();
-      }
+      populateDynamicTeamSelects();
     }
 
     function onAdminStageBgRoundChange() {
@@ -5538,6 +5712,48 @@
       await persistMediaMapsToCloud();
     }
 
+    function onAdminPassportTeamImgChange() {
+      const teamName = document.getElementById("admPassportTeamImgSelect")?.value || "";
+      const mapObj = getPassportTeamImagesMap();
+      const wrap = document.getElementById("admPassportTeamImgPreviewWrap");
+      const img = document.getElementById("admPassportTeamImgPreviewEl");
+      if (mapObj[teamName] && wrap && img) {
+        img.src = mapObj[teamName];
+        wrap.style.display = "flex";
+      } else if (wrap) {
+        wrap.style.display = "none";
+      }
+    }
+
+    async function handlePassportTeamImgUpload(e) {
+      const file = e.target.files[0];
+      const teamName = document.getElementById("admPassportTeamImgSelect")?.value || "";
+      if (!file || !teamName) return;
+      try {
+        const compressed = await compressImageToDataUrl(file, 640, 0.68);
+        const mapObj = getPassportTeamImagesMap();
+        mapObj[teamName] = compressed;
+        savePassportTeamImagesMap(mapObj);
+        onAdminPassportTeamImgChange();
+        populateDynamicTeamSelects();
+        await persistMediaMapsToCloud();
+        alert(`✅ Картинка паспорта для команды «${teamName}» сохранена!`);
+      } catch (err) {
+        alert("Не удалось загрузить картинку");
+      }
+    }
+
+    async function clearPassportTeamImg() {
+      const teamName = document.getElementById("admPassportTeamImgSelect")?.value || "";
+      if (!teamName) return;
+      const mapObj = getPassportTeamImagesMap();
+      delete mapObj[teamName];
+      savePassportTeamImagesMap(mapObj);
+      onAdminPassportTeamImgChange();
+      populateDynamicTeamSelects();
+      await persistMediaMapsToCloud();
+    }
+
     async function loadF1SeasonData() {
       try {
         const response = await fetch(`${WORKER_URL}/api/season/live`);
@@ -5586,7 +5802,7 @@
 
         window.currentLoadedRaces = racesList;
         updateAndRenderVirtualTickets();
-        populateAdminMediaSelectors(racesList, window.currentLoadedConstructors || null);
+        populateAdminMediaSelectors(racesList);
         initPredictionGame(driversData, racesList);
         initTamagotchiGameUI();
       } catch (e) {
@@ -5595,7 +5811,7 @@
         renderDriversList(DEFAULT_DRIVERS_DATA);
         renderCalendarList(DEFAULT_RACES_CALENDAR);
         updateAndRenderVirtualTickets();
-        populateAdminMediaSelectors(DEFAULT_RACES_CALENDAR, null);
+        populateAdminMediaSelectors(DEFAULT_RACES_CALENDAR);
         initPredictionGame(DEFAULT_DRIVERS_DATA, DEFAULT_RACES_CALENDAR);
         initDynamicWeekendSessions(null);
         initTamagotchiGameUI();
@@ -6155,7 +6371,7 @@
       openViewScreen("admin");
       loadAdminLiveStats();
       renderAdminCategoriesOrder();
-      populateAdminMediaSelectors(window.currentLoadedRaces || DEFAULT_RACES_CALENDAR, window.currentLoadedConstructors || null);
+      populateAdminMediaSelectors(window.currentLoadedRaces || DEFAULT_RACES_CALENDAR);
     }
 
     function navigateBackFromAdmin() {
@@ -6982,10 +7198,11 @@
         updateRouletteBadgeUI();
 
         if (cloudProf) {
-          if (cloudProf.stageBackgrounds || cloudProf.teamIcons) {
+          if (cloudProf.stageBackgrounds || cloudProf.teamIcons || cloudProf.passportTeamImages) {
             renderCalendarList(window.currentLoadedRaces || DEFAULT_RACES_CALENDAR);
             if (window.currentLoadedConstructors) renderConstructorsList(window.currentLoadedConstructors);
             applyPredictionStageBackground(window.activeRaceRound || "18");
+            populateDynamicTeamSelects();
           }
         }
 
