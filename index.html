@@ -380,7 +380,6 @@
     }
     .leader-card .driver-stat-pill-val { color: #ffffff; }
 
-    /* Карточки календаря с опциональным затемнённым фоном трассы */
     .cal-card {
       background: var(--card-bg);
       border-radius: 16px;
@@ -479,7 +478,7 @@
       color: var(--text);
     }
 
-    /* ================= СТИЛИ ВКЛАДКИ ИГРЫ (ВКЛЮЧАЯ РУЛЕТКУ И ТАМАГОЧИ) ================= */
+    /* ================= СТИЛИ ВКЛАДКИ ИГРЫ ================= */
     .games-subtabs-nav {
       display: flex;
       gap: 8px;
@@ -1128,18 +1127,128 @@
       display: none;
     }
 
-    /* ================= СТИЛИ ЭКРАНА "ГАРАЖ", РАНГОВ И ТРОФЕЕВ ================= */
-    .garage-profile-card {
-      background: linear-gradient(135deg, rgba(255, 59, 48, 0.16), var(--card-bg));
-      border: 1px solid rgba(255, 59, 48, 0.35);
-      border-radius: 24px;
+    /* ================= СТИЛИ ПАСПОРТА БОЛЕЛЬЩИКА, БИЛЕТОВ И ГАРАЖА ================= */
+    .fan-id-card {
+      position: relative;
+      border-radius: 22px;
       padding: 20px;
+      margin-bottom: 16px;
+      color: #ffffff;
+      overflow: hidden;
+      background: linear-gradient(135deg, #E80020 0%, #14161e 118%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    .fan-id-watermark {
+      position: absolute;
+      right: -6px;
+      bottom: -18px;
+      font-size: 118px;
+      font-weight: 900;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.08);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .fan-id-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+      gap: 8px;
+    }
+    .fan-id-chip {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .fan-id-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .fan-id-btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+    .fan-id-btn.primary {
+      background: #ffffff;
+      color: #111317;
+    }
+    .fan-id-btn:active { transform: scale(0.97); }
+
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .ticket-stub {
+      position: relative;
+      background: var(--card-sub);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 22px rgba(0,0,0,0.06);
+      justify-content: space-between;
+      min-height: 112px;
+      opacity: 0.45;
+      overflow: hidden;
     }
+    .ticket-stub.earned {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--accent);
+      background: linear-gradient(145deg, var(--card-bg), var(--card-sub));
+    }
+    .ticket-stub.vip {
+      border-color: #ff9500;
+      background: linear-gradient(145deg, rgba(255, 149, 0, 0.14), var(--card-bg));
+    }
+    .ticket-stub.paddock {
+      border-color: #ffd700;
+      background: linear-gradient(145deg, rgba(255, 215, 0, 0.22), var(--card-bg));
+      box-shadow: 0 4px 16px rgba(255, 215, 0, 0.2);
+    }
+    .ticket-stamp {
+      align-self: flex-start;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+      background: var(--border);
+      color: var(--text-muted);
+    }
+    .ticket-stub.earned .ticket-stamp { background: var(--accent-soft); color: var(--accent); }
+    .ticket-stub.vip .ticket-stamp { background: rgba(255, 149, 0, 0.2); color: #ff9500; }
+    .ticket-stub.paddock .ticket-stamp { background: rgba(255, 215, 0, 0.25); color: #d4a000; }
+    body.dark-theme .ticket-stub.paddock .ticket-stamp { color: #ffd700; }
+
     .garage-profile-top {
       display: flex;
       align-items: center;
@@ -1971,7 +2080,7 @@
       </div>
     </div>
 
-    <!-- Подвкладка 4: Рулетка PTS (1 раз в сутки, обновление в 00:00) -->
+    <!-- Подвкладка 4: Рулетка PTS (1 раз в сутки, сброс в 00:00, шанс 30-50 PTS ~2%) -->
     <div id="tab-content-roulette" class="games-tab-content">
       <div class="pred-stage-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1989,17 +2098,17 @@
         </div>
 
         <div class="roulette-chances-table">
-          <div class="roulette-chance-chip"><span>0 PTS (Сход)</span><span style="color:var(--accent);">20%</span></div>
-          <div class="roulette-chance-chip"><span>5–10 PTS</span><span style="color:#34c759;">35%</span></div>
-          <div class="roulette-chance-chip"><span>15–25 PTS</span><span style="color:#ff9500;">28%</span></div>
-          <div class="roulette-chance-chip"><span>30–50 PTS</span><span style="color:#ffd700;">17%</span></div>
+          <div class="roulette-chance-chip"><span>0 PTS (Сход)</span><span style="color:var(--accent);">25%</span></div>
+          <div class="roulette-chance-chip"><span>5–10 PTS</span><span style="color:#34c759;">43%</span></div>
+          <div class="roulette-chance-chip"><span>15–25 PTS</span><span style="color:#ff9500;">30%</span></div>
+          <div class="roulette-chance-chip"><span>30–50 PTS</span><span style="color:#ffd700;">2%</span></div>
         </div>
 
         <button id="rouletteSpinBtn" class="pred-vote-btn" onclick="spinPtsRoulette()">🎰 Крутить рулетку</button>
       </div>
     </div>
 
-    <!-- Подвкладка 5: Тамагочи-гонщик (индивидуальные статы пилотов, кулдауны, -10% скилла/час) -->
+    <!-- Подвкладка 5: Тамагочи-гонщик (зачётная гонка раз в 3 суток) -->
     <div id="tab-content-tamagotchi" class="games-tab-content">
       <div class="pred-stage-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -2043,7 +2152,7 @@
           </div>
 
           <div id="tamaRaceLogBox" style="background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:12px; color:var(--text); line-height:1.4; min-height:46px;">
-            Поддерживайте форму пилота: без тренировок он теряет <b>10% скилла каждый час</b>. Зачётная гонка (<b>0–25 PTS</b>) доступна <b>1 раз в сутки</b> на аккаунт!
+            Поддерживайте форму пилота: без тренировок он теряет <b>10% скилла каждый час</b>. Зачётная гонка (<b>0–25 PTS</b>) доступна <b>1 раз в 3 суток</b> на аккаунт!
           </div>
         </div>
 
@@ -2055,38 +2164,52 @@
         </div>
 
         <button id="tamaScoredRaceBtn" class="pred-vote-btn" onclick="runTamagotchiRace(true)">
-          🏁 Зачётная гонка дня (0–25 PTS)
+          🏁 Зачётная гонка раз в 3 дня (0–25 PTS)
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= 5. ЭКРАН: ГАРАЖ ================= -->
+  <!-- ================= 5. ЭКРАН: ГАРАЖ (ПАСПОРТ, БИЛЕТЫ, ТРОФЕИ И ЗАЛ СЛАВЫ) ================= -->
   <div id="view-garage" class="view-screen">
-    <div class="garage-profile-card">
-      <div class="garage-profile-top">
-        <div class="garage-avatar" id="garageAvatarEl" onclick="handleSecretEasterEggTap()" title="Нажми 5 раз для секрета!">🏎️</div>
+    <!-- ИМЕННОЙ ПАСПОРТ БОЛЕЛЬЩИКА (F1 FAN ID) -->
+    <div class="fan-id-card" id="fanIdCardContainer">
+      <div class="fan-id-watermark" id="fanIdNumberWatermark">#16</div>
+      <div class="fan-id-top">
+        <span class="fan-id-chip" id="fanIdLicenseCode">FIA PASS • 2026</span>
+        <span class="fan-id-chip" id="fanIdTeamNameBadge">SCUDERIA FERRARI</span>
+      </div>
+
+      <div class="garage-profile-top" style="position:relative; z-index:2;">
+        <div class="garage-avatar" id="garageAvatarEl" style="border-color:#fff;" onclick="handleSecretEasterEggTap()" title="Нажми 5 раз для секрета!">🏎️</div>
         <div class="garage-user-info">
-          <h3 id="garageUserName">Пилот F1</h3>
-          <p id="garageUserHandle">@username • Участник сезона</p>
+          <h3 id="garageUserName" style="color:#fff;">Пилот F1</h3>
+          <p id="garageUserHandle" style="color:rgba(255,255,255,0.78);">@username • №16</p>
         </div>
       </div>
 
-      <div class="rank-roadmap-box">
-        <div class="rank-roadmap-header">
-          <span class="rank-current-badge" id="garageUserRank">🏎️ Картингист</span>
-          <button class="rank-ladder-btn" onclick="toggleRankRoadmapModal(true)">📜 Карьерная лестница</button>
-        </div>
-        <div class="rank-progress-bar-bg">
-          <div class="rank-progress-bar-fill" id="garageRankProgressFill"></div>
-        </div>
-        <div class="rank-progress-sub">
-          <span id="garageRankProgressText">0 / 150 PTS</span>
-          <span id="garageRankNextHint">До Ф-4: 150 PTS</span>
-        </div>
+      <div class="fan-id-actions">
+        <button class="fan-id-btn" onclick="openFanIdEditorModal()">🎨 Настроить паспорт</button>
+        <button class="fan-id-btn primary" onclick="shareFanPassportLink()">📤 Поделиться ID</button>
       </div>
     </div>
 
+    <!-- КАРЬЕРНЫЙ ПРОГРЕСС -->
+    <div class="rank-roadmap-box" style="margin-bottom:16px;">
+      <div class="rank-roadmap-header">
+        <span class="rank-current-badge" id="garageUserRank">🏎️ Картингист</span>
+        <button class="rank-ladder-btn" onclick="toggleRankRoadmapModal(true)">📜 Карьерная лестница</button>
+      </div>
+      <div class="rank-progress-bar-bg">
+        <div class="rank-progress-bar-fill" id="garageRankProgressFill"></div>
+      </div>
+      <div class="rank-progress-sub">
+        <span id="garageRankProgressText">0 / 150 PTS</span>
+        <span id="garageRankNextHint">До Ф-4: 150 PTS</span>
+      </div>
+    </div>
+
+    <!-- СТАТИСТИКА -->
     <div class="garage-stats-grid">
       <div class="garage-stat-box">
         <div class="garage-stat-lbl">Всего PTS (Общий)</div>
@@ -2105,6 +2228,18 @@
         <div class="garage-stat-lbl">Прогнозов сделано</div>
         <div class="garage-stat-val" id="garageStatVotes">0</div>
       </div>
+    </div>
+
+    <!-- ПАМЯТНЫЕ БИЛЕТЫ СЕЗОНА (ВХОД В ЭТАП / ПРОГНОЗ / PADDOCK CLUB) -->
+    <div class="hero-card" style="padding: 18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin: 0; font-size: 17px; font-weight: 900;">🎟️ Памятные билеты сезона</h3>
+        <span class="badge" id="garageTicketsCounterBadge">0 / 23</span>
+      </div>
+      <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px; line-height:1.35;">
+        Заходите в дни этапов для билета <b>ATTENDED</b>, делайте прогноз для <b>VIP ПРОГНОЗ</b> и угадайте подиум для статуса <b>PADDOCK CLUB</b>!
+      </div>
+      <div class="tickets-grid" id="garageTicketsGrid"></div>
     </div>
 
     <!-- КОЛЛЕКЦИЯ ТРОФЕЕВ (СКРЫТА ДО НАЖАТИЯ НА ПРОГРЕСС) -->
@@ -2144,6 +2279,47 @@
     </div>
   </div>
 
+  <!-- МОДАЛКА КАСТОМИЗАЦИИ ПАСПОРТА БОЛЕЛЬЩИКА -->
+  <div id="fanIdEditorModal" class="modal-overlay" onclick="if(event.target.id==='fanIdEditorModal') closeFanIdEditorModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:18px; font-weight:900;">🎨 Настройка паспорта F1</h3>
+        <button style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer;" onclick="closeFanIdEditorModal()">✕</button>
+      </div>
+
+      <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🏎️ Любимая команда (оформление карточки):</label>
+      <select id="fanIdTeamSelect" class="pred-driver-select" style="margin-bottom:14px;">
+        <option value="ferrari">Scuderia Ferrari (Красный)</option>
+        <option value="mclaren">McLaren F1 Team (Оранжевый)</option>
+        <option value="mercedes">Mercedes-AMG Petronas (Бирюзовый)</option>
+        <option value="redbull">Red Bull Racing (Темно-синий)</option>
+        <option value="aston">Aston Martin F1 (Изумрудный)</option>
+        <option value="williams">Williams Racing (Синий)</option>
+        <option value="alpine">Alpine F1 Team (Голубой)</option>
+        <option value="audi">Audi / Kick Sauber (Неоново-зеленый)</option>
+        <option value="rb">Racing Bulls (Кобальтовый)</option>
+        <option value="haas">Haas F1 Team (Графитовый)</option>
+      </select>
+
+      <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🔢 Ваш личный гоночный номер (1–99):</label>
+      <input type="number" id="fanIdNumberInput" class="search-input" min="1" max="99" placeholder="Например: 16 или 44">
+
+      <button class="btn-action" onclick="saveFanIdSettings()">💾 Сохранить паспорт</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ПРОСМОТРА ПАСПОРТА ДРУГА ПО ССЫЛКЕ -->
+  <div id="publicPassportModal" class="modal-overlay" onclick="if(event.target.id==='publicPassportModal') document.getElementById('publicPassportModal').classList.remove('active')">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:18px; font-weight:900;">🪪 Паспорт участника паддока</h3>
+        <button style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer;" onclick="document.getElementById('publicPassportModal').classList.remove('active')">✕</button>
+      </div>
+      <div id="publicPassportCardBody"></div>
+      <button class="btn-action" onclick="document.getElementById('publicPassportModal').classList.remove('active'); switchMainTab('garage', document.querySelectorAll('.bottom-nav .nav-btn')[4]);">🏎️ Открыть мой паспорт</button>
+    </div>
+  </div>
+
   <!-- МОДАЛКА КАРЬЕРНОЙ ЛЕСТНИЦЫ (ROADMAP РАНГОВ) -->
   <div id="rankRoadmapModal" class="modal-overlay" onclick="if(event.target.id==='rankRoadmapModal') toggleRankRoadmapModal(false)">
     <div class="modal-sheet">
@@ -2163,11 +2339,11 @@
   <div id="view-admin" class="view-screen">
     <button class="icon-circle-btn" style="width:auto; padding:0 14px; border-radius:12px; margin-bottom:14px; font-size:13px; font-weight:800;" onclick="navigateBackFromAdmin()">← Выйти из админки</button>
 
-    <!-- ФОНЫ ЭТАПОВ И ИКОНКИ КОМАНД КУБКА -->
+    <!-- ФОНЫ ЭТАПОВ И ИКОНКИ КОМАНД КУБКА (ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ ЧЕРЕЗ D1) -->
     <div class="hero-card" style="border: 1.5px solid var(--accent);">
       <h3 style="margin:0 0 6px 0; font-size:17px; font-weight:900;">🖼️ Фоны этапов и иконки команд Кубка</h3>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.35;">
-        Загрузи картинку с телефона для фона конкретного Гран-при (используется в <b>Предикшне</b> и <b>Календаре</b> с мягким затемнением под яркий текст) или иконку для команды из <b>Кубка конструкторов</b>.
+        Загруженные с телефона картинки сохраняются в базу D1 и автоматически синхронизируются с ПК и всеми сессиями.
       </div>
 
       <label style="font-size:11px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:4px;">🏁 Этап Гран-при (фон Предикшна и Календаря):</label>
@@ -2195,7 +2371,7 @@
       </div>
       <div id="admTeamIconPreviewWrap" style="display:none; align-items:center; gap:10px; margin-top:10px; background:var(--card-sub); padding:8px 12px; border-radius:12px;">
         <img id="admTeamIconPreviewImg" src="" style="width:36px; height:36px; border-radius:10px; object-fit:cover;">
-        <span style="font-size:12px; font-weight:700; color:var(--text-muted);">Иконка сохранена</span>
+        <span style="font-size:12px; font-weight:700; color:var(--text-muted);">Иконка синхронизирована</span>
       </div>
     </div>
 
@@ -2469,7 +2645,7 @@
     const isAdmin = (currentUserId === ADMIN_ID);
 
     // =========================================================================
-    // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ КАСТОМИЗАЦИИ (ФОНЫ ЭТАПОВ, ИКОНКИ КОМАНД, АЧИВКИ)
+    // ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ КАРТИНОК (ФОНЫ ЭТАПОВ + ИКОНКИ КОМАНД) И ПРОФИЛЯ
     // =========================================================================
     function getStageBackgroundsMap() {
       try { return JSON.parse(localStorage.getItem("f1_stage_bg_map") || "{}"); } catch (e) { return {}; }
@@ -2483,6 +2659,22 @@
     }
     function saveTeamIconsMap(mapObj) {
       try { localStorage.setItem("f1_team_icons_map", JSON.stringify(mapObj)); } catch (e) {}
+    }
+
+    async function persistMediaMapsToCloud() {
+      const stageBg = getStageBackgroundsMap();
+      const teamIcons = getTeamIconsMap();
+      try {
+        await fetch(`${WORKER_URL}/api/user/sync_bonus`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: currentUserId,
+            stage_backgrounds: stageBg,
+            team_icons: teamIcons
+          })
+        });
+      } catch (e) {}
     }
 
     function getUserExtraPts() {
@@ -2508,7 +2700,7 @@
       } catch (e) {}
     }
 
-    function compressImageToDataUrl(file, maxW = 900, quality = 0.72) {
+    function compressImageToDataUrl(file, maxW = 720, quality = 0.65) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (evt) => {
@@ -2533,15 +2725,17 @@
     function formatRemainingCooldown(ms) {
       if (ms <= 0) return "";
       const totalSec = Math.ceil(ms / 1000);
-      const hrs = Math.floor(totalSec / 3600);
+      const days = Math.floor(totalSec / 86400);
+      const hrs = Math.floor((totalSec % 86400) / 3600);
       const mins = Math.floor((totalSec % 3600) / 60);
       const secs = totalSec % 60;
+      if (days > 0) return `${days}д ${hrs}ч`;
       if (hrs > 0) return `${hrs}ч ${String(mins).padStart(2, "0")}м`;
       return `${mins}м ${String(secs).padStart(2, "0")}с`;
     }
 
     // =========================================================================
-    // СЕРВЕРНАЯ СИНХРОНИЗАЦИЯ И ВАЛИДАЦИЯ ПРОФИЛЯ / АЧИВОК / HEARTBEAT
+    // СЕРВЕРНАЯ СИНХРОНИЗАЦИЯ И ВАЛИДАЦИЯ ПРОФИЛЯ / ПАСПОРТА / БИЛЕТОВ / АЧИВОК
     // =========================================================================
     async function syncCloudUserProfile() {
       if (!currentUserId || currentUserId === "user_guest") return null;
@@ -2554,6 +2748,11 @@
       const seasonSwitches = parseInt(localStorage.getItem("f1_season_subtab_switches") ? localStorage.getItem("f1_season_subtab_switches") : "0");
       const lbRefreshes = parseInt(localStorage.getItem("f1_leaderboard_refresh_count") ? localStorage.getItem("f1_leaderboard_refresh_count") : "0");
       const extraPts = getUserExtraPts();
+      const favTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || "ferrari";
+      const raceNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || "16";
+
+      let localTickets = {};
+      try { localTickets = JSON.parse(localStorage.getItem(`f1_user_tickets_${currentUserId}`) || "{}"); } catch (e) {}
 
       let visitedTabs = [];
       try {
@@ -2607,6 +2806,11 @@
             username: tgUser.username ? tgUser.username : "",
             first_name: tgUser.first_name ? tgUser.first_name : "",
             last_name: tgUser.last_name ? tgUser.last_name : "",
+            fav_team: favTeam,
+            race_number: raceNum,
+            tickets: localTickets,
+            stage_backgrounds: getStageBackgroundsMap(),
+            team_icons: getTeamIconsMap(),
             best_reaction: localReact,
             best_pit: localPit,
             fast_reaction_streak: localStreak,
@@ -2625,6 +2829,17 @@
           localStorage.setItem(`f1_bonus_pts_${currentUserId}`, String(p.bonusPts ? p.bonusPts : 0));
           if (p.maxPtsEver) {
             localStorage.setItem(`f1_max_pts_ever_${currentUserId}`, String(p.maxPtsEver));
+          }
+          if (p.favTeam) localStorage.setItem(`f1_fan_team_${currentUserId}`, String(p.favTeam));
+          if (p.raceNumber) localStorage.setItem(`f1_fan_num_${currentUserId}`, String(p.raceNumber));
+          if (p.tickets && typeof p.tickets === "object") {
+            localStorage.setItem(`f1_user_tickets_${currentUserId}`, JSON.stringify(p.tickets));
+          }
+          if (p.stageBackgrounds && typeof p.stageBackgrounds === "object") {
+            saveStageBackgroundsMap({ ...getStageBackgroundsMap(), ...p.stageBackgrounds });
+          }
+          if (p.teamIcons && typeof p.teamIcons === "object") {
+            saveTeamIconsMap({ ...getTeamIconsMap(), ...p.teamIcons });
           }
           if (p.bestReaction && Number(p.bestReaction) > 0) {
             if (localReact === 0 ? true : (Number(p.bestReaction) < localReact)) {
@@ -2732,16 +2947,6 @@
           console.error("Ошибка исполнения JS-патча ИИ:", err);
         }
       }
-    }
-
-    async function loadAndApplyAiPatches() {
-      try {
-        const res = await fetch(`${WORKER_URL}/api/ai/patch`);
-        const data = await res.json();
-        if (data.success && data.patch) {
-          applyLivePatchToDom(data.patch);
-        }
-      } catch (e) {}
     }
 
     async function executeAdminAiAgent() {
@@ -3020,6 +3225,13 @@
         if (data.success) {
           localStorage.setItem(`f1_pred_v2_${currentUserId}_r${currentRound}`, JSON.stringify({ p1, fl, ts: Date.now() }));
 
+          // Апгрейд билета текущего этапа до VIP ПРОГНОЗ
+          try {
+            const tMap = JSON.parse(localStorage.getItem(`f1_user_tickets_${currentUserId}`) || "{}");
+            if (tMap[currentRound] !== "paddock") tMap[currentRound] = "vip";
+            localStorage.setItem(`f1_user_tickets_${currentUserId}`, JSON.stringify(tMap));
+          } catch (e) {}
+
           if (window.activeRaceStartMs > 0) {
             const leftMs = window.activeRaceStartMs - Date.now();
             if (leftMs > 0 && leftMs <= 15 * 60 * 1000) {
@@ -3098,10 +3310,9 @@
     }
 
     // =========================================================================
-    // ИГРА 4: РУЛЕТКА PTS (1 РАЗ В СУТКИ, ОБНОВЛЕНИЕ СТРОГО В 00:00)
+    // ИГРА 4: РУЛЕТКА PTS (1 РАЗ В СУТКИ, ОБНОВЛЕНИЕ В 00:00, ШАНС 30-50 PTS ~2%)
     // =========================================================================
     let rouletteSpinning = false;
-    let rouletteTickInterval = null;
 
     function getTodayDateKey() {
       const now = new Date();
@@ -3144,15 +3355,18 @@
 
     function pickWeightedRouletteReward() {
       const r = Math.random() * 100;
-      if (r < 20) return 0; // 20%: 0 PTS
-      if (r < 55) {
+      if (r < 25) return 0; // 25%: 0 PTS
+      if (r < 68) {
+        // 43%: 5..10 PTS
         const pool = [5, 6, 7, 8, 9, 10];
         return pool[Math.floor(Math.random() * pool.length)];
       }
-      if (r < 83) {
+      if (r < 98) {
+        // 30%: 15..25 PTS
         const pool = [15, 18, 20, 22, 25];
         return pool[Math.floor(Math.random() * pool.length)];
       }
+      // 2%: 30..50 PTS
       const pool = [30, 35, 40, 45, 50];
       return pool[Math.floor(Math.random() * pool.length)];
     }
@@ -3203,13 +3417,14 @@
 
     // =========================================================================
     // ИГРА 5: ТАМАГОЧИ-ГОНЩИК (ОТДЕЛЬНЫЙ ПРОГРЕСС НА КАЖДОГО ПИЛОТА,
-    // КУЛДАУНЫ НА ДЕЙСТВИЯ, -10% СКИЛЛА В ЧАС БЕЗДЕЙСТВИЯ, 1 ЗАЧЁТНАЯ ГОНКА В СУТКИ)
+    // КУЛДАУНЫ НА ДЕЙСТВИЯ, -10% СКИЛЛА В ЧАС БЕЗДЕЙСТВИЯ, ЗАЧЁТНАЯ ГОНКА РАЗ В 3 СУТОК)
     // =========================================================================
     const TAMA_COOLDOWNS_MS = {
-      sim: 2 * 3600 * 1000,      // Симулятор: раз в 2 часа
-      phys: 90 * 60 * 1000,      // Брифинг: раз в 1.5 часа
-      rest: 3 * 3600 * 1000,     // Отдых: раз в 3 часа
-      freeRace: 60 * 60 * 1000   // Тренировочный заезд: раз в 1 час
+      sim: 2 * 3600 * 1000,
+      phys: 90 * 60 * 1000,
+      rest: 3 * 3600 * 1000,
+      freeRace: 60 * 60 * 1000,
+      scoredRace: 3 * 86400 * 1000 // Раз в 3 суток на аккаунт
     };
 
     let tamaUiInterval = null;
@@ -3255,13 +3470,11 @@
       }
 
       const pilot = store.pilots[activeName];
-      // Деградация скилла: -10% от текущего скилла за каждый полный час простоя
       const now = Date.now();
       const lastTs = Number(pilot.lastDecayTs || now);
       const elapsedHours = Math.floor((now - lastTs) / 3600000);
       if (elapsedHours >= 1) {
-        const decayedSkill = Math.max(5, Math.round(pilot.skill * Math.pow(0.9, elapsedHours)));
-        pilot.skill = decayedSkill;
+        pilot.skill = Math.max(5, Math.round(pilot.skill * Math.pow(0.9, elapsedHours)));
         pilot.morale = Math.max(20, pilot.morale - elapsedHours * 4);
         pilot.lastDecayTs = lastTs + elapsedHours * 3600000;
       }
@@ -3362,7 +3575,6 @@
       document.getElementById("tamaMoraleVal").innerText = `${moralePct}%`;
       document.getElementById("tamaMoraleBar").style.width = `${moralePct}%`;
 
-      // Таймеры действий для выбранного пилота
       const btnSim = document.getElementById("tamaBtnSim");
       const btnPhys = document.getElementById("tamaBtnPhys");
       const btnRest = document.getElementById("tamaBtnRest");
@@ -3392,20 +3604,19 @@
         btnFree.innerText = freeLeft > 0 ? `🧪 Тест (${formatRemainingCooldown(freeLeft)})` : "🧪 Тест-заезд (0 PTS)";
       }
 
-      // Зачётная гонка дня (1 на аккаунт, сброс в 00:00)
-      const accountLastScoredDay = localStorage.getItem(`f1_tama_account_scored_day_${currentUserId}`) || "";
-      const alreadyRacedToday = (accountLastScoredDay === getTodayDateKey());
+      const nextScoredUntil = parseInt(localStorage.getItem(`f1_tama_next_scored_ts_${currentUserId}`) || "0", 10);
+      const scoredLeft = nextScoredUntil - now;
       const scoredBtn = document.getElementById("tamaScoredRaceBtn");
 
       if (dailyBadge) {
-        dailyBadge.className = alreadyRacedToday ? "f1-pred-badge f1-badge-settled" : "f1-pred-badge f1-badge-active";
-        dailyBadge.innerText = alreadyRacedToday ? `Сброс в 00:00` : "Зачёт: 1/1 сегодня";
+        dailyBadge.className = scoredLeft > 0 ? "f1-pred-badge f1-badge-settled" : "f1-pred-badge f1-badge-active";
+        dailyBadge.innerText = scoredLeft > 0 ? `КД ${formatRemainingCooldown(scoredLeft)}` : "Зачёт: 1/1 (3д)";
       }
       if (scoredBtn) {
-        scoredBtn.disabled = alreadyRacedToday;
-        scoredBtn.innerText = alreadyRacedToday
-          ? `⏳ Зачётная гонка в 00:00 (${formatRemainingCooldown(getMsUntilMidnight())})`
-          : "🏁 Зачётная гонка дня (0–25 PTS)";
+        scoredBtn.disabled = scoredLeft > 0;
+        scoredBtn.innerText = scoredLeft > 0
+          ? `⏳ Зачётная гонка через ${formatRemainingCooldown(scoredLeft)}`
+          : "🏁 Зачётная гонка раз в 3 дня (0–25 PTS)";
       }
     }
 
@@ -3464,11 +3675,10 @@
       const st = getActiveTamagotchiDriver();
       const logBox = document.getElementById("tamaRaceLogBox");
       const now = Date.now();
-      const todayKey = getTodayDateKey();
-      const accountLastScoredDay = localStorage.getItem(`f1_tama_account_scored_day_${currentUserId}`) || "";
+      const nextScoredUntil = parseInt(localStorage.getItem(`f1_tama_next_scored_ts_${currentUserId}`) || "0", 10);
 
-      if (isScored && accountLastScoredDay === todayKey) {
-        if (logBox) logBox.innerHTML = `<span style="color:#ff9500;">ℹ️ Зачётная гонка дня уже использована на вашем аккаунте. Новая откроется в 00:00!</span>`;
+      if (isScored && nextScoredUntil > now) {
+        if (logBox) logBox.innerHTML = `<span style="color:#ff9500;">ℹ️ Зачётная гонка раз в 3 суток уже использована на аккаунте. Осталось: ${formatRemainingCooldown(nextScoredUntil - now)}.</span>`;
         return;
       }
 
@@ -3484,7 +3694,7 @@
       st.lastDecayTs = now;
 
       if (isScored) {
-        localStorage.setItem(`f1_tama_account_scored_day_${currentUserId}`, todayKey);
+        localStorage.setItem(`f1_tama_next_scored_ts_${currentUserId}`, String(now + TAMA_COOLDOWNS_MS.scoredRace));
       } else {
         st.cdFreeRaceUntil = now + TAMA_COOLDOWNS_MS.freeRace;
       }
@@ -3499,7 +3709,7 @@
       if (isScored) {
         if (ptsEarned > 0) addUserExtraPts(ptsEarned);
         if (logBox) {
-          logBox.innerHTML = `🏁 <b>Зачётная гонка завершена!</b> ${st.driverName} заработал <b style="color:#34c759;">+${ptsEarned} PTS</b>. Следующая зачётная гонка откроется в 00:00.`;
+          logBox.innerHTML = `🏁 <b>Зачётная гонка завершена!</b> ${st.driverName} заработал <b style="color:#34c759;">+${ptsEarned} PTS</b>. Следующая зачётная гонка через 3 суток.`;
         }
         if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
       } else {
@@ -3894,15 +4104,23 @@
     }
 
     // =========================================================================
-    // КАРТА И ТАЙМЕР ГЛАВНОГО ЭКРАНА + КЭШ SVG ТРАСС ИЗ D1 ДЛЯ КАЛЕНДАРЯ
+    // КАРТА, МАДРИД (madrid) И КЭШ SVG ТРАСС ИЗ D1 ДЛЯ КАЛЕНДАРЯ
     // =========================================================================
     const CIRCUITS_SVG_DATABASE = {
       "sepang": "M 80,155 L 390,155 Q 410,155 405,140 Q 400,125 380,135 L 260,175 Q 240,180 250,200 L 275,225 Q 295,245 320,225 L 350,195 Q 370,175 400,195 L 435,215 Q 460,225 450,180 L 415,100 Q 395,50 340,55 L 260,65 Q 235,70 240,95 L 250,125 Q 245,145 220,135 L 140,135 Q 75,135 60,170 Q 55,200 95,200 L 370,200 Q 400,200 400,175 Q 400,155 380,155 Z",
+      "madrid": "M 75,180 L 220,180 Q 250,180 265,155 L 300,95 Q 320,65 365,70 L 425,80 Q 450,85 445,115 L 410,165 Q 395,185 360,185 L 285,185 Q 260,185 245,205 L 210,220 Q 175,225 145,205 L 75,180 Z",
       "albert_park": "M 90,190 L 140,200 Q 180,210 240,205 L 340,195 Q 420,190 440,150 L 410,100 Q 380,60 300,80 L 220,110 Q 170,120 120,80 L 90,110 Q 70,140 90,190 Z",
       "monaco": "M 80,190 L 150,150 Q 220,120 280,80 L 380,60 Q 430,70 420,110 L 360,130 Q 310,140 280,180 L 210,210 Q 140,230 80,190 Z",
       "silverstone": "M 90,180 L 200,190 Q 260,200 320,160 L 410,130 Q 440,90 390,60 L 280,60 Q 190,40 140,80 L 90,130 Z",
       "spa": "M 70,190 L 130,210 Q 180,220 250,170 L 360,140 Q 430,120 410,70 L 330,50 Q 260,40 210,80 L 120,110 Q 60,140 70,190 Z"
     };
+
+    function resolveDbCircuitKey(rawKey, raceName = "") {
+      const k = String(rawKey || "").trim().toLowerCase();
+      const n = String(raceName || "").toLowerCase();
+      if (k === "madrid" || k.includes("madrid") || n.includes("мадрид") || n.includes("madrid")) return "madrid";
+      return k || "sepang";
+    }
 
     window.d1CircuitsSvgCache = {};
     try {
@@ -3928,7 +4146,7 @@
     }
 
     async function fetchAndHydrateCalendarCircuit(roundNum, circuitId) {
-      const cleanKey = String(circuitId || "").trim().toLowerCase();
+      const cleanKey = resolveDbCircuitKey(circuitId);
       if (!cleanKey) return;
 
       const svgId = `cal-mini-svg-${roundNum}`;
@@ -3952,7 +4170,6 @@
 
       if (window.d1CircuitsSvgCache[cleanKey]) {
         applyCircuitObj(window.d1CircuitsSvgCache[cleanKey]);
-        return;
       }
 
       try {
@@ -3990,7 +4207,8 @@
       const racingLine = document.getElementById("trackLine");
       if (!pathEl || !carDot) return;
 
-      const fallbackTrack = CIRCUITS_SVG_DATABASE[circuitKey] ? CIRCUITS_SVG_DATABASE[circuitKey] : CIRCUITS_SVG_DATABASE["sepang"];
+      const resolvedKey = resolveDbCircuitKey(circuitKey);
+      const fallbackTrack = CIRCUITS_SVG_DATABASE[resolvedKey] ? CIRCUITS_SVG_DATABASE[resolvedKey] : CIRCUITS_SVG_DATABASE["sepang"];
       const pathData = customPath ? customPath : fallbackTrack;
       pathEl.setAttribute("d", pathData);
       if (racingLine) racingLine.setAttribute("d", pathData);
@@ -4012,7 +4230,7 @@
       let currentDistance = 0;
       if (trackAnimInterval) clearInterval(trackAnimInterval);
 
-      const isReversed = ["catalunya", "yas_marina"].includes(circuitKey);
+      const isReversed = ["catalunya", "yas_marina"].includes(resolvedKey);
       trackAnimInterval = setInterval(() => {
         if (document.body.classList.contains("lite-mode")) return;
         currentDistance = isReversed ? (currentDistance - 2.5 + pathLength) % pathLength : (currentDistance + 2.5) % pathLength;
@@ -4025,16 +4243,17 @@
     }
     
     async function loadCircuitFromDatabase(circuitKey) {
+      const resolvedKey = resolveDbCircuitKey(circuitKey);
       try {
-        const response = await fetch(`${WORKER_URL}/api/circuits/${encodeURIComponent(circuitKey)}`);
+        const response = await fetch(`${WORKER_URL}/api/circuits/${encodeURIComponent(resolvedKey)}`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         if (!data.success || !data.path) throw new Error("SVG не найден в D1");
 
-        window.d1CircuitsSvgCache[String(circuitKey).toLowerCase()] = data;
+        window.d1CircuitsSvgCache[resolvedKey] = data;
         try { localStorage.setItem("f1_d1_circuits_svg_cache", JSON.stringify(window.d1CircuitsSvgCache)); } catch (e) {}
 
-        runCarAnimationOnTrack(circuitKey, data.path);
+        runCarAnimationOnTrack(resolvedKey, data.path);
 
         if (data.name) {
           document.getElementById("specHeaderTitle").innerText = `Данные трассы • ${data.name}`;
@@ -4048,7 +4267,7 @@
         if (data.fastDriver) document.getElementById("specFastDriver").innerText = data.fastDriver;
         return true;
       } catch (error) {
-        runCarAnimationOnTrack(circuitKey);
+        runCarAnimationOnTrack(resolvedKey);
         return false;
       }
     }
@@ -4194,7 +4413,7 @@
       { round: "6", name: "Гран-при Майами", circuit: "Майами", circuitId: "miami", date: "3 мая" },
       { round: "7", name: "Гран-при Эмилии-Романьи", circuit: "Имола", circuitId: "imola", date: "17 мая" },
       { round: "8", name: "Гран-при Монако", circuit: "Монте-Карло", circuitId: "monaco", date: "24 мая" },
-      { round: "9", name: "Гран-при Испании", circuit: "Барселона", circuitId: "catalunya", date: "7 июня" },
+      { round: "9", name: "Гран-при Испании / Мадрид", circuit: "Мадрид", circuitId: "madrid", date: "7 июня" },
       { round: "10", name: "Гран-при Канады", circuit: "Монреаль", circuitId: "villeneuve", date: "14 июня" },
       { round: "11", name: "Гран-при Австрии", circuit: "Шпильберг", circuitId: "red_bull_ring", date: "28 июня" },
       { round: "12", name: "Гран-при Великобритании", circuit: "Сильверстоун", circuitId: "silverstone", date: "5 июля" },
@@ -4308,6 +4527,190 @@
         localStorage.setItem("f1_got_first_rank", "true");
         renderGarageProfileData();
       }
+    }
+
+    // =========================================================================
+    // ПАСПОРТ БОЛЕЛЬЩИКА (F1 FAN ID) И ПАМЯТНЫЕ БИЛЕТЫ ЭТАПОВ
+    // =========================================================================
+    const FAN_ID_TEAMS = {
+      ferrari:  { name: "SCUDERIA FERRARI", color: "#E80020" },
+      mclaren:  { name: "MCLAREN F1 TEAM",  color: "#FF8000" },
+      mercedes: { name: "MERCEDES-AMG F1",  color: "#00A19B" },
+      redbull:  { name: "RED BULL RACING",  color: "#1E41FF" },
+      aston:    { name: "ASTON MARTIN F1",  color: "#229971" },
+      williams: { name: "WILLIAMS RACING",  color: "#00A0E9" },
+      alpine:   { name: "ALPINE F1 TEAM",   color: "#0090FF" },
+      audi:     { name: "AUDI F1 TEAM",     color: "#00C853" },
+      rb:       { name: "RACING BULLS",     color: "#2B4562" },
+      haas:     { name: "HAAS F1 TEAM",     color: "#555966" }
+    };
+
+    function applyFanIdCardVisuals(teamKey, raceNum, userId) {
+      const teamInfo = FAN_ID_TEAMS[teamKey] || FAN_ID_TEAMS.ferrari;
+      const cardEl = document.getElementById("fanIdCardContainer");
+      const wmEl = document.getElementById("fanIdNumberWatermark");
+      const badgeEl = document.getElementById("fanIdTeamNameBadge");
+      const licEl = document.getElementById("fanIdLicenseCode");
+
+      if (cardEl) {
+        cardEl.style.background = `linear-gradient(135deg, ${teamInfo.color} 0%, #14161e 118%)`;
+      }
+      if (wmEl) wmEl.innerText = `#${raceNum}`;
+      if (badgeEl) badgeEl.innerText = teamInfo.name;
+      if (licEl) {
+        const shortId = String(userId).replace(/\D/g, "").slice(-4).padStart(4, "0");
+        licEl.innerText = `FIA PASS • 2026-${shortId}`;
+      }
+    }
+
+    function openFanIdEditorModal() {
+      const curTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || "ferrari";
+      const curNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || "16";
+      const sel = document.getElementById("fanIdTeamSelect");
+      const inp = document.getElementById("fanIdNumberInput");
+      if (sel) sel.value = curTeam;
+      if (inp) inp.value = curNum;
+      document.getElementById("fanIdEditorModal").classList.add("active");
+    }
+
+    function closeFanIdEditorModal() {
+      document.getElementById("fanIdEditorModal").classList.remove("active");
+    }
+
+    async function saveFanIdSettings() {
+      const teamVal = document.getElementById("fanIdTeamSelect")?.value || "ferrari";
+      let numVal = parseInt(document.getElementById("fanIdNumberInput")?.value || "16", 10);
+      if (isNaN(numVal) || numVal < 1 || numVal > 99) numVal = 16;
+
+      localStorage.setItem(`f1_fan_team_${currentUserId}`, teamVal);
+      localStorage.setItem(`f1_fan_num_${currentUserId}`, String(numVal));
+      closeFanIdEditorModal();
+      if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+      renderGarageProfileData();
+      await syncCloudUserProfile();
+    }
+
+    function shareFanPassportLink() {
+      const shareUrl = `https://t.me/${BOT_USERNAME}?startapp=passport_${currentUserId}`;
+      const rankTxt = document.getElementById("garageUserRank")?.innerText || "Пилот F1";
+      const ptsTxt = document.getElementById("garageStatPts")?.innerText || "0 PTS";
+      const shareText = `🪪 Мой паспорт болельщика F1!\nРанг: ${rankTxt} • Баланс: ${ptsTxt}\nОформи свой пропуск в паддок:`;
+      const fullShareLink = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+
+      if (tg?.openTelegramLink) {
+        tg.openTelegramLink(fullShareLink);
+      } else {
+        window.open(fullShareLink, "_blank");
+      }
+    }
+
+    async function checkAndOpenSharedPassport() {
+      const startParam = tg?.initDataUnsafe?.start_param || new URLSearchParams(window.location.search).get("tgWebAppStartParam") || "";
+      if (!startParam.startsWith("passport_")) return;
+
+      const targetUid = startParam.replace("passport_", "").trim();
+      if (!targetUid) return;
+
+      try {
+        const res = await fetch(`${WORKER_URL}/api/user/passport/${encodeURIComponent(targetUid)}`);
+        const data = await res.json();
+        if (!data.success || !data.passport) return;
+
+        const p = data.passport;
+        const teamInfo = FAN_ID_TEAMS[p.favTeam] || FAN_ID_TEAMS.ferrari;
+        const rankName = getRankTitle(p.totalPoints);
+        const shortId = String(p.user_id).replace(/\D/g, "").slice(-4).padStart(4, "0");
+
+        const bodyEl = document.getElementById("publicPassportCardBody");
+        if (bodyEl) {
+          bodyEl.innerHTML = `
+            <div class="fan-id-card" style="background: linear-gradient(135deg, ${teamInfo.color} 0%, #14161e 118%); margin-bottom:12px;">
+              <div class="fan-id-watermark">#${p.raceNumber}</div>
+              <div class="fan-id-top">
+                <span class="fan-id-chip">FIA PASS • 2026-${shortId}</span>
+                <span class="fan-id-chip">${teamInfo.name}</span>
+              </div>
+              <div style="position:relative; z-index:2;">
+                <div style="font-size:20px; font-weight:900;">${p.name}</div>
+                <div style="font-size:12px; opacity:0.8; margin-top:2px;">${rankName} • №${p.raceNumber}</div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; background:rgba(0,0,0,0.3); padding:10px; border-radius:12px; text-align:center;">
+                  <div><div style="font-size:15px; font-weight:900;">${p.totalPoints}</div><div style="font-size:10px; opacity:0.75;">PTS</div></div>
+                  <div><div style="font-size:15px; font-weight:900;">${p.ticketsCount}</div><div style="font-size:10px; opacity:0.75;">Билетов</div></div>
+                  <div><div style="font-size:15px; font-weight:900;">${p.unlockedCount}/40</div><div style="font-size:10px; opacity:0.75;">Трофеев</div></div>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById("publicPassportModal").classList.add("active");
+        }
+      } catch (e) {}
+    }
+
+    function updateAndRenderVirtualTickets() {
+      const grid = document.getElementById("garageTicketsGrid");
+      const badge = document.getElementById("garageTicketsCounterBadge");
+      const races = (window.currentLoadedRaces && window.currentLoadedRaces.length > 0) ? window.currentLoadedRaces : DEFAULT_RACES_CALENDAR;
+
+      let tickets = {};
+      try { tickets = JSON.parse(localStorage.getItem(`f1_user_tickets_${currentUserId}`) || "{}"); } catch (e) {}
+
+      // Если пользователь заходит в день этапа (или рядом с датой этапа) — выдаётся билет ATTENDED
+      const nowTs = Date.now();
+      races.forEach(r => {
+        const rStr = String(r.round);
+        const hasPred = Boolean(localStorage.getItem(`f1_pred_v2_${currentUserId}_r${rStr}`));
+        let isRaceDayWindow = false;
+        if (r.date) {
+          const tPart = r.time ? String(r.time).replace("Z", "") : "14:00:00";
+          const dt = new Date(`${r.date}T${tPart}Z`);
+          if (!isNaN(dt.getTime()) && Math.abs(nowTs - dt.getTime()) <= 36 * 3600 * 1000) {
+            isRaceDayWindow = true;
+          }
+        }
+        if (hasPred && tickets[rStr] !== "paddock") {
+          tickets[rStr] = "vip";
+        } else if (isRaceDayWindow && !tickets[rStr]) {
+          tickets[rStr] = "standard";
+        }
+      });
+
+      localStorage.setItem(`f1_user_tickets_${currentUserId}`, JSON.stringify(tickets));
+
+      const earnedCount = Object.keys(tickets).length;
+      if (badge) badge.innerText = `${earnedCount} / ${races.length}`;
+      if (!grid) return;
+
+      grid.innerHTML = races.map(r => {
+        const roundStr = String(r.round);
+        const tier = tickets[roundStr] || null;
+        let cardCls = "ticket-stub";
+        let stampTxt = "🔒 Не посещён";
+
+        if (tier === "paddock") {
+          cardCls += " earned paddock";
+          stampTxt = "👑 PADDOCK CLUB";
+        } else if (tier === "vip") {
+          cardCls += " earned vip";
+          stampTxt = "⭐ VIP ПРОГНОЗ";
+        } else if (tier === "standard") {
+          cardCls += " earned";
+          stampTxt = "✓ ATTENDED";
+        }
+
+        return `
+          <div class="${cardCls}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:10px; font-weight:900; color:var(--accent);">ЭТАП ${String(roundStr).padStart(2, "0")}</span>
+                <span style="font-size:10px; color:var(--text-muted); font-weight:700;">${r.date || ""}</span>
+              </div>
+              <div style="font-size:13px; font-weight:900; color:var(--text); margin-top:4px; line-height:1.2;">${r.name}</div>
+              <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">${r.circuit}</div>
+            </div>
+            <div class="ticket-stamp">${stampTxt}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     // =========================================================================
@@ -4454,9 +4857,12 @@
       const fullName = `${fName} ${lName}`.trim();
       const realName = fullName ? fullName : "Пилот Формулы-1";
       const realHandle = tgUser.username ? `@${tgUser.username}` : `ID: ${currentUserId}`;
+      const favTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || "ferrari";
+      const raceNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || "16";
 
       if (nameEl) nameEl.innerText = realName;
-      if (handleEl) handleEl.innerText = `${realHandle} • Участник сезона`;
+      if (handleEl) handleEl.innerText = `${realHandle} • №${raceNum}`;
+      applyFanIdCardVisuals(favTeam, raceNum, currentUserId);
 
       if (tgUser.photo_url) {
         avatarEl.innerHTML = `<img src="${tgUser.photo_url}" style="width:100%; height:100%; object-fit:cover;">`;
@@ -4465,6 +4871,11 @@
       }
 
       await syncCloudUserProfile();
+
+      const updatedTeam = localStorage.getItem(`f1_fan_team_${currentUserId}`) || favTeam;
+      const updatedNum = localStorage.getItem(`f1_fan_num_${currentUserId}`) || raceNum;
+      if (handleEl) handleEl.innerText = `${realHandle} • №${updatedNum}`;
+      applyFanIdCardVisuals(updatedTeam, updatedNum, currentUserId);
 
       const savedBase = localStorage.getItem(`f1_user_base_points_${currentUserId}`);
       const savedPreds = localStorage.getItem(`f1_db_preds_count_${currentUserId}`);
@@ -4500,6 +4911,8 @@
       if (rankEl) {
         rankEl.innerText = calculateUserRankAndRoadmap(totalUserPts, currentUserId);
       }
+
+      updateAndRenderVirtualTickets();
 
       const snapshot = {
         userPts: totalUserPts,
@@ -4553,13 +4966,11 @@
       try { inspectedCircuits = JSON.parse(localStorage.getItem(`f1_inspected_circuits_${currentUserId}`) || "[]"); } catch (e) {}
 
       const achievementsDefs = [
-        // Хардкор / Легендарные
         { id: "paddock_legend", tier: "hardcore", pts: 100, icon: "👑", title: "Легенда паддока", desc: "Достичь высшего ранга «Чемпион Мира F1» (набрать 6000+ очков).", cur: Math.min(stats.userPts, 6000), max: 6000, unlocked: stats.userPts >= 6000 },
         { id: "history_keeper", tier: "hardcore", pts: 50, icon: "🎞️", title: "Хранитель истории", desc: "Посмотреть суммарно 30 записей заездов из архива.", cur: Math.min(archiveViewsCount, 30), max: 30, unlocked: archiveViewsCount >= 30 },
         { id: "veteran_tribun", tier: "hardcore", pts: 50, icon: "🏛️", title: "Ветеран трибун", desc: "Принять участие в предикшнах на 10 этапах сезона.", cur: Math.min(stats.votesCount, 10), max: 10, unlocked: stats.votesCount >= 10 },
         { id: "grand_slam_season", tier: "hardcore", pts: 25, icon: "🌟", title: "Большой шлем сезона", desc: "Активно участвовать в уикендах и сделать 15+ прогнозов.", cur: Math.min(stats.votesCount, 15), max: 15, unlocked: stats.votesCount >= 15 || localStorage.getItem(`f1_ach_grand_slam_${currentUserId}`) === "true" },
 
-        // Средние + новые по +25 PTS
         { id: "cold_calc", tier: "medium", pts: 25, icon: "❄️", title: "Холодный расчет", desc: "Сделать 5 прогнозов подряд на одного и того же пилота.", cur: Math.min((JSON.parse(localStorage.getItem(`f1_fav_driver_history_${currentUserId}`) || "[]")).length, 5), max: 5, unlocked: localStorage.getItem(`f1_ach_cold_calc_${currentUserId}`) === "true" },
         { id: "last_minute", tier: "medium", pts: 25, icon: "⏱️", title: "В последний момент", desc: "Отправить прогноз менее чем за 15 минут до старта гонки.", cur: localStorage.getItem(`f1_ach_last_minute_${currentUserId}`) === "true" ? 1 : 0, max: 1, unlocked: localStorage.getItem(`f1_ach_last_minute_${currentUserId}`) === "true" },
         { id: "supersonic_lap", tier: "medium", pts: 25, icon: "🚀", title: "Сверхзвуковой круг", desc: "Угадать быстрейший круг или подиум в прогнозах.", cur: Math.min(stats.doubleHits, 1), max: 1, unlocked: stats.doubleHits >= 1 || localStorage.getItem(`f1_ach_supersonic_lap_${currentUserId}`) === "true" },
@@ -4583,7 +4994,6 @@
         { id: "first_capital", tier: "medium", pts: 15, icon: "💰", title: "Первый капитал", desc: "Набрать суммарно 150 очков в общем рейтинге.", cur: Math.min(stats.userPts, 150), max: 150, unlocked: stats.userPts >= 150 },
         { id: "podium_collector", tier: "medium", pts: 15, icon: "🏆", title: "Коллекционер подиумов", desc: "Угадать пилота в тройке лидеров в предикшнах 5 раз.", cur: Math.min(stats.podiumHits, 5), max: 5, unlocked: stats.podiumHits >= 5 },
 
-        // Обычные
         { id: "first_vote", tier: "normal", pts: 15, icon: "📝", title: "Первая кровь", desc: "Сделать свой первый прогноз на этап.", cur: Math.min(stats.votesCount, 1), max: 1, unlocked: stats.votesCount >= 1 },
         { id: "max_reaction", tier: "normal", pts: 15, icon: "⚡", title: "Реакция Макса", desc: "Продемонстрировать время реакции быстрее 200 мс.", cur: (stats.bestReaction < 200 && stats.bestReaction > 0) ? 1 : 0, max: 1, unlocked: stats.bestReaction < 200 && stats.bestReaction > 0 },
         { id: "false_start", tier: "normal", pts: 15, icon: "🚨", title: "Фальстарт!", desc: "Нажать кнопку старта до того, как погасли огни.", cur: hasFalseStart ? 1 : 0, max: 1, unlocked: hasFalseStart },
@@ -4914,7 +5324,7 @@
       calEl.innerHTML = list.map((r, idx) => {
         const roundNum = r.round ? parseInt(r.round) : (idx + 1);
         const roundStr = String(roundNum);
-        const cId = String(r.circuitId || "").trim().toLowerCase();
+        const cId = resolveDbCircuitKey(r.circuitId, r.name);
         let statusBadge = "";
         let cardClass = "cal-card";
 
@@ -5060,20 +5470,21 @@
       const roundKey = document.getElementById("admStageBgRoundSelect")?.value || "";
       if (!file || !roundKey) return;
       try {
-        const compressed = await compressImageToDataUrl(file, 960, 0.72);
+        const compressed = await compressImageToDataUrl(file, 720, 0.65);
         const mapObj = getStageBackgroundsMap();
         mapObj[String(roundKey)] = compressed;
         saveStageBackgroundsMap(mapObj);
         onAdminStageBgRoundChange();
         renderCalendarList(window.currentLoadedRaces || DEFAULT_RACES_CALENDAR);
         applyPredictionStageBackground(window.activeRaceRound || "18");
-        alert(`✅ Фон для этапа ${roundKey} сохранён!`);
+        await persistMediaMapsToCloud();
+        alert(`✅ Фон для этапа ${roundKey} сохранён и синхронизирован!`);
       } catch (err) {
         alert("Не удалось обработать изображение");
       }
     }
 
-    function clearStageBgImage() {
+    async function clearStageBgImage() {
       const roundKey = document.getElementById("admStageBgRoundSelect")?.value || "";
       if (!roundKey) return;
       const mapObj = getStageBackgroundsMap();
@@ -5082,6 +5493,7 @@
       onAdminStageBgRoundChange();
       renderCalendarList(window.currentLoadedRaces || DEFAULT_RACES_CALENDAR);
       applyPredictionStageBackground(window.activeRaceRound || "18");
+      await persistMediaMapsToCloud();
     }
 
     function onAdminTeamIconChange() {
@@ -5102,19 +5514,20 @@
       const teamName = document.getElementById("admTeamIconSelect")?.value || "";
       if (!file || !teamName) return;
       try {
-        const compressed = await compressImageToDataUrl(file, 220, 0.8);
+        const compressed = await compressImageToDataUrl(file, 220, 0.75);
         const mapObj = getTeamIconsMap();
         mapObj[teamName] = compressed;
         saveTeamIconsMap(mapObj);
         onAdminTeamIconChange();
         if (window.currentLoadedConstructors) renderConstructorsList(window.currentLoadedConstructors);
-        alert(`✅ Иконка для команды «${teamName}» сохранена!`);
+        await persistMediaMapsToCloud();
+        alert(`✅ Иконка для команды «${teamName}» сохранена и синхронизирована!`);
       } catch (err) {
         alert("Не удалось загрузить иконку");
       }
     }
 
-    function clearTeamIconImage() {
+    async function clearTeamIconImage() {
       const teamName = document.getElementById("admTeamIconSelect")?.value || "";
       if (!teamName) return;
       const mapObj = getTeamIconsMap();
@@ -5122,6 +5535,7 @@
       saveTeamIconsMap(mapObj);
       onAdminTeamIconChange();
       if (window.currentLoadedConstructors) renderConstructorsList(window.currentLoadedConstructors);
+      await persistMediaMapsToCloud();
     }
 
     async function loadF1SeasonData() {
@@ -5164,13 +5578,14 @@
             window.activeRaceName = activeRace.name;
             document.getElementById("gpTitleDisplay").innerText = activeRace.name;
             document.getElementById("gpSubDisplay").innerText = `Этап ${activeRace.round} • ${activeRace.circuit}`;
-            const circuitKey = activeRace.circuitId ? activeRace.circuitId : "sepang";
+            const circuitKey = resolveDbCircuitKey(activeRace.circuitId, activeRace.name);
             loadCircuitFromDatabase(circuitKey);
             initDynamicWeekendSessions(activeRace);
           }
         }
 
         window.currentLoadedRaces = racesList;
+        updateAndRenderVirtualTickets();
         populateAdminMediaSelectors(racesList, window.currentLoadedConstructors || null);
         initPredictionGame(driversData, racesList);
         initTamagotchiGameUI();
@@ -5179,6 +5594,7 @@
         window.currentLoadedRaces = DEFAULT_RACES_CALENDAR;
         renderDriversList(DEFAULT_DRIVERS_DATA);
         renderCalendarList(DEFAULT_RACES_CALENDAR);
+        updateAndRenderVirtualTickets();
         populateAdminMediaSelectors(DEFAULT_RACES_CALENDAR, null);
         initPredictionGame(DEFAULT_DRIVERS_DATA, DEFAULT_RACES_CALENDAR);
         initDynamicWeekendSessions(null);
@@ -6561,8 +6977,17 @@
       try {
         initThemeAndPreferences();
         loadCatalogDatabase();
-        syncCloudUserProfile();
+        const cloudProf = await syncCloudUserProfile();
+        checkAndOpenSharedPassport();
         updateRouletteBadgeUI();
+
+        if (cloudProf) {
+          if (cloudProf.stageBackgrounds || cloudProf.teamIcons) {
+            renderCalendarList(window.currentLoadedRaces || DEFAULT_RACES_CALENDAR);
+            if (window.currentLoadedConstructors) renderConstructorsList(window.currentLoadedConstructors);
+            applyPredictionStageBackground(window.activeRaceRound || "18");
+          }
+        }
 
         const hasBetaAccess = isAdmin;
         let globalVersion = "v1";
