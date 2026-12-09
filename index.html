@@ -55,6 +55,119 @@
       box-shadow: none !important;
     }
 
+    /* ================= ЗИМНЯЯ ТЕМА, СНЕГ НА ПОВЕРХНОСТЯХ, ШАРИКИ И СНЕГОПАД ================= */
+    #winterSnowCanvas {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 950;
+    }
+    body.winter-theme #winterSnowCanvas {
+      display: block;
+    }
+    body.lite-mode #winterSnowCanvas {
+      display: none !important;
+    }
+
+    .winter-garland {
+      display: none;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px 10px 8px;
+      pointer-events: none;
+      user-select: none;
+    }
+    body.winter-theme .winter-garland {
+      display: flex;
+    }
+    .ornament-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: ornamentSwing 3.2s ease-in-out infinite;
+    }
+    .ornament-item:nth-child(even) {
+      animation-delay: -1.4s;
+    }
+    .ornament-thread {
+      width: 1px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .ornament-cap {
+      width: 8px;
+      height: 4px;
+      border-radius: 2px;
+      background: #ffd700;
+      margin-bottom: -1px;
+    }
+    .ornament-ball {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      box-shadow: inset -3px -3px 5px rgba(0,0,0,0.35), 0 0 10px rgba(255,255,255,0.25);
+    }
+    .ornament-ball.red { background: radial-gradient(circle at 30% 30%, #ff7b72, #d90429); }
+    .ornament-ball.gold { background: radial-gradient(circle at 30% 30%, #fff099, #d49b00); }
+    .ornament-ball.ice { background: radial-gradient(circle at 30% 30%, #bae6fd, #0284c7); }
+    .ornament-ball.emerald { background: radial-gradient(circle at 30% 30%, #6ee7b7, #059669); }
+
+    @keyframes ornamentSwing {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    body.winter-theme .hero-card,
+    body.winter-theme .garage-stat-box,
+    body.winter-theme .rank-roadmap-box,
+    body.winter-theme .fan-id-card,
+    body.winter-theme .pred-stage-card,
+    body.winter-theme .pred-leaderboard-card {
+      position: relative;
+    }
+    body.winter-theme .hero-card::after,
+    body.winter-theme .garage-stat-box::after,
+    body.winter-theme .rank-roadmap-box::after,
+    body.winter-theme .fan-id-card::after {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 12px;
+      right: 12px;
+      height: 9px;
+      background: linear-gradient(180deg, #ffffff 0%, #e6f4ff 100%);
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 3px 8px rgba(148, 210, 255, 0.35);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .winter-theme-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    body.winter-theme .winter-theme-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+    }
+    body.lite-mode .ornament-item {
+      animation: none !important;
+    }
+
     .app-header {
       display: flex;
       justify-content: space-between;
@@ -677,7 +790,6 @@
     .rank-1 { background: linear-gradient(135deg, #ffe55c, #d49b00); color: #000; }
     .rank-2 { background: linear-gradient(135deg, #f2f5f9, #9aa4b2); color: #000; }
     .rank-3 { background: linear-gradient(135deg, #e59a52, #9c5318); color: #fff; }
-
     .lights-display-board {
       background: #0e0e12;
       border: 2px solid #23232c;
@@ -1122,7 +1234,6 @@
       display: none;
     }
 
-    /* ================= СТИЛИ ПАСПОРТА БОЛЕЛЬЩИКА, БИЛЕТОВ И ГАРАЖА ================= */
     .fan-id-card {
       position: relative;
       border-radius: 22px;
@@ -1212,7 +1323,6 @@
     }
     .fan-id-btn:active { transform: scale(0.97); }
 
-    /* Памятные билеты: скрыты до нажатия как ачивки */
     .tickets-grid {
       display: none;
       grid-template-columns: repeat(2, 1fr);
@@ -1756,6 +1866,9 @@
   <style id="ai-live-patch-style"></style>
 </head>
 <body>
+  <!-- ХОЛСТ ПАДАЮЩЕГО СНЕГА (ЗИМНЯЯ ТЕМА) -->
+  <canvas id="winterSnowCanvas"></canvas>
+
   <!-- ВСПЛЫВАЮЩЕЕ ОКНО НОВОЙ АЧИВКИ -->
   <div id="achievementToast" class="achievement-toast">
     <div class="toast-icon" id="toastIcon">🏆</div>
@@ -1899,7 +2012,7 @@
       <div id="constructorsStandingsList"></div>
     </div>
 
-    <!-- ПОДВКЛАДКА: LIVE РАДАР И ТАЙМИНГ (ВНУТРИ #view-season) -->
+    <!-- ПОДВКЛАДКА: LIVE РАДАР И ТАЙМИНГ -->
     <div id="seasonSubLive" style="display: none;">
       <div class="live-radar-card">
         <div class="live-top-bar">
@@ -1925,7 +2038,6 @@
         </div>
       </div>
 
-      <!-- БАШНЯ ТАЙМИНГА -->
       <div class="timing-tower-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <div style="font-size:15px; font-weight:900;">⏱ Live Timing Tower</div>
@@ -1946,7 +2058,6 @@
       <button class="games-subtab-btn" onclick="switchGamesSubTab('tamagotchi', this)">👾 Гонщик</button>
     </div>
 
-    <!-- Подвкладка 1: Предикшн V2 -->
     <div id="tab-content-pred" class="games-tab-content active">
       <div class="f1-pred-container">
         <div class="pred-score-card">
@@ -1988,7 +2099,6 @@
           </button>
         </div>
 
-        <!-- ПАНЕЛЬ РУЧНОГО РАСЧЕТА ОЧКОВ ЭТАПА -->
         <div id="adminSimPanelCard" class="pred-stage-card" style="display:none; border: 2px dashed var(--accent);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div style="font-size:14px; font-weight:900; color:var(--accent);">⚙️ Ручной расчет очков за этап</div>
@@ -2038,7 +2148,6 @@
       </div>
     </div>
 
-    <!-- Подвкладка 2: Стартовые огни F1 -->
     <div id="tab-content-lights" class="games-tab-content">
       <div class="pred-stage-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2066,7 +2175,6 @@
       </div>
     </div>
 
-    <!-- Подвкладка 3: Пит-стоп Челлендж -->
     <div id="tab-content-pitstop" class="games-tab-content">
       <div class="pred-stage-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2095,7 +2203,6 @@
       </div>
     </div>
 
-    <!-- Подвкладка 4: Рулетка PTS (1 раз в сутки, сброс в 00:00, шанс 30-50 PTS ~2%) -->
     <div id="tab-content-roulette" class="games-tab-content">
       <div class="pred-stage-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2123,7 +2230,6 @@
       </div>
     </div>
 
-    <!-- Подвкладка 5: Тамагочи-гонщик (зачётная гонка раз в 3 суток) -->
     <div id="tab-content-tamagotchi" class="games-tab-content">
       <div class="pred-stage-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -2185,8 +2291,24 @@
     </div>
   </div>
 
-  <!-- ================= 5. ЭКРАН: ГАРАЖ (ПАСПОРТ, БИЛЕТЫ, ТРОФЕИ И ЗАЛ СЛАВЫ) ================= -->
+  <!-- ================= 5. ЭКРАН: ГАРАЖ ================= -->
   <div id="view-garage" class="view-screen">
+    <div class="winter-garland" id="garageWinterGarland">
+      <div class="ornament-item"><div class="ornament-thread"></div><div class="ornament-cap"></div><div class="ornament-ball red"></div></div>
+      <div class="ornament-item"><div class="ornament-thread"></div><div class="ornament-cap"></div><div class="ornament-ball gold"></div></div>
+      <div class="ornament-item"><div class="ornament-thread"></div><div class="ornament-cap"></div><div class="ornament-ball ice"></div></div>
+      <div class="ornament-item"><div class="ornament-thread"></div><div class="ornament-cap"></div><div class="ornament-ball emerald"></div></div>
+      <div class="ornament-item"><div class="ornament-thread"></div><div class="ornament-cap"></div><div class="ornament-ball red"></div></div>
+      <div class="ornament-item"><div class="ornament-thread"></div><div class="ornament-cap"></div><div class="ornament-ball gold"></div></div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <span style="font-size:12px; font-weight:800; color:var(--text-muted);">Атмосфера гаража</span>
+      <button type="button" class="winter-theme-btn" id="winterModeToggleBtn" onclick="toggleWinterTheme()">
+        ❄️ Зима / Шарики
+      </button>
+    </div>
+
     <!-- ИМЕННОЙ ПАСПОРТ БОЛЕЛЬЩИКА (F1 FAN ID) -->
     <div class="fan-id-card" id="fanIdCardContainer">
       <div class="fan-id-watermark" id="fanIdNumberWatermark">#16</div>
@@ -2263,7 +2385,7 @@
       </div>
     </div>
 
-    <!-- ПАМЯТНЫЕ БИЛЕТЫ СЕЗОНА (ОТКРЫВАЮТСЯ ПО НАЖАТИЮ КАК АЧИВКИ И ОБНОВЛЯЮТСЯ С КАЛЕНДАРЁМ) -->
+    <!-- ПАМЯТНЫЕ БИЛЕТЫ СЕЗОНА -->
     <div class="hero-card" style="padding: 18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 style="margin: 0; font-size: 17px; font-weight: 900;">🎟️ Памятные билеты сезона</h3>
@@ -2369,7 +2491,6 @@
   <div id="view-admin" class="view-screen">
     <button class="icon-circle-btn" style="width:auto; padding:0 14px; border-radius:12px; margin-bottom:14px; font-size:13px; font-weight:800;" onclick="navigateBackFromAdmin()">← Выйти из админки</button>
 
-    <!-- ФОНЫ ЭТАПОВ, ИКОНКИ КОМАНД КУБКА И КАРТИНКИ ПАСПОРТОВ -->
     <div class="hero-card" style="border: 1.5px solid var(--accent);">
       <h3 style="margin:0 0 6px 0; font-size:17px; font-weight:900;">🖼️ Фоны этапов, иконки команд и паспорта</h3>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.35;">
@@ -2419,7 +2540,6 @@
       </div>
     </div>
 
-    <!-- ИИ-АГЕНТ -->
     <div class="hero-card" style="border: 2px solid var(--accent); background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-sub) 100%);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <h3 style="margin:0; font-size:17px; font-weight:900;">🤖 ИИ-Агент Разработчик (Gemini)</h3>
@@ -2444,7 +2564,6 @@
       <div id="aiAgentTerminalOutput" class="ai-terminal-output"></div>
     </div>
 
-    <!-- РЕАЛЬНАЯ СТАТИСТИКА БОТА И MINI APP -->
     <div class="hero-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h3 style="margin:0; font-size:17px; font-weight:900;">📊 Реальная статистика бота и архива</h3>
@@ -2458,7 +2577,6 @@
       </div>
     </div>
 
-    <!-- ФОРМА ДОБАВЛЕНИЯ / РЕДАКТИРОВАНИЯ -->
     <div class="hero-card" style="overflow: visible;">
       <h3 id="adminFormHeaderTitle" style="margin:0 0 8px 0; font-size:17px; font-weight:900;">➕ Добавить запись в базу D1</h3>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
@@ -2523,7 +2641,6 @@
       <div id="adminCategoriesOrderList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
 
-    <!-- МЯГКИЙ СБРОС СЕЗОНА И ВЕЧНЫЙ ЗАЛ СЛАВЫ -->
     <div class="hero-card" style="border: 1px dashed var(--accent);">
       <h3 style="margin:0 0 6px 0; font-size:17px; font-weight:900;">🏆 Завершение сезона и Зал Славы (Мягкий сброс)</h3>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.4;">
@@ -2665,7 +2782,9 @@
 
     function resolveTelegramUser() {
       let uid = "";
-      if (tg?.initDataUnsafe?.user?.id) uid = String(tg.initDataUnsafe.user.id);
+      if (tg?.initDataUnsafe?.user?.id) {
+        uid = String(tg.initDataUnsafe.user.id);
+      }
       if (!uid && tg?.initData) {
         try {
           const p = new URLSearchParams(tg.initData);
@@ -2676,17 +2795,154 @@
           }
         } catch (e) {}
       }
+      if (!uid && window.location.hash) {
+        try {
+          const hParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+          const tgWebAppData = hParams.get("tgWebAppData");
+          if (tgWebAppData) {
+            const inner = new URLSearchParams(tgWebAppData);
+            const uStr = inner.get("user");
+            if (uStr) {
+              const parsed = JSON.parse(decodeURIComponent(uStr));
+              if (parsed?.id) uid = String(parsed.id);
+            }
+          }
+        } catch (e) {}
+      }
+
+      const prevCachedUid = localStorage.getItem("f1_cached_uid");
       if (uid) {
+        if (prevCachedUid && prevCachedUid !== uid) {
+          // Сменился аккаунт Telegram — сбрасываем общие ключи прошлого пользователя
+          localStorage.removeItem("f1_best_reaction_time");
+          localStorage.removeItem("f1_best_pitstop_time");
+          localStorage.removeItem("f1_fast_reactions_streak");
+          localStorage.removeItem("f1_archive_views_count");
+          localStorage.removeItem("f1_achievement_false_start");
+          localStorage.removeItem("f1_achievement_admin_sim");
+          localStorage.removeItem("f1_achievement_night_view");
+          localStorage.removeItem("f1_lights_played_once");
+          localStorage.removeItem("f1_pitstop_played_once");
+          localStorage.removeItem("f1_viewed_drivers_tab");
+          localStorage.removeItem("f1_viewed_calendar_tab");
+          localStorage.removeItem("f1_got_first_rank");
+          localStorage.removeItem("f1_pit_had_penalty");
+          localStorage.removeItem("f1_pit_clean_fast");
+          localStorage.removeItem("f1_season_subtab_switches");
+          localStorage.removeItem("f1_leaderboard_refresh_count");
+        }
         localStorage.setItem("f1_cached_uid", uid);
       } else {
-        const cached = localStorage.getItem("f1_cached_uid");
-        uid = cached ? cached : "user_guest";
+        uid = prevCachedUid ? prevCachedUid : "user_guest";
       }
       return uid;
     }
 
     const currentUserId = resolveTelegramUser();
     const isAdmin = (currentUserId === ADMIN_ID);
+
+    // =========================================================================
+    // ЗИМНЯЯ ТЕМА: ПАДАЮЩИЙ СНЕГ, ГИРЛЯНДА И ЛЕЖАЩИЙ СНЕГ НА КАРТОЧКАХ
+    // =========================================================================
+    let winterSnowAnimId = null;
+    let winterFlakes = [];
+
+    function startWinterSnowfall() {
+      const canvas = document.getElementById("winterSnowCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const resizeCanvas = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const count = 42;
+      winterFlakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.4 + Math.random() * 2.6,
+        vy: 0.45 + Math.random() * 0.95,
+        vx: -0.3 + Math.random() * 0.6,
+        alpha: 0.35 + Math.random() * 0.55
+      }));
+
+      if (winterSnowAnimId) cancelAnimationFrame(winterSnowAnimId);
+
+      function stepSnow() {
+        if (!document.body.classList.contains("winter-theme") || document.body.classList.contains("lite-mode")) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          winterSnowAnimId = null;
+          return;
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const f of winterFlakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+          if (f.y > canvas.height + 6) {
+            f.y = -6;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 6) f.x = -6;
+          if (f.x < -6) f.x = canvas.width + 6;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          ctx.fill();
+        }
+        winterSnowAnimId = requestAnimationFrame(stepSnow);
+      }
+
+      winterSnowAnimId = requestAnimationFrame(stepSnow);
+    }
+
+    function stopWinterSnowfall() {
+      if (winterSnowAnimId) {
+        cancelAnimationFrame(winterSnowAnimId);
+        winterSnowAnimId = null;
+      }
+      const canvas = document.getElementById("winterSnowCanvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function updateWinterButtonLabel() {
+      const btn = document.getElementById("winterModeToggleBtn");
+      const isWinter = document.body.classList.contains("winter-theme");
+      if (btn) {
+        btn.innerText = isWinter ? "❄️ Зима: ВКЛ" : "❄️ Зима / Шарики";
+      }
+    }
+
+    function toggleWinterTheme() {
+      const enabled = document.body.classList.toggle("winter-theme");
+      localStorage.setItem(`f1_winter_theme_${currentUserId}`, enabled ? "true" : "false");
+      updateWinterButtonLabel();
+      if (enabled && !document.body.classList.contains("lite-mode")) {
+        startWinterSnowfall();
+      } else {
+        stopWinterSnowfall();
+      }
+      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+    }
+
+    function initWinterTheme() {
+      const saved = localStorage.getItem(`f1_winter_theme_${currentUserId}`) === "true";
+      if (saved) {
+        document.body.classList.add("winter-theme");
+        if (!document.body.classList.contains("lite-mode")) {
+          startWinterSnowfall();
+        }
+      }
+      updateWinterButtonLabel();
+    }
 
     // =========================================================================
     // ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ КАРТИНОК (ЭТАПЫ, КОМАНДЫ КУБКА, ПАСПОРТА) И ПРОФИЛЯ
@@ -2889,6 +3145,10 @@
           localStorage.setItem(`f1_bonus_pts_${currentUserId}`, String(p.bonusPts ? p.bonusPts : 0));
           if (p.maxPtsEver) {
             localStorage.setItem(`f1_max_pts_ever_${currentUserId}`, String(p.maxPtsEver));
+          }
+          if (p.extraGamePts !== undefined) {
+            const mergedExtra = Math.max(extraPts, Number(p.extraGamePts) || 0);
+            localStorage.setItem(`f1_extra_pts_${currentUserId}`, String(mergedExtra));
           }
 
           const cloudFanTs = Number(p.fanUpdatedAt || 0);
@@ -3432,7 +3692,7 @@
 
     function pickWeightedRouletteReward() {
       const r = Math.random() * 100;
-      if (r < 25) return 0; // 25%: 0 PTS
+      if (r < 25) return 0;
       if (r < 68) {
         const pool = [5, 6, 7, 8, 9, 10];
         return pool[Math.floor(Math.random() * pool.length)];
@@ -3794,7 +4054,7 @@
     }
 
     // =========================================================================
-    // 8-СТУПЕНЧАТАЯ ШКАЛА РАНГОВ (ДО 6000 PTS)
+    // 8-СТУПЕНЧАТАЯ ШКАЛА РАНГОВ (ДО 6000 PTS) И КОРРЕКТНАЯ СОРТИРОВКА ЛИДЕРБОРДА
     // =========================================================================
     const F1_RANKS_SCALE = [
       { threshold: 0,    title: "🏎️ Картингист",       short: "Картингист", bonusKey: "rank_bonus_0" },
@@ -3881,8 +4141,7 @@
 
         const seasonBasePts = myRecord ? parseInt(myRecord.base_points || "0", 10) : parseInt(localStorage.getItem(`f1_user_base_points_${currentUserId}`) || "0", 10);
         const serverTotalPts = (myRecord && myRecord.total_points) ? parseInt(myRecord.total_points, 10) : parseInt(localStorage.getItem(`f1_bonus_pts_${currentUserId}`) || "0", 10);
-        const extraPts = getUserExtraPts();
-        const totalUserPts = serverTotalPts + extraPts;
+        const totalUserPts = serverTotalPts;
 
         if (userPtsEl) userPtsEl.innerText = totalUserPts;
         if (seasonPtsSubEl) seasonPtsSubEl.innerText = `(Сезон: ${seasonBasePts} PTS)`;
@@ -3897,10 +4156,18 @@
           return;
         }
 
-        listEl.innerHTML = rows.map((row, idx) => {
+        // Вычисляем точный балл каждого игрока и пересортировываем по убыванию перед отрисовкой мест
+        const sortedRows = rows
+          .map(row => {
+            const pPts = parseInt(row.total_points ? row.total_points : "0", 10) || 0;
+            const bPts = parseInt(row.base_points ? row.base_points : "0", 10) || 0;
+            return { ...row, _computedTotal: pPts, _computedBase: bPts };
+          })
+          .sort((a, b) => (b._computedTotal - a._computedTotal) || (b._computedBase - a._computedBase));
+
+        listEl.innerHTML = sortedRows.map((row, idx) => {
           const isMe = String(row.user_id) === String(currentUserId);
-          let pPts = parseInt(row.total_points ? row.total_points : "0", 10);
-          if (isMe) pPts += extraPts;
+          const pPts = row._computedTotal;
           const rankTitle = getRankTitle(pPts);
 
           const fName = row.first_name ? row.first_name : "";
@@ -4526,6 +4793,7 @@
         const adminBtn = document.getElementById("adminDirectEntryBlock");
         if (adminBtn) adminBtn.style.display = "block";
       }
+      initWinterTheme();
       initLightsBestRecord();
       updateDailyLoginStreak();
       markVisitedMainTab("home");
@@ -4545,8 +4813,13 @@
     }
 
     function handleLiteModeToggle(enabled) {
-      if (enabled) document.body.classList.add("lite-mode");
-      else document.body.classList.remove("lite-mode");
+      if (enabled) {
+        document.body.classList.add("lite-mode");
+        stopWinterSnowfall();
+      } else {
+        document.body.classList.remove("lite-mode");
+        if (document.body.classList.contains("winter-theme")) startWinterSnowfall();
+      }
       localStorage.setItem("f1_lite_mode", enabled ? "true" : "false");
     }
 
@@ -4728,7 +5001,6 @@
       closeFanIdEditorModal();
       if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
 
-      // Мгновенно перерисовываем карточку паспорта без ожидания сети
       const handleEl = document.getElementById("garageUserHandle");
       const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {};
       const realHandle = tgUser.username ? `@${tgUser.username}` : `ID: ${currentUserId}`;
@@ -4795,9 +5067,6 @@
       } catch (e) {}
     }
 
-    // =========================================================================
-    // ПАМЯТНЫЕ БИЛЕТЫ СЕЗОНА (ОТКРЫВАЮТСЯ ПО НАЖАТИЮ И ОБНОВЛЯЮТСЯ С КАЛЕНДАРЁМ)
-    // =========================================================================
     window.ticketsDrawerOpen = false;
 
     function toggleTicketsDrawer() {
@@ -4886,7 +5155,7 @@
     }
 
     // =========================================================================
-    // ЛОГИКА ЭКРАНА "ГАРАЖ" (СКРЫТЫЕ ДО НАЖАТИЯ АЧИВКИ + ЗАЛ СЛАВЫ ПО СЕЗОНАМ)
+    // ЛОГИКА ЭКРАНА "ГАРАЖ"
     // =========================================================================
     window.currentAchievementFilter = "all";
     window.lastGarageStatsSnapshot = null;
@@ -5059,12 +5328,12 @@
 
       const seasonBasePts = parseInt(savedBase ? savedBase : "0", 10);
       const bonusPts = parseInt(savedBonus ? savedBonus : "0", 10);
-      const extraPts = getUserExtraPts();
       const dbPredsCount = parseInt(savedPreds ? savedPreds : "0", 10);
       const dbCorrectCount = parseInt(savedCorrectPreds ? savedCorrectPreds : "0", 10);
       const dbPodiumHits = parseInt(savedPodiums ? savedPodiums : "0", 10);
       const dbDoubleHits = parseInt(savedDoubles ? savedDoubles : "0", 10);
-      const totalUserPts = seasonBasePts + bonusPts + extraPts;
+      // bonusPts на сервере уже включает extraGamePts, ачивки и награды за ранги
+      const totalUserPts = seasonBasePts + bonusPts;
 
       const accuracyPct = dbPredsCount > 0 ? Math.round((dbCorrectCount / dbPredsCount) * 100) : 0;
       const idPredTotal = document.getElementById("fanIdPredTotalVal");
